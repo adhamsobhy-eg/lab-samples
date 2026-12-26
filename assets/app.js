@@ -73,7 +73,7 @@
   }
   function figHTML(it){
     if(it.img && it.imgcap && it.sec==='tests'){
-      return `<div class="thead"><img class="thumb" src="assets/img/${it.img}.jpg" alt="${esc(it.imgcap)}" decoding="async" onerror="this.remove()">
+      return `<div class="thead"><img class="thumb" src="assets/img/${it.img}.jpg" alt="${esc(it.imgcap)}" loading="lazy" decoding="async" onerror="this.remove()">
         <span class="thcap">${esc(it.imgcap)}</span></div>`;
     }
     if(!it.img && it.sec==='labs') return '';
@@ -85,7 +85,7 @@
       return `<button class="marker${rev}" style="left:${m.x}%;top:${m.y}%" data-id="${it.id}" aria-label="${esc(m.label)}"><span class="lbl">${esc(m.label)}</span></button>`;
     }).join('');
     const note = it.imgcap ? `<span class="imgcap">صورة توضيحية: ${esc(it.imgcap)}</span>` : '';
-    return `<div class="fig fit-${it.fit||'contain'}"><img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" decoding="async" onerror="this.parentNode.classList.add('imgfail');this.style.display='none'">${note}${mk}</div>
+    return `<div class="fig fit-${it.fit||'contain'}"><img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" loading="lazy" decoding="async" width="800" height="600" onerror="this.parentNode.classList.add('imgfail');this.style.display='none'">${note}${mk}</div>
             <div class="cap">${credit(it.img)}</div>`;
   }
   function cardHTML(it){
@@ -254,11 +254,36 @@
   });
   document.addEventListener('click', e=>{ if(!e.target.closest('.searchwrap')) res.hidden=true; });
 
+  const VOCAB = (function(){
+    const set=new Set();
+    ALL.forEach(it=>{ (it.hay||'').split(/\s+/).forEach(w=>{
+      if(w.length>=3 && w.length<=20){ set.add(w); if(w.startsWith('ال') && w.length>4) set.add(w.slice(2)); }
+    }); });
+    return [...set].slice(0, 40000);
+  })();
+  function lev(a,b){
+    if(Math.abs(a.length-b.length)>2) return 9;
+    const m=a.length,n=b.length, dp=Array.from({length:m+1},(_,i)=>[i]);
+    for(let j=1;j<=n;j++) dp[0][j]=j;
+    for(let i=1;i<=m;i++) for(let j=1;j<=n;j++)
+      dp[i][j]=Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    return dp[m][n];
+  }
+  function suggest(term){
+    const t=norm(term); if(t.length<3) return null;
+    let best=null,bd=3;
+    for(const w of VOCAB){ if(Math.abs(w.length-t.length)>2) continue; const d=lev(t,w); if(d<bd){ bd=d; best=w; } }
+    if(!best) return null;
+    return {word: best};
+  }
   function searchView(term){
     const hits = hitsFor(term);
     main.innerHTML = `<div class="sechead"><h2>${svg('search')} نتائج البحث</h2>
       <p>كلمة البحث: <b>${esc(term)}</b> — ${hits.length} نتيجة في كل الأقسام.</p></div>
-      ${hits.length?`<div class="grid">${hits.map(cardHTML).join('')}</div>`:'<p class="empty big">مفيش نتائج. جرّب كلمة أقصر أو بالإنجليزي.</p>'}`;
+      ${hits.length?`<div class="grid">${hits.map(cardHTML).join('')}</div>`:
+        (function(){ const sg=suggest(term);
+          return `<p class="empty big">مفيش نتائج لكلمة «${esc(term)}». جرّب كلمة أقصر أو بالإنجليزي.` +
+            (sg?`<br><a href="#/search/${encodeURIComponent(sg.word)}">هل تقصد «${esc(sg.word)}»؟</a>`:'') + '</p>'; })()}`;
     wireCards();
   }
 
@@ -292,6 +317,7 @@
             <button data-z="out" aria-label="تصغير">−</button><button data-z="in" aria-label="تكبير">+</button>
             <button data-z="reset">إعادة الضبط</button>
             <label class="lnk"><input type="checkbox" id="linkzoom" checked> ربط التكبير بالصورة المرجعية</label>
+            <button data-z="clear" class="danger">شيل الصورة</button>
           </div>
         </div>
         <div class="pane">
@@ -376,7 +402,11 @@
     drop.ondrop = e=>{ e.preventDefault(); drop.classList.remove('over'); if(e.dataTransfer.files[0]) loadUser(e.dataTransfer.files[0]); };
     file.onchange = ()=>{ if(file.files[0]) loadUser(file.files[0]); };
     function loadUser(f){
-      if(!/^image\//.test(f.type)) return;
+      if(!/^image\//.test(f.type)){
+        const m=document.getElementById('dropmsg');
+        if(m) m.innerHTML = '<b>الملف ده مش صورة</b><span>اختار صورة JPG أو PNG أو صوّر العينة بالموبايل.</span>';
+        return;
+      }
       const url = URL.createObjectURL(f);
       const img = document.getElementById('uimg');
       img.onload = ()=>{
@@ -389,6 +419,16 @@
     }
     document.querySelectorAll('#uzoom button[data-z]').forEach(b=>b.onclick=()=>{
       const z=b.dataset.z;
+      if(z==='clear'){
+        const im=document.getElementById('uimg'); im.removeAttribute('src');
+        document.getElementById('ustage').hidden=true; document.getElementById('uzoom').hidden=true;
+        document.getElementById('drop').hidden=false;
+        document.getElementById('dropmsg').innerHTML='<b>اختار صورة أو صوّر العينة</b><span>JPG أو PNG — ولو من الموبايل تقدر تصوّر على طول</span>';
+        document.getElementById('ranklist').innerHTML=''; document.getElementById('rankmsg').textContent='مقارنة بالألوان والنسيج داخل المتصفح — مفيش أي خدمة خارجية';
+        cState.userSrc=null; cState.uz=1; cState.ux=0; cState.uy=0; applyT('u');
+        document.getElementById('file').value='';
+        return;
+      }
       if(z==='in') zoom('u',1.25); else if(z==='out') zoom('u',0.8);
       else { cState.uz=1;cState.ux=0;cState.uy=0; if(cState.linked){cState.rz=1;cState.rx=0;cState.ry=0;} applyT('both'); }
     });
