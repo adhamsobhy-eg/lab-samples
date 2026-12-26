@@ -95,7 +95,7 @@
     return `<article class="card" id="item-${it.id}">
       ${figHTML(it)}
       <div class="body">
-        <div class="names"><h3>${esc(it.ar)} <span class="en">(${esc(it.en)})</span> ${levelBadge(it)}</h3></div>
+        <div class="names"><h3>${esc(it.ar)} ${levelBadge(it)} <span class="en">(${esc(it.en)})</span></h3></div>
         ${chips?`<div class="tags">${chips}</div>`:''}
         ${flds}
         <button class="tap" data-id="${it.id}">الشرح كامل ${svg('back','ic flip')}</button>
@@ -110,7 +110,7 @@
     const it = ALL.find(i=>i.id===id); if(!it) return;
     const img = it.img ? `<img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" decoding="async">` : '';
     const cap = it.img ? `<div class="cap">${it.imgcap?`<span class="imgcap">صورة توضيحية: ${esc(it.imgcap)}</span>`:''}${credit(it.img)}</div>` : '';
-    mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} <span class="m-en">(${esc(it.en)})</span> ${levelBadge(it)}</h3>
+    mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">(${esc(it.en)})</span></h3>
       <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
       ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}`;
     if(typeof modal.showModal==='function') modal.showModal(); else modal.setAttribute('open','');
