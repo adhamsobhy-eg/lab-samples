@@ -65,6 +65,7 @@
     card.appendChild(el('p', 'lbg-sub', 'بنك تحاليل — دخول بحساب شخصي للوصول لكل التحاليل وأداة المقارنة.'));
 
     var form = el('form', 'lbg-form');
+    form.setAttribute('novalidate', 'novalidate');
     var msg = el('div', 'lbg-msg');
     msg.setAttribute('role', 'status');
 
