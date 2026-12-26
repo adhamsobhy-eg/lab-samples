@@ -120,10 +120,10 @@ def fields_for(sec, it):
                 ("لماذا يُطلب", it['why']), ("ماذا يعني", it['meaning'])]
     if sec == 'labs':
         if 'devices' in it:
-            return [("إيه ده", it['what']), ("التحاليل اللي بتتعمل", it['tests']),
-                    ("الأجهزة", it['devices']), ("حاجة تهمك كطالب", it['note']), ("المصدر", it['src'])]
-        return [("إيه ده", it['what']), ("التحاليل اللي بيعملها", it['tests']),
-                ("إزاي تقرا نتيجته", it['read']), ("المصدر", it['src'])]
+            return [("ما هو", it['what']), ("التحاليل التي تُجرى", it['tests']),
+                    ("الأجهزة", it['devices']), ("ما يهمك كطالب", it['note']), ("المصدر", it['src'])]
+        return [("ما هو", it['what']), ("التحاليل التي يجريها", it['tests']),
+                ("كيف تقرأ نتيجته", it['read']), ("المصدر", it['src'])]
     return [("ما هو", it['what']), ("لماذا يُطلب", it['why']), ("ماذا يعني", it['meaning'])]
 
 DATA = {}

@@ -78,7 +78,7 @@
     }
     if(!it.img && it.sec==='labs') return '';
     if(!it.img){
-      return `<div class="fig nofig"><div class="nopic">${secIcon(SECMAP[it.sec]||{id:'samples'})}<b>مفيش صورة مرخّصة للعنصر ده</b><span>الشرح كامل تحت، ومفيش صورة بديلة عشان مانضلّش.</span></div></div>`;
+      return `<div class="fig nofig"><div class="nopic">${secIcon(SECMAP[it.sec]||{id:'samples'})}<b>لا توجد صورة مرخّصة لهذا العنصر</b><span>الشرح كامل بالأسفل، ولا توجد صورة بديلة حتى لا نضلّل القارئ.</span></div></div>`;
     }
     const mk = (it.markers||[]).map(m=>{
       const rev = m.x>62 ? ' rev':'';
@@ -132,7 +132,7 @@
     main.innerHTML = `<section class="hero">
       <div class="herotext">
         <h1>بنك <span class="gold">تحاليل</span></h1>
-        <p>دليلك الشامل في عالم التحاليل الطبية. من أبسط تحليل لأصعب واحد: العينة، الأنبوب، الجهاز، وقت النتيجة، والقيم الطبيعية، وكمان معامل مصر وأجهزتها.</p>
+        <p>دليلك الشامل في عالم التحاليل الطبية. من أبسط تحليل إلى أصعبها: العينة، الأنبوب، الجهاز، وقت النتيجة، والقيم الطبيعية، وكمان معامل مصر وأجهزتها.</p>
         <form class="herosearch" id="hform">
           <input id="hq" type="search" placeholder="ابحث عن أي تحليل أو عينة أو جهاز…" autocomplete="off" aria-label="بحث">
           <button type="submit">ابحث</button>
@@ -156,7 +156,7 @@
   }
 
   function sectionsView(){
-    main.innerHTML = `<div class="sechead"><h2>${svg('scope')} أقسام الموقع</h2><p>كل قسم بيجمع نوع واحد من المحتوى، والأرقام بتتحدث مع كل إضافة.</p></div>
+    main.innerHTML = `<div class="sechead"><h2>${svg('scope')} أقسام الموقع</h2><p>كل قسم يجمع نوعًا واحدًا من المحتوى، والأرقام تتحدث مع كل إضافة.</p></div>
       <div class="cards">${SECTIONS.map(s=>{
         const n=(DATA[s.id]?.items||[]).length;
         return `<a class="seccard" href="#/${s.id}"><span class="ico">${secIcon(s)}</span><strong>${esc(s.title)}</strong><span>${esc(s.intro)}</span><span class="count">${n} عنصر</span></a>`;
@@ -169,10 +169,10 @@
       ['compare','أداة مقارنة الصور','ارفع صورة عينة من الميكروسكوب، وشوفها جنب أقرب الصور المرجعية بتكبير وتحريك وقايمة علامات. مش تشخيص.','#/compare'],
       ['labs','مرجع المعامل المصرية','معامل المختبر، معامل مكة، الهيئة العامة للرعاية الصحية، ومستشفيات قناة السويس، والأجهزة الشائعة عندنا.','#/labs'],
       ['drop','فحص البول والبراز','الفحص الكيميائي للبول، والرسابة تحت المجهر، وطفيليات البراز، بصور مرجعية وشرح مبسط.','#/sediment'],
-      ['clock','ما قبل التحليل','الصيام والتوقيت والنقل ورفض العينات: المرحلة اللي بتحدد صحة النتيجة قبل أي جهاز.','#/pre'],
+      ['clock','ما قبل التحليل','الصيام والتوقيت والنقل ورفض العينات: المرحلة التي تحدد صحة النتيجة قبل أي جهاز.','#/pre'],
       ['book','المصادر والتراخيص','كل صورة بمصدرها وترخيصها، وكل معلومة معمل مربوطة بتغطيتها الصحفية أو صفحتها الرسمية.','#/sources']
     ];
-    main.innerHTML = `<div class="sechead"><h2>${svg('labs')} الخدمات</h2><p>كل اللي الموقع بيعمله في مكان واحد.</p></div>
+    main.innerHTML = `<div class="sechead"><h2>${svg('labs')} الخدمات</h2><p>كل ما يقدمه الموقع في مكان واحد.</p></div>
       <div class="cards">${cards.map(([ic,t,d,h])=>`<a class="seccard" href="${h}"><span class="ico">${svg(ic)}</span><strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('')}</div>`;
   }
 
@@ -181,10 +181,10 @@
       <div class="aboutbox">
         <p><b>بنك تحاليل</b> مرجع عربي مكتوب لطلبة تكنولوجيا المختبرات الطبية والفنيين الجدد: كل تحليل وعنصر في المعمل، بصورته واسمه العلمي بالإنجليزي، وشرح بالعربي البسيط: إيه ده، وليه بيتطلب، وماذا يعني لو ظهر.</p>
         <p>التحاليل مرتبة <b>من الأبسط للأصعب</b>: مستوى أساسي بيتعمل في أي معمل، ومتوسط في معمل متخصص، ومتقدم في مركز أو مستشفى كبير. وكل تحليل معاه العينة والأنبوب وطريقة السحب والجهاز ووقت النتيجة والقيم الطبيعية الإرشادية.</p>
-        <p>وفيه مرجع للمعامل المصرية اللي بتشتغل فعلًا في مصر (معامل المختبر، معامل مكة، الهيئة العامة للرعاية الصحية، مستشفيات قناة السويس) والأجهزة اللي بيشوفها الفني على أرض المعمل.</p>
+        <p>ويضم مرجعًا للمعامل المصرية التي تعمل فعليًا في مصر (معامل المختبر، معامل مكة، الهيئة العامة للرعاية الصحية، مستشفيات قناة السويس) والأجهزة التي يراها الفني على أرض المعمل.</p>
         <p><b>الصور:</b> كل صورة من ويكيميديا كومنز بترخيص مفتوح، ومصدرها ومؤلفها وترخيصها مذكورين تحتها وفي صفحة <a href="#/sources">المصادر</a>. الصور أعيد تحجيمها فقط، ولم تُعدل محتوياتها.</p>
-        <p><b>القيم الطبيعية:</b> الأرقام المكتوبة إرشادية للبالغين، وبتختلف من معمل لمعمل حسب الجهاز والطريقة. المرجع النهائي هو المدى المطبوع في تقرير المعمل نفسه.</p>
-        <p><b>أداة المقارنة:</b> أداة بصرية للمساعدة في المراجعة، مش تشخيصًا آليًا. صورة واحدة لا تكفي لتحديد اللي في العينة، والقرار للفني أو الطبيب.</p>
+        <p><b>القيم الطبيعية:</b> الأرقام المكتوبة إرشادية للبالغين، وتختلف من معمل لمعمل حسب الجهاز والطريقة. المرجع النهائي هو المدى المطبوع في تقرير المعمل نفسه.</p>
+        <p><b>أداة المقارنة:</b> أداة بصرية للمساعدة في المراجعة، وليست تشخيصًا آليًا. صورة واحدة لا تكفي لتحديد ما في العينة، والقرار للفني أو الطبيب.</p>
         <div class="tagline2">معًا نحو مستقبل أفضل في مجال المختبرات الطبية</div>
       </div>`;
   }
@@ -232,7 +232,7 @@
     res.innerHTML = hits.length ? hits.slice(0,14).map(it=>
       `<button data-sec="${it.sec}" data-id="${it.id}"><span class="r-ar">${esc(it.ar)} <span class="r-en">(${esc(it.en)})</span></span><span class="r-meta">${snippet(it,v)}</span></button>`).join('') +
       (hits.length>14?`<button class="more" data-all="1">شوف كل النتائج (${hits.length})</button>`:'')
-      : `<div class="empty">مفيش نتيجة لـ«${esc(v)}». جرّب كلمة تانية زي «هيالينية» أو «Urine» أو «CBC».</div>`;
+      : `<div class="empty">لا توجد نتيجة لـ«${esc(v)}». جرّب كلمة أخرى مثل «هيالينية» أو «Urine» أو «CBC».</div>`;
     res.querySelectorAll('button[data-sec]').forEach(b=>b.onclick=()=>{
       res.hidden=true;
       const term=q.value; q.value='';
@@ -274,7 +274,7 @@
       <p>كلمة البحث: <b>${esc(term)}</b> — ${hits.length} نتيجة في كل الأقسام.</p></div>
       ${hits.length?`<div class="grid">${hits.map(cardHTML).join('')}</div>`:
         (function(){ const sg=suggest(term);
-          return `<p class="empty big">مفيش نتائج لكلمة «${esc(term)}». جرّب كلمة أقصر أو بالإنجليزي.` +
+          return `<p class="empty big">لا توجد نتائج لكلمة «${esc(term)}». جرّب كلمة أقصر أو بالإنجليزية.` +
             (sg?`<br><a href="#/search/${encodeURIComponent(sg.word)}">هل تقصد «${esc(sg.word)}»؟</a>`:'') + '</p>'; })()}`;
     wireCards();
   }
@@ -295,11 +295,11 @@
 
   function compareView(){
     main.innerHTML = `<div class="sechead"><h2>${svg('compare')} قارن صورة عينة</h2>
-      <p>ارفع صورة العينة اللي تحت الميكروسكوب، وشوفها جنب الصور المرجعية بنفس المقاس: تكبير وتحريك وتبديل، وقايمة علامات تشوفها بعينك.</p></div>
-      <div class="warn">${svg('warn')} <b>أداة مقارنة بصرية، مش تشخيص.</b> صورة واحدة مش كفاية لتحديد اللي في العينة، والترتيب بالتشابه البصري اقتراح مش نتيجة. القرار النهائي للفني أو الطبيب، ومعايرة الميكروسكوب والتكبير والتلوين بتغيّر الشكل.</div>
+      <p>ارفع صورة العينة تحت الميكروسكوب، وقارنها بالصور المرجعية بالمقاس نفسه: تكبير وتحريك وتبديل، وقائمة علامات تراها بعينك.</p></div>
+      <div class="warn">${svg('warn')} <b>أداة مقارنة بصرية، وليست تشخيصًا.</b> صورة واحدة لا تكفي لتحديد ما في العينة، والترتيب بالتشابه البصري اقتراح وليس نتيجة. القرار النهائي للفني أو الطبيب، ومعايرة الميكروسكوب والتكبير والتلوين تغيّر الشكل.</div>
       <div class="cmp">
         <div class="pane">
-          <div class="panehead"><b>صورتك</b><span class="hint">بتفضل على جهازك — مش بتترفع لأي سيرفر</span></div>
+          <div class="panehead"><b>صورتك</b><span class="hint">تبقى على جهازك — ولا تُرفع إلى أي سيرفر</span></div>
           <div class="drop" id="drop">
             <input type="file" id="file" accept="image/*" capture="environment" hidden>
             <div class="dropmsg" id="dropmsg">${svg('zoom')}<b>اختار صورة أو صوّر العينة</b><span>JPG أو PNG — ولو من الموبايل تقدر تصوّر على طول</span></div>
@@ -313,7 +313,7 @@
           </div>
         </div>
         <div class="pane">
-          <div class="panehead"><b>الصورة المرجعية</b><span class="hint" id="refname">اختار من القايمة تحت</span></div>
+          <div class="panehead"><b>الصورة المرجعية</b><span class="hint" id="refname">اختر من القائمة بالأسفل</span></div>
           <div class="stage" id="rstage"><div class="stageempty">اختار صورة مرجعية</div><img id="rimg" alt="صورة مرجعية" hidden></div>
           <div class="zoombar" id="rzoom">
             <button data-z="out" aria-label="تصغير">−</button><button data-z="in" aria-label="تكبير">+</button>
@@ -324,13 +324,13 @@
       </div>
       <div class="cmprow">
         <button class="btn primary" id="rankbtn">${svg('search')} رتّب المرجعية بالأقرب لصورتي</button>
-        <span class="hint" id="rankmsg">مقارنة بالألوان والنسيج داخل المتصفح — مفيش أي خدمة خارجية</span>
+        <span class="hint" id="rankmsg">مقارنة بالألوان والنسيج داخل المتصفح — دون أي خدمة خارجية</span>
       </div>
       <div class="ranklist" id="ranklist"></div>
       <h3 class="mini">الصور المرجعية</h3>
       <div class="refchips" id="refchips"></div>
       <div class="refgal" id="refgal"></div>
-      <h3 class="mini">قايمة العلامات اللي تشوفها بعينك</h3>
+      <h3 class="mini">قائمة العلامات التي تراها بعينك</h3>
       <div class="checklist" id="checklist"></div>
       <div class="notes"><label for="cnotes">ملاحظاتك (التكبير، التلوين، عدد الخلايا في المجال…)</label>
         <textarea id="cnotes" rows="3" placeholder="مثال: ٤٠×، صبغة…، شفت ٣ أسطوانات هيالينية وخلايا صديدية كتير"></textarea>
@@ -416,7 +416,7 @@
         document.getElementById('ustage').hidden=true; document.getElementById('uzoom').hidden=true;
         document.getElementById('drop').hidden=false;
         document.getElementById('dropmsg').innerHTML='<b>اختار صورة أو صوّر العينة</b><span>JPG أو PNG — ولو من الموبايل تقدر تصوّر على طول</span>';
-        document.getElementById('ranklist').innerHTML=''; document.getElementById('rankmsg').textContent='مقارنة بالألوان والنسيج داخل المتصفح — مفيش أي خدمة خارجية';
+        document.getElementById('ranklist').innerHTML=''; document.getElementById('rankmsg').textContent='مقارنة بالألوان والنسيج داخل المتصفح — دون أي خدمة خارجية';
         cState.userSrc=null; cState.uz=1; cState.ux=0; cState.uy=0; applyT('u');
         document.getElementById('file').value='';
         return;
@@ -520,7 +520,7 @@
     scored.sort((x,y)=>x.d-y.d);
     const top = scored.slice(0,8);
     const max = top.length? top[top.length-1].d || 1 : 1;
-    out.innerHTML = `<div class="rankhead">أقرب ${top.length} صورة مرجعية — الترتيب بالتشابه البصري التقريبي (مش تشخيص)</div>` +
+    out.innerHTML = `<div class="rankhead">أقرب ${top.length} صورة مرجعية — الترتيب بالتشابه البصري التقريبي (ليس تشخيصًا)</div>` +
       top.map((s,i)=>`<button class="rankitem" data-id="${s.r.id}">
         <img src="assets/img/${s.r.img}.jpg" alt="">
         <span class="ri-txt"><b>${esc(s.r.ar)}</b> <small>(${esc(s.r.en)})</small></span>
@@ -598,6 +598,17 @@
     setNav(navKey);
     window.scrollTo({top:0});
   }
+  // ---------- back to top ----------
+  (function(){
+    const b=document.createElement('button');
+    b.type='button'; b.className='totop'; b.setAttribute('aria-label','الرجوع إلى أعلى الصفحة');
+    b.innerHTML='<span aria-hidden="true">\u2191</span>';
+    document.body.appendChild(b);
+    const upd=()=>b.classList.toggle('on', window.scrollY>700);
+    window.addEventListener('scroll', upd, {passive:true}); upd();
+    b.onclick=()=>window.scrollTo({top:0, behavior:'smooth'});
+  })();
+
   window.addEventListener('hashchange', route);
   route();
 })();
