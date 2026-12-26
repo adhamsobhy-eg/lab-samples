@@ -209,9 +209,13 @@
     document.body.classList.remove('lbg-locked');
   }
 
+  function onPriv() { return /^#\/privacy/.test(location.hash); }
+
   function boot() {
+    addEventListener('hashchange', function () { if (onPriv()) hide(); });
     validSession().then(function (s) {
       if (s) { syncLogout(s); return; }
+      if (onPriv()) { syncLogout(null); return; }
       online().then(function (up) {
         if (!up) { var n = el('div', 'lbg-banner', 'خدمة الحسابات غير متاحة الآن — الموقع يعمل عاديًا دون تسجيل دخول.'); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); return; }
         mount('login');
