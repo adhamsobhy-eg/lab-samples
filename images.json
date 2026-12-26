@@ -161,13 +161,13 @@
  },
  "sed_cystine": {
   "file": "assets/img/sed_cystine.jpg",
-  "title": "File:Cystine Crystal Urine.jpg",
+  "title": "File:Cystine in Urine.jpg",
   "lic": "CC BY-SA 4.0",
   "artist": "J3D3",
-  "page": "https://commons.wikimedia.org/wiki/File:Cystine_Crystal_Urine.jpg",
-  "desc": "Cristal de cistina en orina",
-  "w": 960,
-  "h": 960
+  "page": "https://commons.wikimedia.org/wiki/File:Cystine_in_Urine.jpg",
+  "desc": "Cystine crystal, hexagonal plate, in urine sediment",
+  "w": 470,
+  "h": 352
  },
  "sed_chol": {
   "file": "assets/img/sed_chol.jpg",
@@ -951,13 +951,13 @@
  },
  "eq_autoclave": {
   "file": "assets/img/eq_autoclave.jpg",
-  "title": "File:Dry sterilizer, Autoclave.JPG",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Делфина",
-  "page": "https://commons.wikimedia.org/wiki/File:Dry_sterilizer,_Autoclave.JPG",
-  "desc": "Autoclave",
-  "w": 4320,
-  "h": 3240
+  "title": "File:Sterilisator offen.jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "KOchstudiO",
+  "page": "https://commons.wikimedia.org/wiki/File:Sterilisator_offen.jpg",
+  "desc": "Laboratory autoclave with the door open and a load inside",
+  "w": 960,
+  "h": 835
  },
  "eq_bloodbank": {
   "file": "assets/img/eq_bloodbank.jpg",

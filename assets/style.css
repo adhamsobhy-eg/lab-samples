@@ -440,3 +440,10 @@ body.lbg-locked{overflow:hidden}
   .lbg-title{font-size:18px}
   .lbg-input{font-size:16px}
 }
+
+/* logout button (footer, only when signed in) */
+.footbar .lblogout{display:inline-flex;align-items:center;gap:6px;margin-inline-start:10px;padding:4px 12px;border-radius:999px;border:1px solid rgba(212,162,60,.5);background:rgba(255,255,255,.05);color:var(--gold);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;vertical-align:middle;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.footbar .lblogout:hover{background:var(--gold);color:#001C43;border-color:var(--gold)}
+.footbar .lblogout:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.footbar .lblogout[hidden]{display:none}
+@media (max-width:980px){.footbar .lblogout{margin-top:8px;display:inline-flex}}

@@ -155,7 +155,26 @@
     return wrap;
   }
 
-  function done(s) { hide(); var g = document.getElementById(GATE_ID); if (g) g.setAttribute('data-user', s.email || ''); }
+  function syncLogout(s) {
+    var bar = document.querySelector('.footbar');
+    if (!bar) return;
+    var b = bar.querySelector('.lblogout');
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lblogout';
+      b.textContent = 'تسجيل الخروج';
+      b.addEventListener('click', function () {
+        clear();
+        try { sessionStorage.clear(); } catch (e) {}
+        location.reload();
+      });
+      bar.appendChild(b);
+    }
+    b.hidden = !s;
+  }
+
+  function done(s) { hide(); var g = document.getElementById(GATE_ID); if (g) g.setAttribute('data-user', s.email || ''); syncLogout(s); }
 
   function mount(mode) {
     var old = document.getElementById(GATE_ID);
@@ -174,7 +193,7 @@
 
   function boot() {
     validSession().then(function (s) {
-      if (s) return;
+      if (s) { syncLogout(s); return; }
       online().then(function (up) {
         if (!up) { var n = el('div', 'lbg-banner', 'خدمة الحسابات مش متاحة دلوقتي — الموقع شغال عادي من غير تسجيل دخول.'); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); return; }
         mount('login');
