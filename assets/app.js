@@ -144,13 +144,6 @@
       </div>
       <div class="heroimgwrap"><img class="heroimg" src="assets/hero.jpg" alt="معمل تحاليل" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/sm_phleb.jpg'}else{this.closest('.hero').classList.add('noimg');this.closest('.heroimgwrap').remove()}"></div>
     </section>
-    <div class="stats">
-      <div class="stat"><b>${tests.length}</b><span>تحليل مشروح</span></div>
-      <div class="stat"><b>${withImg}</b><span>عنصر بصورته</span></div>
-      <div class="stat"><b>${new Set(ALL.filter(i=>i.img).map(i=>i.img)).size}</b><span>صورة موثقة المصدر</span></div>
-      <div class="stat"><b>${SECTIONS.length}</b><span>أقسام</span></div>
-      <div class="stat"><b>${DATA.labs.items.length}</b><span>معمل وجهاز</span></div>
-    </div>
     <div class="cards feats">${FEATURES.map(([ic,t,d,href])=>
       `<a class="seccard${ic==='compare'?' tool':''}" href="${href}"><span class="ico">${svg(ic)}</span><strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('')}</div>
     <h2 class="mini">أقسام الموقع</h2>

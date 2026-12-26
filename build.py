@@ -190,6 +190,69 @@ for sec, lst in DATA.items():
 pub = {k: dict(artist=v['artist'], lic=v['lic'], page=v['page'], title=v['title'].replace('File:', ''))
        for k, v in imgs.items()}
 
+
+# ---------- صفحة إحصاءات غير مربوطة بأي لينك ----------
+import datetime, zoneinfo
+_cairo = datetime.datetime.now(zoneinfo.ZoneInfo("Africa/Cairo"))
+_months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
+_stamp = "%d %s %d — %02d:%02d" % (_cairo.day, _months[_cairo.month-1], _cairo.year, _cairo.hour, _cairo.minute)
+_n_items = sum(len(v['items']) for v in DATA.values())
+_n_tests = len(DATA['tests']['items'])
+_n_imgs = len({it['img'] for v in DATA.values() for it in v['items'] if it['img']})
+_n_withimg = sum(1 for v in DATA.values() for it in v['items'] if it['img'])
+_rows = "".join(
+    "<tr><td>%s</td><td>%d</td><td>%d</td></tr>" % (s['title'], len(DATA[s['id']]['items']),
+        sum(1 for i in DATA[s['id']]['items'] if i['img'])) for s in SECTIONS)
+_lv = {l: sum(1 for t in DATA['tests']['items'] if t['level'] == l) for l in (1, 2, 3)}
+_html = """<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>إحصاءات الموقع</title>
+<style>
+ :root{--navy:#001C43;--gold:#D4A23C;--bg:#EBEFF8}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#0E2038}
+ header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:18px 20px}
+ header b{font-size:17px}
+ header span{display:block;color:rgba(255,255,255,.72);font-size:12.5px;margin-top:4px}
+ main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+ .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 18px}
+ .n{background:#fff;border:1px solid #DCE4F2;border-radius:14px;padding:14px 12px;text-align:center}
+ .n b{display:block;font-size:26px;color:var(--navy)}
+ .n span{font-size:12.5px;color:#4B5C77}
+ table{width:100%%;border-collapse:collapse;background:#fff;border:1px solid #DCE4F2;border-radius:14px;overflow:hidden;font-size:13.5px}
+ th,td{padding:9px 12px;text-align:start;border-bottom:1px solid #E7EDF7}
+ th{background:#F4F7FD;font-weight:700;color:#243B5A}
+ tr:last-child td{border-bottom:0}
+ .meta{margin-top:14px;font-size:12.5px;color:#4B5C77;text-align:center}
+ h2{font-size:15px;margin:20px 0 8px;color:var(--navy)}
+</style></head><body>
+<header><b>إحصاءات بنك تحاليل</b><span>صفحة داخلية للعرض فقط — غير مربوطة بأي مكان في الموقع وغير مفهرسة.</span></header>
+<main>
+ <div class="nums">
+  <div class="n"><b>%d</b><span>تحليل مشروح</span></div>
+  <div class="n"><b>%d</b><span>عنصر في الموقع</span></div>
+  <div class="n"><b>%d</b><span>صورة موثقة المصدر</span></div>
+  <div class="n"><b>%d</b><span>أقسام</span></div>
+  <div class="n"><b>%d</b><span>معامل وجهاز</span></div>
+ </div>
+ <h2>التفصيل حسب القسم</h2>
+ <table><thead><tr><th>القسم</th><th>عناصر</th><th>بصورة</th></tr></thead><tbody>%s</tbody></table>
+ <h2>التحاليل حسب المستوى</h2>
+ <table><thead><tr><th>المستوى</th><th>عدد التحاليل</th><th></th></tr></thead><tbody>
+  <tr><td>أساسي</td><td>%d</td><td></td></tr>
+  <tr><td>متوسط</td><td>%d</td><td></td></tr>
+  <tr><td>متقدم</td><td>%d</td><td></td></tr>
+ </tbody></table>
+ <p class="meta">آخر تحديث للبيانات: %s (توقيت القاهرة) — الأرقام بتتحسب لوحدها وقت بناء الموقع.</p>
+</main></body></html>
+""" % (_n_tests, _n_items, _n_imgs, len(SECTIONS), len(DATA['labs']['items']), _rows,
+       _lv[1], _lv[2], _lv[3], _stamp)
+open(os.path.join(BASE, 'stats.html'), 'w', encoding='utf-8').write(_html)
+print('stats.html written', _stamp, _n_tests, _n_items, _n_imgs)
+
 js = "window.LAB = " + json.dumps(dict(sections=SECTIONS, data=DATA, images=pub), ensure_ascii=False) + ";\n"
 open(os.path.join(BASE, 'assets', 'data.js'), 'w', encoding='utf-8').write(js)
 
