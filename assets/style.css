@@ -403,3 +403,40 @@ tr:hover td{background:var(--brand-soft)}
 .zoombar button.danger{color:#9b1c1c;border-color:#e8b4b4}
 [data-theme="dark"] .zoombar button.danger{color:#f3a1a1;border-color:#5a2a2a}
 .empty.big a{font-weight:800}
+
+/* ==== بوابة الحساب (Supabase) ==== */
+body.lbg-locked{overflow:hidden}
+.lbgate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(0,20,48,.86);backdrop-filter:blur(3px);overflow:auto}
+.lbg-wrap{width:100%;max-width:420px;margin:auto}
+.lbg-card{background:#fff;border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 60px rgba(0,0,0,.45),0 0 0 1px rgba(212,162,60,.45)}
+.lbg-logo{display:flex;justify-content:center;margin-bottom:6px}
+.lbg-logo img{width:56px;height:56px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(212,162,60,.5)}
+.lbg-title{margin:6px 0 4px;font-size:20px;font-weight:800;color:#001c43;text-align:center}
+.lbg-sub{margin:0 0 14px;font-size:12.5px;line-height:1.8;color:#4a5a70;text-align:center}
+.lbg-form{display:flex;flex-direction:column;gap:10px}
+.lbg-extra{display:flex;flex-direction:column;gap:10px}
+.lbg-student{display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:12px;background:#f4f8ff;border:1px solid #dbe7f7}
+.lbg-student[hidden]{display:none}
+.lbg-field{display:flex;flex-direction:column;gap:5px}
+.lbg-lbl{font-size:12.5px;font-weight:700;color:#001c43}
+.lbg-input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #cfdbea;background:#fbfdff;
+  font-family:inherit;font-size:14px;color:#001c43}
+.lbg-input[dir=ltr]{text-align:left}
+.lbg-input:focus{outline:none;border-color:#0b6bcb;box-shadow:0 0 0 3px rgba(11,107,203,.15)}
+.lbg-btn{margin-top:4px;padding:12px;border:none;border-radius:12px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;
+  color:#fff;background:linear-gradient(180deg,#0b6bcb,#0a4f96);box-shadow:0 6px 18px rgba(11,107,203,.28)}
+.lbg-btn:disabled{opacity:.6;cursor:default}
+.lbg-swap{margin-top:2px;padding:8px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#0a4f96}
+.lbg-note{margin:2px 0 0;font-size:11px;line-height:1.7;color:#6b7c93;text-align:center}
+.lbg-msg{font-size:12.5px;line-height:1.7;border-radius:10px;padding:0}
+.lbg-msg:empty{display:none}
+.lbg-msg.bad{padding:8px 10px;background:#fff1f0;border:1px solid #ffc9c4;color:#a32017}
+.lbg-msg.ok{padding:8px 10px;background:#eefbf1;border:1px solid #bfe8c9;color:#1d6b34}
+.lbg-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;background:#0b2b52;color:#fff;border:1px solid rgba(212,162,60,.6);
+  border-radius:12px;padding:10px 14px;font-size:12.5px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+@media(max-width:420px){
+  .lbg-card{padding:18px 14px 14px;border-radius:16px}
+  .lbg-title{font-size:18px}
+  .lbg-input{font-size:16px}
+}

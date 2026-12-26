@@ -1,0 +1,185 @@
+/* بوابة الحساب — Supabase Auth (بدون أي مكتبة خارجية) */
+(function () {
+  'use strict';
+  var SB = 'https://wbieztytnduckokjjail.supabase.co';
+  var KEY = 'sb_publishable_elMfmE2RxUj5-mc9mmYNIw_evj15c9y';
+  var SKEY = 'labbank_session_v1';
+  var GATE_ID = 'lbgate';
+
+  function store(s) { try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { return null; } }
+  function clear() { try { localStorage.removeItem(SKEY); } catch (e) {} }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var h = { 'apikey': KEY, 'Content-Type': 'application/json' };
+    if (opts.token) h['Authorization'] = 'Bearer ' + opts.token;
+    if (opts.headers) for (var k in opts.headers) h[k] = opts.headers[k];
+    return fetch(SB + path, { method: opts.method || 'GET', headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
+      .then(function (r) {
+        return r.text().then(function (t) {
+          var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { d = { raw: t }; }
+          if (!r.ok) { var err = new Error((d && (d.msg || d.message || d.error_description || d.error)) || ('HTTP ' + r.status)); err.status = r.status; err.data = d; throw err; }
+          return d;
+        });
+      });
+  }
+
+  function sessFromAuth(d) {
+    if (!d || !d.access_token) return null;
+    return { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() + ((d.expires_in || 3600) * 1000), uid: (d.user && d.user.id) || null, email: (d.user && d.user.email) || '' };
+  }
+
+  function refresh(s) {
+    if (!s || !s.refresh_token) return Promise.resolve(null);
+    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh_token } })
+      .then(function (d) { var n = sessFromAuth(d); if (n) { n.email = n.email || s.email; store(n); } return n; })
+      .catch(function () { return null; });
+  }
+
+  function validSession() {
+    var s = load();
+    if (!s || !s.access_token) return Promise.resolve(null);
+    if (s.expires_at && s.expires_at - Date.now() > 60000) return Promise.resolve(s);
+    return refresh(s);
+  }
+
+  function online() {
+    return new Promise(function (res) {
+      var done = false;
+      var t = setTimeout(function () { if (!done) { done = true; res(false); } }, 5000);
+      api('/auth/v1/health').then(function () { if (!done) { done = true; clearTimeout(t); res(true); } })
+        .catch(function () { if (!done) { done = true; clearTimeout(t); res(false); } });
+    });
+  }
+
+  var JOBS = [['student', 'طالب'], ['employee', 'موظف'], ['self', 'صاحب عمل / حر'], ['researcher', 'باحث'], ['other', 'أخرى']];
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  function build(mode) {
+    var wrap = el('div', 'lbg-wrap');
+    var card = el('div', 'lbg-card');
+    card.appendChild(el('div', 'lbg-logo', '<img src="assets/emblem.png" alt="بنك تحاليل">'));
+    card.appendChild(el('h2', 'lbg-title', mode === 'signup' ? 'إنشاء حساب جديد' : 'تسجيل الدخول'));
+    card.appendChild(el('p', 'lbg-sub', 'بنك تحاليل — دخول بحساب شخصي للوصول لكل التحاليل وأداة المقارنة.'));
+
+    var form = el('form', 'lbg-form');
+    var msg = el('div', 'lbg-msg');
+    msg.setAttribute('role', 'status');
+
+    function field(label, name, type, extra) {
+      var w = el('label', 'lbg-field');
+      w.appendChild(el('span', 'lbg-lbl', label));
+      var i = document.createElement(type === 'select' ? 'select' : 'input');
+      i.name = name; i.className = 'lbg-input';
+      if (type === 'select') { (extra || []).forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; i.appendChild(op); }); }
+      else { i.type = type; if (extra) for (var k in extra) i.setAttribute(k, extra[k]); }
+      w.appendChild(i);
+      return w;
+    }
+
+    form.appendChild(field('البريد الإلكتروني (Email)', 'email', 'email', { required: 'required', autocomplete: 'email', dir: 'ltr', placeholder: 'you@example.com' }));
+    form.appendChild(field('كلمة السر (Password)', 'password', 'password', { required: 'required', autocomplete: mode === 'signup' ? 'new-password' : 'current-password', minlength: '8', dir: 'ltr' }));
+
+    var extraWrap = el('div', 'lbg-extra');
+    if (mode === 'signup') {
+      extraWrap.appendChild(field('السن', 'age', 'number', { required: 'required', min: '10', max: '100', inputmode: 'numeric' }));
+      extraWrap.appendChild(field('الوظيفة', 'job', 'select', JOBS));
+      var stu = el('div', 'lbg-student');
+      stu.appendChild(field('المجال (Field of study)', 'field', 'text', { placeholder: 'مثال: تحاليل طبية' }));
+      stu.appendChild(field('الكلية (College)', 'college', 'text'));
+      stu.appendChild(field('الجامعة (University)', 'university', 'text'));
+      stu.hidden = true;
+      extraWrap.appendChild(stu);
+      form.appendChild(extraWrap);
+      form.querySelector('select[name=job]').addEventListener('change', function (e) { stu.hidden = e.target.value !== 'student'; });
+    } else {
+      form.appendChild(extraWrap);
+    }
+
+    form.appendChild(msg);
+    var submit = el('button', 'lbg-btn', mode === 'signup' ? 'إنشاء الحساب' : 'دخول');
+    submit.type = 'submit';
+    form.appendChild(submit);
+    var swap = el('button', 'lbg-swap', mode === 'signup' ? 'عندي حساب بالفعل — تسجيل الدخول' : 'معنديش حساب — إنشاء حساب جديد');
+    swap.type = 'button';
+    form.appendChild(swap);
+    form.appendChild(el('p', 'lbg-note', 'بنسأل بس على البريد وكلمة السر والسن والوظيفة (ولو طالب: المجال والكلية والجامعة). مفيش رقم قومي ولا عنوان ولا تليفون ولا صور.'));
+
+    card.appendChild(form);
+    wrap.appendChild(card);
+
+    swap.addEventListener('click', function () { mount(mode === 'signup' ? 'login' : 'signup'); });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      msg.className = 'lbg-msg'; msg.textContent = '';
+      var f = form.elements;
+      var email = (f.email.value || '').trim();
+      var pass = f.password.value || '';
+      if (!email || pass.length < 8) { msg.className = 'lbg-msg bad'; msg.textContent = 'اكتب بريد صحيح وكلمة سر 8 حروف على الأقل.'; return; }
+      submit.disabled = true;
+      submit.textContent = 'لحظة…';
+
+      if (mode === 'signup') {
+        var age = parseInt(f.age.value, 10);
+        if (!(age >= 10 && age <= 100)) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = 'اكتب سن صحيح (10 إلى 100).'; return; }
+        var job = f.job.value;
+        var prof = { email: email, age: age, job: job, field: null, college: null, university: null };
+        if (job === 'student') {
+          prof.field = (f.field.value || '').trim() || null;
+          prof.college = (f.college.value || '').trim() || null;
+          prof.university = (f.university.value || '').trim() || null;
+          if (!prof.field || !prof.college || !prof.university) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = 'لو طالب: اكتب المجال والكلية والجامعة.'; return; }
+        }
+        api('/auth/v1/signup', { method: 'POST', body: { email: email, password: pass } })
+          .then(function (d) {
+            var s = sessFromAuth(d);
+            if (!s) { msg.className = 'lbg-msg ok'; msg.textContent = 'تم إنشاء الحساب. تأكد من بريدك بعدين وارجع سجّل دخول.'; submit.disabled = false; submit.textContent = 'إنشاء الحساب'; return; }
+            store(s);
+            prof.id = s.uid;
+            return api('/rest/v1/profiles', { method: 'POST', token: s.access_token, headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: prof })
+              .then(function () { done(s); })
+              .catch(function () { done(s); });
+          })
+          .catch(function (err) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = err.status === 422 || err.status === 400 ? 'البريد ده متسجل قبل كده، جرّب تسجيل الدخول.' : 'حصلت مشكلة في إنشاء الحساب. جرّب تاني بعد شوية.'; });
+      } else {
+        api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: pass } })
+          .then(function (d) { var s = sessFromAuth(d); if (!s) throw new Error('no session'); store(s); done(s); })
+          .catch(function () { submit.disabled = false; submit.textContent = 'دخول'; msg.className = 'lbg-msg bad'; msg.textContent = 'البريد أو كلمة السر غلط.'; });
+      }
+    });
+
+    return wrap;
+  }
+
+  function done(s) { hide(); var g = document.getElementById(GATE_ID); if (g) g.setAttribute('data-user', s.email || ''); }
+
+  function mount(mode) {
+    var old = document.getElementById(GATE_ID);
+    if (old) old.remove();
+    var g = el('div', 'lbgate'); g.id = GATE_ID;
+    g.appendChild(build(mode));
+    document.body.appendChild(g);
+    document.body.classList.add('lbg-locked');
+    var first = g.querySelector('input'); if (first) setTimeout(function () { first.focus(); }, 60);
+  }
+
+  function hide() {
+    var g = document.getElementById(GATE_ID); if (g) g.remove();
+    document.body.classList.remove('lbg-locked');
+  }
+
+  function boot() {
+    validSession().then(function (s) {
+      if (s) return;
+      online().then(function (up) {
+        if (!up) { var n = el('div', 'lbg-banner', 'خدمة الحسابات مش متاحة دلوقتي — الموقع شغال عادي من غير تسجيل دخول.'); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); return; }
+        mount('login');
+      });
+    }).catch(function () {});
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
