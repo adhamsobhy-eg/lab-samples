@@ -1,7 +1,7 @@
 {"d-oval":"mi_oval","d-triple":"mi_struvite","s-schisto":"mi_schisto","s-trichuris":"mi_trichuris",
  "s-taenia":"mi_taenia","s-clc":"mi_clc","s-urine24":"mi_urine24","c-urine24":"mi_urine24",
  "p-24h":"mi_urine24","p-separation":"eq_centrifuge","x-ogtt":"mi_gtt","x-retic":"mi_retic",
- "x-film":"mi_bloodfilm","x-koh":"mi_koh","x-stoolculture":"mi_macconkey","x-throatculture":"mi_throat",
+ "x-film":"mi_bloodfilm","x-koh":"mi_koh","x-stoolculture":"mi_macconkey","x-throatculture":"lab_culture",
  "x-ana":"mi_ana","x-afb":"mi_afb","x-gram":"mi_gnb","x-bloodculture":"mi_bc_growth",
  "x-urineculture":"mi_cled","m-malaria":"mi_malaria","m-culture-as":"mi_gpc","m-fungal":"mi_koh",
  "m-afbculture":"mi_afb","m-semenculture":"mi_semen","s-stool":"mi_stooliodine","d-artifact":"mi_stooliodine"}

@@ -67,7 +67,10 @@ def ann(text, terms):
                 continue
             j = i + len(ar)
             nxt = text[j] if j < n else ''
-            if nxt and (nxt in AR_LETTERS or nxt in '(（'):
+            prv = text[i-1] if i else ''
+            if nxt and (nxt in AR_LETTERS or nxt in '(（)'):
+                continue
+            if prv and prv in '(（':
                 continue
             hit = (ar, en)
             break
@@ -172,7 +175,7 @@ for sec, lst in allsec:
                    group=g, level=it.get('level'), kw=it.get('kw', ''),
                    fields=[dict(label=a, text=b) for a, b in fields_for(sec, it) if b])
         for f in rec['fields']:
-            if f['label'] in ('العينة المطلوبة', 'الأنبوب'):
+            if f['label'] == 'العينة المطلوبة':
                 f['text'] = ann(f['text'], SAMPLE_TERMS)
             elif f['label'] != 'المصدر':
                 f['text'] = ann(f['text'], CHEM_TOOL_TERMS)

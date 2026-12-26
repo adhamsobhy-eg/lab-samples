@@ -811,13 +811,13 @@
  },
  "eq_hematology2": {
   "file": "assets/img/eq_hematology2.jpg",
-  "title": "File:Laboratory equipment on a bench(GN11960).jpg",
-  "lic": "CC0",
-  "artist": "State Government Photographer",
-  "page": "https://commons.wikimedia.org/wiki/File:Laboratory_equipment_on_a_bench(GN11960).jpg",
-  "desc": "Equipment in Lands Department photo - lithographic department (G. Brooks)",
-  "w": 3264,
-  "h": 2448
+  "title": "File:Automated hematology analyzer.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ptrump16",
+  "page": "https://commons.wikimedia.org/wiki/File:Automated_hematology_analyzer.jpg",
+  "desc": "Automated haematology analyser",
+  "w": 900,
+  "h": 675
  },
  "eq_chemistry": {
   "file": "assets/img/eq_chemistry.jpg",
@@ -831,13 +831,13 @@
  },
  "eq_chemistry2": {
   "file": "assets/img/eq_chemistry2.jpg",
-  "title": "File:Laboratory equipment on a bench(GN11961).jpg",
-  "lic": "CC0",
-  "artist": "State Government Photographer",
-  "page": "https://commons.wikimedia.org/wiki/File:Laboratory_equipment_on_a_bench(GN11961).jpg",
-  "desc": "Equipment in Lands Department photo - lithographic department (G. Brooks)",
-  "w": 3264,
-  "h": 2448
+  "title": "File:Biochemistry Analyzer.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Aliva Sahoo",
+  "page": "https://commons.wikimedia.org/wiki/File:Biochemistry_Analyzer.jpg",
+  "desc": "Biochemistry analyser",
+  "w": 900,
+  "h": 675
  },
  "eq_immunoassay": {
   "file": "assets/img/eq_immunoassay.jpg",
@@ -971,13 +971,13 @@
  },
  "eq_coagulation": {
   "file": "assets/img/eq_coagulation.jpg",
-  "title": "File:Some standard blood testing equipment on Swedish vårdcentral.jpg",
-  "lic": "CC BY 3.0",
-  "artist": "Calle Eklund/V-wolf",
-  "page": "https://commons.wikimedia.org/wiki/File:Some_standard_blood_testing_equipment_on_Swedish_v%C3%A5rdcentral.jpg",
-  "desc": "Vaquette tubes, surgical tape and other standard blood testing equipment on Swedish \"vårdcentral\" (health centre).",
-  "w": 4560,
-  "h": 3078
+  "title": "File:Coagulation analyzer.jpg",
+  "lic": "CC BY 4.0",
+  "artist": "Bondarev.gal",
+  "page": "https://commons.wikimedia.org/wiki/File:Coagulation_analyzer.jpg",
+  "desc": "Coagulation analyser",
+  "w": 900,
+  "h": 675
  },
  "mi_oval": {
   "file": "assets/img/mi_oval.jpg",
@@ -1198,5 +1198,15 @@
   "desc": "Iodine and saline wet mount preparation for stool examination",
   "w": 571,
   "h": 494
+ },
+ "sm_sputumcup": {
+  "file": "assets/img/sm_sputumcup.jpg",
+  "title": "File:Microbiological specimen containers.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Microbiological_specimen_containers.jpg",
+  "desc": "Sputum specimen containers",
+  "w": 900,
+  "h": 675
  }
 }
