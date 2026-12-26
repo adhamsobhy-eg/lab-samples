@@ -569,12 +569,12 @@
     const probe = new Image();
     probe.onload = ()=>{
       const f = document.getElementById('fav');
-      if(f) f.href = 'assets/logo.png';
+      if(f) f.href = 'assets/favicon.png';
       document.querySelectorAll('.logo .logochar').forEach(e=>e.style.display='none');
       document.querySelectorAll('.logo img').forEach(e=>e.style.display='block');
     };
     probe.onerror = ()=>{ document.querySelectorAll('.logo img').forEach(e=>e.remove()); };
-    probe.src = 'assets/logo.png';
+    probe.src = 'assets/emblem.png';
   })();
 
   // ---------- router ----------
