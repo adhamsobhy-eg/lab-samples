@@ -100,13 +100,24 @@
     }
 
     form.appendChild(msg);
+    var consent = null;
+    if (mode === 'signup') {
+      var cl = el('label', 'lbg-consent');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.name = 'consent'; cb.id = 'lbg-consent-box';
+      var cs = document.createElement('span');
+      cs.innerHTML = 'أوافق على <a href="#/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a> وعلى إنشاء حساب بهذه البيانات.';
+      cl.appendChild(cb); cl.appendChild(cs);
+      form.appendChild(cl);
+      consent = cb;
+    }
     var submit = el('button', 'lbg-btn', mode === 'signup' ? 'إنشاء الحساب' : 'دخول');
     submit.type = 'submit';
     form.appendChild(submit);
     var swap = el('button', 'lbg-swap', mode === 'signup' ? 'لدي حساب بالفعل — تسجيل الدخول' : 'ليس لدي حساب — إنشاء حساب جديد');
     swap.type = 'button';
     form.appendChild(swap);
-    form.appendChild(el('p', 'lbg-note', 'نسأل فقط عن البريد وكلمة السر والسن والوظيفة (وإن كنت طالبًا: المجال والكلية والجامعة). لا نطلب رقمًا قوميًا ولا عنوانًا ولا هاتفًا ولا صورة.'));
+    form.appendChild(el('p', 'lbg-note', 'نسأل فقط عن البريد وكلمة السر والسن والوظيفة (وإن كنت طالبًا: المجال والكلية والجامعة). لا نطلب رقمًا قوميًا ولا عنوانًا ولا هاتفًا ولا صورة. السن الأدنى ١٦ سنة، والتفاصيل في سياسة الخصوصية.'));
 
     card.appendChild(form);
     wrap.appendChild(card);
@@ -124,8 +135,14 @@
       submit.textContent = 'لحظة…';
 
       if (mode === 'signup') {
+        if (consent && !consent.checked) {
+          submit.disabled = false; submit.textContent = 'إنشاء الحساب';
+          msg.className = 'lbg-msg bad'; msg.textContent = 'لازم توافق على سياسة الخصوصية قبل إنشاء الحساب.';
+          if (consent.parentNode) consent.parentNode.classList.add('bad');
+          return;
+        }
         var age = parseInt(f.age.value, 10);
-        if (!(age >= 10 && age <= 100)) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = 'اكتب سنًا صحيحًا (١٠ إلى ١٠٠).'; return; }
+        if (!(age >= 16 && age <= 100)) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = 'السن الأدنى للتسجيل ١٦ سنة. اكتب سنًا بين ١٦ و١٠٠.'; return; }
         var job = f.job.value;
         var prof = { email: email, age: age, job: job, field: null, college: null, university: null };
         if (job === 'student') {
