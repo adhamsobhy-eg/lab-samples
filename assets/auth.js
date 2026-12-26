@@ -103,7 +103,7 @@
     var submit = el('button', 'lbg-btn', mode === 'signup' ? 'إنشاء الحساب' : 'دخول');
     submit.type = 'submit';
     form.appendChild(submit);
-    var swap = el('button', 'lbg-swap', mode === 'signup' ? 'عندي حساب بالفعل — تسجيل الدخول' : 'معنديش حساب — إنشاء حساب جديد');
+    var swap = el('button', 'lbg-swap', mode === 'signup' ? 'لدي حساب بالفعل — تسجيل الدخول' : 'ليس لدي حساب — إنشاء حساب جديد');
     swap.type = 'button';
     form.appendChild(swap);
     form.appendChild(el('p', 'lbg-note', 'بنسأل بس على البريد وكلمة السر والسن والوظيفة (ولو طالب: المجال والكلية والجامعة). مفيش رقم قومي ولا عنوان ولا تليفون ولا صور.'));
@@ -119,36 +119,36 @@
       var f = form.elements;
       var email = (f.email.value || '').trim();
       var pass = f.password.value || '';
-      if (!email || pass.length < 8) { msg.className = 'lbg-msg bad'; msg.textContent = 'اكتب بريد صحيح وكلمة سر 8 حروف على الأقل.'; return; }
+      if (!email || pass.length < 8) { msg.className = 'lbg-msg bad'; msg.textContent = 'اكتب بريدًا صحيحًا وكلمة سر من ٨ أحرف على الأقل.'; return; }
       submit.disabled = true;
       submit.textContent = 'لحظة…';
 
       if (mode === 'signup') {
         var age = parseInt(f.age.value, 10);
-        if (!(age >= 10 && age <= 100)) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = 'اكتب سن صحيح (10 إلى 100).'; return; }
+        if (!(age >= 10 && age <= 100)) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = 'اكتب سنًا صحيحًا (١٠ إلى ١٠٠).'; return; }
         var job = f.job.value;
         var prof = { email: email, age: age, job: job, field: null, college: null, university: null };
         if (job === 'student') {
           prof.field = (f.field.value || '').trim() || null;
           prof.college = (f.college.value || '').trim() || null;
           prof.university = (f.university.value || '').trim() || null;
-          if (!prof.field || !prof.college || !prof.university) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = 'لو طالب: اكتب المجال والكلية والجامعة.'; return; }
+          if (!prof.field || !prof.college || !prof.university) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = 'إن كنت طالبًا: اكتب المجال والكلية والجامعة.'; return; }
         }
         api('/auth/v1/signup', { method: 'POST', body: { email: email, password: pass } })
           .then(function (d) {
             var s = sessFromAuth(d);
-            if (!s) { msg.className = 'lbg-msg ok'; msg.textContent = 'تم إنشاء الحساب. تأكد من بريدك بعدين وارجع سجّل دخول.'; submit.disabled = false; submit.textContent = 'إنشاء الحساب'; return; }
+            if (!s) { msg.className = 'lbg-msg ok'; msg.textContent = 'تم إنشاء الحساب. أكّد بريدك ثم سجّل الدخول.'; submit.disabled = false; submit.textContent = 'إنشاء الحساب'; return; }
             store(s);
             prof.id = s.uid;
             return api('/rest/v1/profiles', { method: 'POST', token: s.access_token, headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: prof })
               .then(function () { done(s); })
               .catch(function () { done(s); });
           })
-          .catch(function (err) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = err.status === 422 || err.status === 400 ? 'البريد ده متسجل قبل كده، جرّب تسجيل الدخول.' : 'حصلت مشكلة في إنشاء الحساب. جرّب تاني بعد شوية.'; });
+          .catch(function (err) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = err.status === 422 || err.status === 400 ? 'هذا البريد مسجّل من قبل، جرّب تسجيل الدخول.' : 'حدثت مشكلة في إنشاء الحساب. جرّب بعد قليل.'; });
       } else {
         api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: pass } })
           .then(function (d) { var s = sessFromAuth(d); if (!s) throw new Error('no session'); store(s); done(s); })
-          .catch(function () { submit.disabled = false; submit.textContent = 'دخول'; msg.className = 'lbg-msg bad'; msg.textContent = 'البريد أو كلمة السر غلط.'; });
+          .catch(function () { submit.disabled = false; submit.textContent = 'دخول'; msg.className = 'lbg-msg bad'; msg.textContent = 'البريد أو كلمة السر غير صحيح.'; });
       }
     });
 
@@ -195,7 +195,7 @@
     validSession().then(function (s) {
       if (s) { syncLogout(s); return; }
       online().then(function (up) {
-        if (!up) { var n = el('div', 'lbg-banner', 'خدمة الحسابات مش متاحة دلوقتي — الموقع شغال عادي من غير تسجيل دخول.'); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); return; }
+        if (!up) { var n = el('div', 'lbg-banner', 'خدمة الحسابات غير متاحة الآن — الموقع يعمل عاديًا دون تسجيل دخول.'); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); return; }
         mount('login');
       });
     }).catch(function () {});
