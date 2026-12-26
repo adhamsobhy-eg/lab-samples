@@ -23,6 +23,64 @@ SECTIONS = [
  dict(id="labs", title="المعامل المصرية والأجهزة", intro="التحاليل اللي بتتعمل فعلًا في معامل مصر، والأجهزة اللي بيشتغل عليها الفني، بمصادرها."),
 ]
 
+
+# ---------- أسماء ثنائية اللغة: «العربي» (English) ----------
+SAMPLE_TERMS = [
+ ("سائل النخاع الشوكي","Cerebrospinal fluid"), ("سائل النخاع","Cerebrospinal fluid"),
+ ("بول ٢٤ ساعة","24-hour urine"), ("كل بول 24 ساعة","24-hour urine"), ("بول مجمع 24 ساعة","24-hour urine"),
+ ("دم من كعب المولود","Heel prick blood"), ("دم كامل","Whole blood"), ("دم وريدي","Venous blood"),
+ ("دم شعري","Capillary blood"), ("دم شرياني","Arterial blood"), ("دم من كعب","Heel prick blood"),
+ ("نخاع عظم","Bone marrow"), ("سائل منوي","Semen"), ("سائل بريتوني","Peritoneal fluid"),
+ ("سائل جنبي","Pleural fluid"), ("سائل مفصلي","Synovial fluid"), ("سائل الأمنيوسي","Amniotic fluid"),
+ ("سائل التامور","Pericardial fluid"), ("سائل المعدة","Gastric fluid"), ("حصوة بولية","Urinary stone"),
+ ("مسحة أنف بلعومي","Nasopharyngeal swab"), ("مسحة حلق","Throat swab"), ("مسحة","Swab"),
+ ("بلغم","Sputum"), ("سيرم","Serum"), ("بلازما","Plasma"), ("بول","Urine"), ("براز","Stool"),
+ ("عرق","Sweat"), ("لعاب","Saliva"), ("نخاع","Bone marrow"), ("قطرة دم","Drop of blood"), ("دم","Blood"),
+]
+
+CHEM_TOOL_TERMS = [
+ ("حمض الهيدروكلوريك","Hydrochloric acid"), ("حمض البوريك","Boric acid"), ("بوريك","Boric acid"),
+ ("أوكسالات الكالسيوم","Calcium oxalate"), ("أوكسالات","Oxalate"), ("فلوريد","Fluoride"),
+ ("هيبارين","Heparin"), ("سيترات","Citrate"), ("فورمالدهيد","Formaldehyde"), ("فورمالين","Formalin"),
+ ("جلوتارالدهيد","Glutaraldehyde"), ("هيبوكلوريت","Hypochlorite"), ("كحول إيثيلي","Ethanol"),
+ ("صبغة جيمزا","Giemsa stain"), ("محلول ملحي","Saline"), ("ماصة","Pipette"), ("شريحة","Slide"),
+ ("سرنجة","Syringe"), ("ورق ترشيح","Filter paper"), ("قناني زرع الدم","Blood culture bottles"),
+ ("أنبوب إيبندورف","Microtube"), ("أنبوب نقل","Transport tube"), ("طبق الزرع","Culture plate"),
+ ("وسط نقل","Transport medium"), ("شريط كيتون","Ketone strip"),
+]
+
+AR_LETTERS = set("اأإآبتثجحخدذرزسشصضطظعغفقكلمنهويىءئؤة")
+
+def ann(text, terms):
+    """يحط (English) بعد أول ظهور لكل مصطلح، بأطول مطابقة، ومن غير ما يلمس نص عنده قوس بالفعل."""
+    if not text:
+        return text
+    ordered = sorted(terms, key=lambda t: -len(t[0]))
+    done = set()
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        hit = None
+        for ar, en in ordered:
+            if ar in done or not text.startswith(ar, i):
+                continue
+            j = i + len(ar)
+            nxt = text[j] if j < n else ''
+            if nxt and (nxt in AR_LETTERS or nxt in '(（'):
+                continue
+            hit = (ar, en)
+            break
+        if hit:
+            out.append(text[i:i+len(hit[0])] + ' (' + hit[1] + ')')
+            done.add(hit[0])
+            i += len(hit[0])
+        else:
+            out.append(text[i])
+            i += 1
+    return ''.join(out)
+
+
 # صورة توضيحية حسب قسم التحليل، لما مفيش صورة خاصة بالتحليل نفسه
 CAT_IMG = {
  "أمراض الدم": ("eq_hematology", "عدّاد دم آلي"),
@@ -113,6 +171,11 @@ for sec, lst in allsec:
                    markers=it.get('marker') and [dict(x=it['marker'][0], y=it['marker'][1], label=it['en'])] or [],
                    group=g, level=it.get('level'), kw=it.get('kw', ''),
                    fields=[dict(label=a, text=b) for a, b in fields_for(sec, it) if b])
+        for f in rec['fields']:
+            if f['label'] in ('العينة المطلوبة', 'الأنبوب'):
+                f['text'] = ann(f['text'], SAMPLE_TERMS)
+            elif f['label'] != 'المصدر':
+                f['text'] = ann(f['text'], CHEM_TOOL_TERMS)
         items.append(rec)
     DATA[sec] = dict(items=items, groups=gset)
 

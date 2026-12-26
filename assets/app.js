@@ -95,7 +95,7 @@
     return `<article class="card" id="item-${it.id}">
       ${figHTML(it)}
       <div class="body">
-        <div class="names"><h3>${esc(it.ar)} ${levelBadge(it)}</h3><span class="en">${esc(it.en)}</span></div>
+        <div class="names"><h3>${esc(it.ar)} <span class="en">(${esc(it.en)})</span> ${levelBadge(it)}</h3></div>
         ${chips?`<div class="tags">${chips}</div>`:''}
         ${flds}
         <button class="tap" data-id="${it.id}">الشرح كامل ${svg('back','ic flip')}</button>
@@ -110,7 +110,7 @@
     const it = ALL.find(i=>i.id===id); if(!it) return;
     const img = it.img ? `<img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" decoding="async">` : '';
     const cap = it.img ? `<div class="cap">${it.imgcap?`<span class="imgcap">صورة توضيحية: ${esc(it.imgcap)}</span>`:''}${credit(it.img)}</div>` : '';
-    mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)}</h3><div class="m-en">${esc(it.en)}</div>
+    mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} <span class="m-en">(${esc(it.en)})</span> ${levelBadge(it)}</h3>
       <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
       ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}`;
     if(typeof modal.showModal==='function') modal.showModal(); else modal.setAttribute('open','');
@@ -237,10 +237,9 @@
     const hits = hitsFor(v);
     res.hidden = false;
     res.innerHTML = hits.length ? hits.slice(0,14).map(it=>
-      `<button data-sec="${it.sec}" data-id="${it.id}"><span class="r-ar">${esc(it.ar)}</span>
-        <span class="r-en">${esc(it.en)}</span><span class="r-meta">${snippet(it,v)}</span></button>`).join('') +
+      `<button data-sec="${it.sec}" data-id="${it.id}"><span class="r-ar">${esc(it.ar)} <span class="r-en">(${esc(it.en)})</span></span><span class="r-meta">${snippet(it,v)}</span></button>`).join('') +
       (hits.length>14?`<button class="more" data-all="1">شوف كل النتائج (${hits.length})</button>`:'')
-      : `<div class="empty">مفيش نتيجة لـ«${esc(v)}». جرّب كلمة تانية زي «هيالينية» أو «أسطوانة» أو «CBC».</div>`;
+      : `<div class="empty">مفيش نتيجة لـ«${esc(v)}». جرّب كلمة تانية زي «هيالينية» أو «Urine» أو «CBC».</div>`;
     res.querySelectorAll('button[data-sec]').forEach(b=>b.onclick=()=>{
       res.hidden=true;
       const term=q.value; q.value='';
@@ -293,11 +292,11 @@
                        'm-afbculture','x-throatculture','x-stoolculture','x-urineculture','x-ana','x-bloodculture'];
   const REFS = ALL.filter(it => it.img && (REF_SECS.includes(it.sec) || MICRO_TESTS.includes(it.id)));
   const CHECKLIST = [
-    ['خلايا','خلايا حمراء (RBC)','خلايا صديدية (WBC)','خلايا طلائية حرشفية','خلايا طلائية انتقالية','خلايا كلوية نبيبية'],
-    ['أسطوانات','أسطوانة هيالينية','أسطوانة حبيبية','أسطوانة دموية','أسطوانة صديدية','أسطوانة شمعية'],
-    ['بلورات','أوكسالات كالسيوم','يوريك أسيد','فوسفات ثلاثية','سيستين','كوليسترول'],
-    ['كائنات','بكتيريا','خمائر','طفيليات أو بيض','شعيرات فطرية'],
-    ['عناصر أخرى','أملاح غير متبلورة','مخاط','قطرات دهن','أجسام غريبة أو أتربة']
+    ['خلايا (Cells)','خلايا حمراء (RBC)','خلايا صديدية (WBC)','خلايا طلائية حرشفية (Squamous epithelial cells)','خلايا طلائية انتقالية (Transitional cells)','خلايا كلوية نبيبية (Renal tubular cells)'],
+    ['أسطوانات (Casts)','أسطوانة هيالينية (Hyaline cast)','أسطوانة حبيبية (Granular cast)','أسطوانة دموية (RBC cast)','أسطوانة صديدية (WBC cast)','أسطوانة شمعية (Waxy cast)'],
+    ['بلورات (Crystals)','أوكسالات كالسيوم (Calcium oxalate)','يوريك أسيد (Uric acid)','فوسفات ثلاثية (Triple phosphate)','سيستين (Cystine)','كوليسترول (Cholesterol)'],
+    ['كائنات (Organisms)','بكتيريا (Bacteria)','خمائر (Yeast)','طفيليات أو بيض (Parasites or ova)','شعيرات فطرية (Fungal hyphae)'],
+    ['عناصر أخرى (Other)','أملاح غير متبلورة (Amorphous salts)','مخاط (Mucus)','قطرات دهن (Fat globules)','أجسام غريبة أو أتربة (Foreign bodies or dirt)']
   ];
   let cState = { userSrc:null, refId:null, linked:true, uz:1, ux:0, uy:0, rz:1, rx:0, ry:0, ranked:null };
 
@@ -373,7 +372,7 @@
     const img = document.getElementById('rimg');
     img.src = 'assets/img/'+it.img+'.jpg'; img.hidden=false;
     const se = document.querySelector('#rstage .stageempty'); if(se) se.remove();
-    document.getElementById('refname').textContent = it.ar+' — '+it.en;
+    document.getElementById('refname').textContent = it.ar+' ('+it.en+')';
     document.getElementById('refcredit').innerHTML = credit(it.img);
     applyT('r');
     document.querySelectorAll('.refthumb').forEach(b=>b.classList.toggle('on', b.dataset.id===id));
@@ -531,7 +530,7 @@
     out.innerHTML = `<div class="rankhead">أقرب ${top.length} صورة مرجعية — الترتيب بالتشابه البصري التقريبي (مش تشخيص)</div>` +
       top.map((s,i)=>`<button class="rankitem" data-id="${s.r.id}">
         <img src="assets/img/${s.r.img}.jpg" alt="">
-        <span class="ri-txt"><b>${esc(s.r.ar)}</b><small>${esc(s.r.en)}</small></span>
+        <span class="ri-txt"><b>${esc(s.r.ar)}</b> <small>(${esc(s.r.en)})</small></span>
         <span class="pct">${Math.max(1,Math.round(100*(1-s.d/(max*1.25))))}%</span></button>`).join('');
     out.querySelectorAll('.rankitem').forEach(b=>b.onclick=()=>{
       pickRef(b.dataset.id);
@@ -543,7 +542,7 @@
   // ---------- sources ----------
   function sourcesView(){
     const used = {};
-    ALL.forEach(it=>{ if(it.img){ (used[it.img]=used[it.img]||[]).push(it.ar); } });
+    ALL.forEach(it=>{ if(it.img){ (used[it.img]=used[it.img]||[]).push(it.ar+' ('+it.en+')'); } });
     const rows = Object.keys(used).sort().map(k=>{
       const im=IMGS[k]||{};
       return `<tr><td class="t">${esc(im.title||k)}</td><td>${esc(used[k].slice(0,6).join('، '))}${used[k].length>6?'…':''}</td>
