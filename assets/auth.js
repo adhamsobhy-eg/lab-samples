@@ -90,10 +90,11 @@
       stu.appendChild(field('المجال (Field of study)', 'field', 'text', { placeholder: 'مثال: تحاليل طبية' }));
       stu.appendChild(field('الكلية (College)', 'college', 'text'));
       stu.appendChild(field('الجامعة (University)', 'university', 'text'));
-      stu.hidden = true;
       extraWrap.appendChild(stu);
       form.appendChild(extraWrap);
-      form.querySelector('select[name=job]').addEventListener('change', function (e) { stu.hidden = e.target.value !== 'student'; });
+      var jobSel = form.querySelector('select[name=job]');
+      stu.hidden = jobSel.value !== 'student';
+      jobSel.addEventListener('change', function (e) { stu.hidden = e.target.value !== 'student'; });
     } else {
       form.appendChild(extraWrap);
     }
