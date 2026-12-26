@@ -84,7 +84,7 @@
 
     var extraWrap = el('div', 'lbg-extra');
     if (mode === 'signup') {
-      extraWrap.appendChild(field('السن', 'age', 'number', { required: 'required', min: '10', max: '100', inputmode: 'numeric' }));
+      extraWrap.appendChild(field('السن', 'age', 'number', { required: 'required', min: '16', max: '100', inputmode: 'numeric' }));
       extraWrap.appendChild(field('الوظيفة', 'job', 'select', JOBS));
       var stu = el('div', 'lbg-student');
       stu.appendChild(field('المجال (Field of study)', 'field', 'text', { placeholder: 'مثال: تحاليل طبية' }));
@@ -137,7 +137,7 @@
       if (mode === 'signup') {
         if (consent && !consent.checked) {
           submit.disabled = false; submit.textContent = 'إنشاء الحساب';
-          msg.className = 'lbg-msg bad'; msg.textContent = 'لازم توافق على سياسة الخصوصية قبل إنشاء الحساب.';
+          msg.className = 'lbg-msg bad'; msg.textContent = 'يجب الموافقة على سياسة الخصوصية قبل إنشاء الحساب.';
           if (consent.parentNode) consent.parentNode.classList.add('bad');
           return;
         }
