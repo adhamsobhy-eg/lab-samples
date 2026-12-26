@@ -798,5 +798,405 @@
   "desc": "Urine cytology, squamous epithelial cells",
   "w": 848,
   "h": 640
+ },
+ "eq_hematology": {
+  "file": "assets/img/eq_hematology.jpg",
+  "title": "File:CBC Analyzer.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Aliva Sahoo",
+  "page": "https://commons.wikimedia.org/wiki/File:CBC_Analyzer.jpg",
+  "desc": "A CBC analyzer is a medical device, such as the Mindray BC-5000 in the image, that performs a complete blood count test. It measures various parameters like white blood cells (WBC), red blood cells (R",
+  "w": 3400,
+  "h": 4096
+ },
+ "eq_hematology2": {
+  "file": "assets/img/eq_hematology2.jpg",
+  "title": "File:Laboratory equipment on a bench(GN11960).jpg",
+  "lic": "CC0",
+  "artist": "State Government Photographer",
+  "page": "https://commons.wikimedia.org/wiki/File:Laboratory_equipment_on_a_bench(GN11960).jpg",
+  "desc": "Equipment in Lands Department photo - lithographic department (G. Brooks)",
+  "w": 3264,
+  "h": 2448
+ },
+ "eq_chemistry": {
+  "file": "assets/img/eq_chemistry.jpg",
+  "title": "File:DU640 spectrophotometer.jpg",
+  "lic": "Public domain",
+  "artist": "TimVickers",
+  "page": "https://commons.wikimedia.org/wiki/File:DU640_spectrophotometer.jpg",
+  "desc": "Temperature-controlled Beckman DU640 spectrophotometer",
+  "w": 3984,
+  "h": 2298
+ },
+ "eq_chemistry2": {
+  "file": "assets/img/eq_chemistry2.jpg",
+  "title": "File:Laboratory equipment on a bench(GN11961).jpg",
+  "lic": "CC0",
+  "artist": "State Government Photographer",
+  "page": "https://commons.wikimedia.org/wiki/File:Laboratory_equipment_on_a_bench(GN11961).jpg",
+  "desc": "Equipment in Lands Department photo - lithographic department (G. Brooks)",
+  "w": 3264,
+  "h": 2448
+ },
+ "eq_immunoassay": {
+  "file": "assets/img/eq_immunoassay.jpg",
+  "title": "File:Assay plate carousel.jpg",
+  "lic": "Public domain",
+  "artist": "National Institute of Allergy and Infectious Diseases",
+  "page": "https://commons.wikimedia.org/wiki/File:Assay_plate_carousel.jpg",
+  "desc": "A carousel system to store assay plates used in high-throughput screening process. This image is from video titled \"Using 3D Printing to Advance Science\" created by NIAID.",
+  "w": 1421,
+  "h": 799
+ },
+ "eq_elisa": {
+  "file": "assets/img/eq_elisa.jpg",
+  "title": "File:Robot arm handles an assay plate.jpg",
+  "lic": "Public domain",
+  "artist": "National Institute of Allergy and Infectious Diseases",
+  "page": "https://commons.wikimedia.org/wiki/File:Robot_arm_handles_an_assay_plate.jpg",
+  "desc": "A robot arm handles an assay plate in high-throughput screening process. This image is from video titled \"Using 3D Printing to Advance Science\" created by NIAID.",
+  "w": 1464,
+  "h": 824
+ },
+ "eq_bloodgas": {
+  "file": "assets/img/eq_bloodgas.jpg",
+  "title": "File:Venous and arterial blood.jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Wesalius",
+  "page": "https://commons.wikimedia.org/wiki/File:Venous_and_arterial_blood.jpg",
+  "desc": "Difference in hue between arterial (brighter) and venous (darker) blood",
+  "w": 2448,
+  "h": 3264
+ },
+ "eq_hplc": {
+  "file": "assets/img/eq_hplc.jpg",
+  "title": "File:Microvolume UV-Vis spectrophotometry - Implen NanoPhotometer NP80.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Julia Ionov (Designer365)",
+  "page": "https://commons.wikimedia.org/wiki/File:Microvolume_UV-Vis_spectrophotometry_-_Implen_NanoPhotometer_NP80.jpg",
+  "desc": "A researcher applies a small-volume liquid sample to the measurement surface of an Implen NanoPhotometer NP80 UV-Vis spectrophotometer using a micropipette. Microvolume spectrophotometry enables absor",
+  "w": 3840,
+  "h": 2160
+ },
+ "eq_urine": {
+  "file": "assets/img/eq_urine.jpg",
+  "title": "File:Human urine sample in a glass - 20080606.jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Katarighe.",
+  "page": "https://commons.wikimedia.org/wiki/File:Human_urine_sample_in_a_glass_-_20080606.jpg",
+  "desc": "A human urine sample in a glass.",
+  "w": 2592,
+  "h": 1944
+ },
+ "eq_bloodculture": {
+  "file": "assets/img/eq_bloodculture.jpg",
+  "title": "File:Positive BD Bactec blood culture vial expressing turbidity-Serratia marcescens.jpg",
+  "lic": "CC0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Positive_BD_Bactec_blood_culture_vial_expressing_turbidity-Serratia_marcescens.jpg",
+  "desc": "Positive BD Bactec blood culture vial expressing turbidity, indicating the presence of Serratia marcescens, a pathogen associated with bloodstream infections",
+  "w": 3000,
+  "h": 4000
+ },
+ "eq_microbiology": {
+  "file": "assets/img/eq_microbiology.jpg",
+  "title": "File:Pure Isolated colonies of Staphylococcus aureus on Blood agar.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Pure_Isolated_colonies_of_Staphylococcus_aureus_on_Blood_agar.jpg",
+  "desc": "Pure Isolated colonies of Staphylococcus aureus on Blood agar",
+  "w": 8000,
+  "h": 6000
+ },
+ "eq_pcr": {
+  "file": "assets/img/eq_pcr.jpg",
+  "title": "File:Thermal cycler for PCR.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Juan Carlos Fonseca Mata",
+  "page": "https://commons.wikimedia.org/wiki/File:Thermal_cycler_for_PCR.jpg",
+  "desc": "Thermal cycler used to amplify segments of DNA via the polymerase chain reaction (PCR).",
+  "w": 1944,
+  "h": 2592
+ },
+ "eq_flowcytometry": {
+  "file": "assets/img/eq_flowcytometry.jpg",
+  "title": "File:Flow Cytometer (NIH BioArt 160).png",
+  "lic": "Public domain",
+  "artist": "Courtesy of NIAID Ryan Kissinger",
+  "page": "https://commons.wikimedia.org/wiki/File:Flow_Cytometer_(NIH_BioArt_160).png",
+  "desc": "Flow Cytometry Machine",
+  "w": 1542,
+  "h": 1476
+ },
+ "eq_centrifuge": {
+  "file": "assets/img/eq_centrifuge.jpg",
+  "title": "File:Centrifuge in Laboratory 1.jpg",
+  "lic": "CC0",
+  "artist": "Ivangiesen",
+  "page": "https://commons.wikimedia.org/wiki/File:Centrifuge_in_Laboratory_1.jpg",
+  "desc": "A centrifuge with its lid open inside a lab room.",
+  "w": 3024,
+  "h": 4032
+ },
+ "eq_microscope": {
+  "file": "assets/img/eq_microscope.jpg",
+  "title": "File:A Binocular Microscope.jpg",
+  "lic": "CC0",
+  "artist": "Suneksiriaaron",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Binocular_Microscope.jpg",
+  "desc": "A binocular compound microscope used to visualize micro-organisms in a laboratory. Image is a side view showing a partial view of the objective lenses, partial view of the eye pieces, the revolving ne",
+  "w": 3060,
+  "h": 4080
+ },
+ "eq_autoclave": {
+  "file": "assets/img/eq_autoclave.jpg",
+  "title": "File:Dry sterilizer, Autoclave.JPG",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Делфина",
+  "page": "https://commons.wikimedia.org/wiki/File:Dry_sterilizer,_Autoclave.JPG",
+  "desc": "Autoclave",
+  "w": 4320,
+  "h": 3240
+ },
+ "eq_bloodbank": {
+  "file": "assets/img/eq_bloodbank.jpg",
+  "title": "File:Canadian Blood Services Brampton.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Kazuha1029",
+  "page": "https://commons.wikimedia.org/wiki/File:Canadian_Blood_Services_Brampton.jpg",
+  "desc": "This is Canadian Blood Services' Plaasma Donor Centre, located in Brampton, Ontario.",
+  "w": 3879,
+  "h": 2504
+ },
+ "eq_coagulation": {
+  "file": "assets/img/eq_coagulation.jpg",
+  "title": "File:Some standard blood testing equipment on Swedish vårdcentral.jpg",
+  "lic": "CC BY 3.0",
+  "artist": "Calle Eklund/V-wolf",
+  "page": "https://commons.wikimedia.org/wiki/File:Some_standard_blood_testing_equipment_on_Swedish_v%C3%A5rdcentral.jpg",
+  "desc": "Vaquette tubes, surgical tape and other standard blood testing equipment on Swedish \"vårdcentral\" (health centre).",
+  "w": 4560,
+  "h": 3078
+ },
+ "mi_oval": {
+  "file": "assets/img/mi_oval.jpg",
+  "title": "File:Oval Fat Bodies in Urine Microscopy.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Oval_Fat_Bodies_in_Urine_Microscopy.jpg",
+  "desc": "The presence of oval fat bodies in urine microscopy can be an important finding with various clinical implications. Oval fat bodies are not normally present in urine, and their presence may suggest ce",
+  "w": 3264,
+  "h": 2448
+ },
+ "mi_struvite": {
+  "file": "assets/img/mi_struvite.jpg",
+  "title": "File:Struvite crystals (urine) - Strüvit kristalleri (idrar) - 01.png",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Doruk Salancı",
+  "page": "https://commons.wikimedia.org/wiki/File:Struvite_crystals_(urine)_-_Str%C3%BCvit_kristalleri_(idrar)_-_01.png",
+  "desc": "Struvite (magnesium ammonium phosphate / triple phosphate) crystals in a human urine sample with a pH of 9, as detected by an automated urinalysis system. Along with them; abundant amorphous phosphate",
+  "w": 1280,
+  "h": 960
+ },
+ "mi_schisto": {
+  "file": "assets/img/mi_schisto.jpg",
+  "title": "File:Schistosoma mansoni egg (01).png",
+  "lic": "CC BY 2.0",
+  "artist": "Servier Medical Art",
+  "page": "https://commons.wikimedia.org/wiki/File:Schistosoma_mansoni_egg_(01).png",
+  "desc": ": Schistosoma mansoni egg",
+  "w": 1270,
+  "h": 1096
+ },
+ "mi_trichuris": {
+  "file": "assets/img/mi_trichuris.jpg",
+  "title": "File:Egg of Trichuris trichiura.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Microrao",
+  "page": "https://commons.wikimedia.org/wiki/File:Egg_of_Trichuris_trichiura.jpg",
+  "desc": "Egg of Trichuris trichiura",
+  "w": 1276,
+  "h": 744
+ },
+ "mi_taenia": {
+  "file": "assets/img/mi_taenia.jpg",
+  "title": "File:Taenia egg.JPG",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Joel Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Taenia_egg.JPG",
+  "desc": "An egg of Taenia pisiformis. Photo taken through a microscope at 40x.",
+  "w": 1191,
+  "h": 804
+ },
+ "mi_clc": {
+  "file": "assets/img/mi_clc.jpg",
+  "title": "File:Charcot-Leyden Crystals (51787695298).jpg",
+  "lic": "CC BY 2.0",
+  "artist": "Ed Uthman from Houston, TX, USA",
+  "page": "https://commons.wikimedia.org/wiki/File:Charcot-Leyden_Crystals_(51787695298).jpg",
+  "desc": "Embedded in allergic mucus in a case of eosinophilic sinusitis.",
+  "w": 1910,
+  "h": 1494
+ },
+ "mi_urine24": {
+  "file": "assets/img/mi_urine24.jpg",
+  "title": "File:Trace metal-free 24 hour urine container.jpg",
+  "lic": "CC BY 4.0",
+  "artist": "Johnson-Arbor K, Tefera E, Farrell J Jr.",
+  "page": "https://commons.wikimedia.org/wiki/File:Trace_metal-free_24_hour_urine_container.jpg",
+  "desc": "Trace metal-free 24 hour urine container",
+  "w": 709,
+  "h": 532
+ },
+ "mi_gtt": {
+  "file": "assets/img/mi_gtt.jpg",
+  "title": "File:Glucose tolerance test - Can't they just give me a donut or chocolate bar?.jpg",
+  "lic": "CC BY 2.0",
+  "artist": "jencu",
+  "page": "https://commons.wikimedia.org/wiki/File:Glucose_tolerance_test_-_Can%27t_they_just_give_me_a_donut_or_chocolate_bar%3F.jpg",
+  "desc": "ob 1 hour glucose load tolerance test. you fast for 2 hours, drink this in 5 minutes, and sit around for an hour, then get your blood tested. fun.",
+  "w": 600,
+  "h": 800
+ },
+ "mi_retic": {
+  "file": "assets/img/mi_retic.jpg",
+  "title": "File:Reticulocytes Human Blood Supravital Stain.jpg",
+  "lic": "CC BY 3.0",
+  "artist": "Ed Uthman, MD, pathologist, Houston, Texas, USA",
+  "page": "https://commons.wikimedia.org/wiki/File:Reticulocytes_Human_Blood_Supravital_Stain.jpg",
+  "desc": "Supravital stain of a smear of human blood from a patient with hemolytic anemia. The reticulocytes are the cells with the dark blue dots and curved linear structures (reticulum) in the cytoplasm.",
+  "w": 1008,
+  "h": 672
+ },
+ "mi_bloodfilm": {
+  "file": "assets/img/mi_bloodfilm.jpg",
+  "title": "File:Blood film 01.jpg",
+  "lic": "Public domain",
+  "artist": "CDC",
+  "page": "https://commons.wikimedia.org/wiki/File:Blood_film_01.jpg",
+  "desc": "Example of properly prepared thick and thin film blood smears to be examined (Giemsa stain). Obtained from the CDC Public Health Image Library. Image credit: CDC/Steven Glenn, Laboratory &amp; Consult",
+  "w": 1769,
+  "h": 1164
+ },
+ "mi_koh": {
+  "file": "assets/img/mi_koh.jpg",
+  "title": "File:Chlamydospores of Candida in Clinical Sample – KOH Mount Microscopy.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Chlamydospores_of_Candida_in_Clinical_Sample_%E2%80%93_KOH_Mount_Microscopy.jpg",
+  "desc": "KOH mount microscopy of a clinical specimen showing thick-walled, round chlamydospores of Candida species, a characteristic morphological feature useful for identification.",
+  "w": 4000,
+  "h": 3000
+ },
+ "mi_macconkey": {
+  "file": "assets/img/mi_macconkey.jpg",
+  "title": "File:Lactose fementing (LF), and non-lactose fermenting (NLF) colonies on MacConkey agar.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Lactose_fementing_(LF),_and_non-lactose_fermenting_(NLF)_colonies_on_MacConkey_agar.jpg",
+  "desc": "MacConkey agar is a selective and differential medium used to isolate and differentiate Gram-negative bacteria, particularly those belonging to the family Enterobacteriaceae. It's primarily used to di",
+  "w": 4160,
+  "h": 2340
+ },
+ "mi_throat": {
+  "file": "assets/img/mi_throat.jpg",
+  "title": "File:Throat Culture.png",
+  "lic": "CC BY-SA 4.0",
+  "artist": "BruceBlaus",
+  "page": "https://commons.wikimedia.org/wiki/File:Throat_Culture.png",
+  "desc": "Throat Swab.[1] being performed on actor Nicolas Cage",
+  "w": 1200,
+  "h": 1200
+ },
+ "mi_ana": {
+  "file": "assets/img/mi_ana.jpg",
+  "title": "File:Main antinuclear antibody patterns on immunofluorescence.png",
+  "lic": "CC BY 4.0",
+  "artist": "Al-Mughales JA. Minor edits by Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None Mikael Häggström, M.D.",
+  "page": "https://commons.wikimedia.org/wiki/File:Main_antinuclear_antibody_patterns_on_immunofluorescence.png",
+  "desc": "Main antinuclear antibody patterns on immunofluorescence: Speckled, homogenous, mixed, nucleolar, centromere and peripheral patterns.",
+  "w": 814,
+  "h": 596
+ },
+ "mi_afb": {
+  "file": "assets/img/mi_afb.jpg",
+  "title": "File:Acid fast bacilli (AFB) positive smear of sputum.jpg",
+  "lic": "CC0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Acid_fast_bacilli_(AFB)_positive_smear_of_sputum.jpg",
+  "desc": "Acid fast bacilli (AFB) positive smear of sputum in Ziehl–Neelsen staining at a magnification of 4000X",
+  "w": 4000,
+  "h": 2250
+ },
+ "mi_gpc": {
+  "file": "assets/img/mi_gpc.jpg",
+  "title": "File:Gram Positive Cocci in singles, pairs and clusters.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Gram_Positive_Cocci_in_singles,_pairs_and_clusters.jpg",
+  "desc": "The presence of Gram-positive cocci (GPC) in various arrangements, such as singles, pairs, and clusters, can provide important clues for bacterial identification. Here are some examples of Gram-positi",
+  "w": 4160,
+  "h": 2340
+ },
+ "mi_gnb": {
+  "file": "assets/img/mi_gnb.jpg",
+  "title": "File:Numerous Gram Negative Bacteria and Pus cells in Gram staining of sputum.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Numerous_Gram_Negative_Bacteria_and_Pus_cells_in_Gram_staining_of_sputum.jpg",
+  "desc": "Numerous Gram Negative Bacteria and Pus cells in Gram Staining of Sputum Microscopy at a Magnification of 4000X",
+  "w": 4000,
+  "h": 2250
+ },
+ "mi_bc_growth": {
+  "file": "assets/img/mi_bc_growth.jpg",
+  "title": "File:Growth of microbes in blood culture bottle.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Growth_of_microbes_in_blood_culture_bottle.jpg",
+  "desc": "Growth of microbes in blood culture bottle showing turbid",
+  "w": 4000,
+  "h": 3000
+ },
+ "mi_semen": {
+  "file": "assets/img/mi_semen.jpg",
+  "title": "File:Semen sample for Semen analysis.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:Semen_sample_for_Semen_analysis.jpg",
+  "desc": "Collected Semen for Semen analysis in a closed contained as shown above image",
+  "w": 4000,
+  "h": 3000
+ },
+ "mi_cled": {
+  "file": "assets/img/mi_cled.jpg",
+  "title": "File:PDR Klebsiella pneumoniae on CLED Agar of UTI Patient urine culture.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ajay Kumar Chaurasiya",
+  "page": "https://commons.wikimedia.org/wiki/File:PDR_Klebsiella_pneumoniae_on_CLED_Agar_of_UTI_Patient_urine_culture.jpg",
+  "desc": "\"PDR\" in this context likely stands for \"Pan Drug-Resistant,\" indicating that the Klebsiella pneumoniae strain isolated from the UTI patient's urine culture is resistant to all available antibiotics. ",
+  "w": 4000,
+  "h": 3000
+ },
+ "mi_malaria": {
+  "file": "assets/img/mi_malaria.jpg",
+  "title": "File:Plasmodium falciparum in Red Blood Cells.jpg",
+  "lic": "Public domain",
+  "artist": "Ernst Hempelmann",
+  "page": "https://commons.wikimedia.org/wiki/File:Plasmodium_falciparum_in_Red_Blood_Cells.jpg",
+  "desc": "Ring stage of Plasmodium falciparum in human red blood cells",
+  "w": 1360,
+  "h": 948
+ },
+ "mi_stooliodine": {
+  "file": "assets/img/mi_stooliodine.jpg",
+  "title": "File:Stool iodine and saline wet mount.jpg",
+  "lic": "Public domain",
+  "artist": "Microrao",
+  "page": "https://commons.wikimedia.org/wiki/File:Stool_iodine_and_saline_wet_mount.jpg",
+  "desc": "Iodine and saline wet mount preparation for stool examination",
+  "w": 571,
+  "h": 494
  }
 }

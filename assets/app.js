@@ -10,13 +10,12 @@
   const norm = s => String(s).toLowerCase()
       .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'')
       .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ؤئ]/g,'ء')
+      .replace(/[^\w\u0600-\u06FF\s]/g,' ')
       .replace(/\s+/g,' ').trim();
+  const LEVELS = {1:'أساسي', 2:'متوسط', 3:'متقدم'};
+  const LEVEL_DESC = {1:'بيتعمل في أي معمل', 2:'معمل متخصص', 3:'مركز أو مستشفى كبير'};
 
-  // index of all items
-  const ALL = [];
-  SECTIONS.forEach(s => (DATA[s.id]?.items||[]).forEach(it => ALL.push(Object.assign({secTitle:s.title}, it))));
-  const SECMAP = {}; SECTIONS.forEach(s => SECMAP[s.id]=s);
-  // inline SVG icons (no emoji dependency)
+  // ---------- icons ----------
   const ICONS = {
     tube:'<path d="M9 3h6v12.5a3 3 0 0 1-6 0V3z"/><path d="M9 9.5h6"/><path d="M8 3h8"/>',
     tubes:'<path d="M7 4v12a2 2 0 0 0 4 0V4"/><path d="M13 4v9a2 2 0 0 0 4 0V4"/><path d="M6 4h6"/><path d="M12 4h6"/>',
@@ -28,144 +27,499 @@
     dish:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/>',
     book:'<path d="M5 4h9.5a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M16.5 6H19v14h-2.5"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>',
-    moon:'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z"/>'
+    moon:'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z"/>',
+    labs:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/>',
+    compare:'<rect x="3" y="5" width="8" height="14" rx="1.6"/><rect x="13" y="5" width="8" height="14" rx="1.6"/><path d="M6.5 9.5h3M6.5 12.5h3M14.5 9.5h3M14.5 12.5h3"/>',
+    search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+    zoom:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/>',
+    check:'<path d="M4 12.5l5 5L20 6.5"/>',
+    warn:'<path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17.2v.1"/>',
+    back:'<path d="M15 5l-7 7 7 7"/>'
   };
   const svg = (k, cls) => ICONS[k] ? `<svg class="${cls||'ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>` : '';
-  const SEC_ICON = {samples:'tube',tubes:'tubes',containers:'jar',tests:'scope',pre:'clock',urine:'drop',sediment:'cells',stool:'dish'};
+  const SEC_ICON = {samples:'tube',tubes:'tubes',containers:'jar',tests:'scope',pre:'clock',urine:'drop',sediment:'cells',stool:'dish',labs:'labs'};
   const secIcon = s => svg(SEC_ICON[s.id]||'tube');
 
+  // ---------- index ----------
+  const ALL = [];
+  SECTIONS.forEach(s => (DATA[s.id]?.items||[]).forEach(it => ALL.push(Object.assign({secTitle:s.title}, it))));
+  const SECMAP = {}; SECTIONS.forEach(s => SECMAP[s.id]=s);
+  ALL.forEach(it => {
+    const f = (it.fields||[]).map(x=>x.text).join(' ');
+    it.hay = norm([it.ar, it.en, f, it.kw||'', it.group||'', it.secTitle, LEVELS[it.level]||''].join(' '));
+  });
 
-  // tabs
-  tabsEl.innerHTML = '<a href="#/home">الرئيسية</a>' +
-    SECTIONS.map(s=>`<a href="#/${s.id}" data-sec="${s.id}">${secIcon(s)} ${esc(s.title)}</a>`).join('') +
-    '<a href="#/sources">المصادر</a>';
-
+  // ---------- section strip ----------
+  tabsEl.innerHTML = SECTIONS.map(s=>`<a href="#/${s.id}" data-sec="${s.id}">${secIcon(s)} ${esc(s.title)}</a>`).join('');
   function setActiveTab(id){
     [...tabsEl.querySelectorAll('a')].forEach(a=>{
       const t = a.getAttribute('href').replace('#/','');
       a.classList.toggle('on', t===id);
     });
   }
-
-  function credit(key){
-    const im = IMGS[key]; if(!im) return '';
-    const art = im.artist || 'غير معروف';
-    return `صورة: ${esc(art)} · ${esc(im.lic||'')} · <a href="${esc(im.page)}" target="_blank" rel="noopener">ويكيميديا كومنز</a>`;
+  const NAVMAP = {home:'home', tests:'tests', sections:'sections', labs:'labs', services:'services', about:'about', compare:'compare'};
+  function setNav(key){
+    document.querySelectorAll('#navmain a').forEach(a=>a.classList.toggle('on', a.dataset.nav===key));
   }
 
+  // ---------- shared bits ----------
+  function credit(key){
+    const im = IMGS[key]; if(!im) return '';
+    return `صورة: ${esc(im.artist||'غير معروف')} · ${esc(im.lic||'')} · <a href="${esc(im.page)}" target="_blank" rel="noopener">ويكيميديا كومنز</a>`;
+  }
+  function levelBadge(it){
+    if(!it.level) return '';
+    return `<span class="lvl l${it.level}" title="${esc(LEVEL_DESC[it.level])}">${esc(LEVELS[it.level])}</span>`;
+  }
   function figHTML(it){
+    if(it.img && it.imgcap && it.sec==='tests'){
+      return `<div class="thead"><img class="thumb" src="assets/img/${it.img}.jpg" alt="${esc(it.imgcap)}" decoding="async" onerror="this.remove()">
+        <span class="thcap">${esc(it.imgcap)}</span></div>`;
+    }
+    if(!it.img && it.sec==='labs') return '';
     if(!it.img){
-      return `<div class="fig"><div class="nopic">الصورة غير متاحة بترخيص مفتوح<br><span style="opacity:.7;font-size:12px">الشرح مذكور كاملًا بالأسفل</span></div></div>`;
+      return `<div class="fig nofig"><div class="nopic">${secIcon(SECMAP[it.sec]||{id:'samples'})}<b>مفيش صورة مرخّصة للعنصر ده</b><span>الشرح كامل تحت، ومفيش صورة بديلة عشان مانضلّش.</span></div></div>`;
     }
     const mk = (it.markers||[]).map(m=>{
       const rev = m.x>62 ? ' rev':'';
       return `<button class="marker${rev}" style="left:${m.x}%;top:${m.y}%" data-id="${it.id}" aria-label="${esc(m.label)}"><span class="lbl">${esc(m.label)}</span></button>`;
     }).join('');
-    return `<div class="fig"><img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" decoding="async" onerror="this.parentNode.classList.add('imgfail');this.style.display='none'">${mk}</div>
+    const note = it.imgcap ? `<span class="imgcap">صورة توضيحية: ${esc(it.imgcap)}</span>` : '';
+    return `<div class="fig fit-${it.fit||'contain'}"><img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" decoding="async" onerror="this.parentNode.classList.add('imgfail');this.style.display='none'">${note}${mk}</div>
             <div class="cap">${credit(it.img)}</div>`;
   }
-
   function cardHTML(it){
-    const flds = it.fields.map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('');
+    const shown = (it.fields||[]).slice(0, 3);
+    const flds = shown.map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('');
+    const chips = [it.group && `<span class="tag">${esc(it.group)}</span>`].filter(Boolean).join('');
     return `<article class="card" id="item-${it.id}">
       ${figHTML(it)}
       <div class="body">
-        <div class="names"><h3>${esc(it.ar)}</h3><span class="en">${esc(it.en)}</span></div>
+        <div class="names"><h3>${esc(it.ar)} ${levelBadge(it)}</h3><span class="en">${esc(it.en)}</span></div>
+        ${chips?`<div class="tags">${chips}</div>`:''}
         ${flds}
-        <button class="tap" data-id="${it.id}">الشرح كامل</button>
+        <button class="tap" data-id="${it.id}">الشرح كامل ${svg('back','ic flip')}</button>
       </div>
     </article>`;
   }
-
-  function sectionView(id, group){
-    const s = SECMAP[id]; const d = DATA[id];
-    if(!s||!d){ location.hash='#/home'; return; }
-    const groups = d.groups||[];
-    const chips = groups.length ? `<div class="chips"><button class="chip${!group?' on':''}" data-g="">الكل</button>` +
-      groups.map(g=>`<button class="chip${group===g?' on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('') + '</div>' : '';
-    const items = group ? d.items.filter(i=>i.group===group) : d.items;
-    main.innerHTML = `<div class="sechead"><h2>${secIcon(s)} ${esc(s.title)}</h2><p>${esc(s.intro)}</p></div>
-      ${chips}<div class="grid">${items.map(cardHTML).join('')}</div>`;
-    main.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ sectionView(id, c.dataset.g||null); window.scrollTo({top:0,behavior:'smooth'}); });
-    wireCards();
-  }
-
-  function homeView(){
-    const withImg = ALL.filter(i=>i.img).length;
-    main.innerHTML = `<section class="hero">
-      <h1>كل عينة في المعمل، بصورتها وشرحها</h1>
-      <p>أطلس عربي مبسط: صور حقيقية مفتوحة الترخيص لعينات البول والبراز والدم وأنابيب السحب، وكل عنصر مكتوب بجانبه اسمه العلمي بالإنجليزي، وتحت الصورة شرح بالعربي: ما هو، ولماذا يُطلب، وماذا يعني إذا ظهر.</p>
-      <div class="stats">
-        <div class="stat"><b>${ALL.length}</b><span>عنصر مشروح</span></div>
-        <div class="stat"><b>${withImg}</b><span>عنصر بصورته</span></div>
-        <div class="stat"><b>${new Set(ALL.filter(i=>i.img).map(i=>i.img)).size}</b><span>صورة موثقة المصدر</span></div>
-        <div class="stat"><b>${SECTIONS.length}</b><span>أقسام</span></div>
-      </div>
-    </section>
-    <div class="cards">${SECTIONS.map(s=>{
-      const n=(DATA[s.id]?.items||[]).length;
-      return `<a class="seccard" href="#/${s.id}"><span class="ico">${secIcon(s)}</span><strong>${esc(s.title)}</strong><span>${esc(s.intro)}</span><span style="color:var(--brand-ink);font-weight:800">${n} عنصر</span></a>`;
-    }).join('')}</div>`;
-  }
-
-  function sourcesView(){
-    const used = {};
-    ALL.forEach(it=>{ if(it.img){ (used[it.img]=used[it.img]||[]).push(it.ar); } });
-    const rows = Object.keys(used).sort().map(k=>{
-      const im=IMGS[k]||{};
-      return `<tr><td class="t">${esc(im.title||k)}</td><td>${esc(used[k].join('، '))}</td>
-        <td class="t">${esc(im.artist||'غير معروف')}</td><td class="t">${esc(im.lic||'')}</td>
-        <td class="t"><a href="${esc(im.page||'#')}" target="_blank" rel="noopener">الصفحة الأصلية</a></td></tr>`;
-    }).join('');
-    main.innerHTML = `<div class="sechead"><h2>${svg('book')} المصادر والتراخيص</h2>
-      <p>كل صورة في الموقع مأخوذة من ويكيميديا كومنز بترخيص مفتوح، ومذكور تحتها مؤلفها وترخيصها. الصور أعيد تحجيمها فقط لتسريع التحميل، ولم تُعدل محتوياتها.</p></div>
-      <div style="overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px">
-      <table><thead><tr><th>الصورة</th><th>تُستخدم في</th><th>المؤلف</th><th>الترخيص</th><th>المصدر</th></tr></thead>
-      <tbody>${rows}</tbody></table></div>
-      <p class="tiny" style="margin-top:14px;color:var(--muted);font-size:12px">
-      تراخيص CC BY و CC BY-SA تسمح بالاستخدام مع ذكر المؤلف والترخيص، وترخيص CC BY-SA يشترط أن تُنشر الأعمال المشتقة منه بنفس الترخيص. الصور في الملكية العامة (Public Domain و CC0) لا تحتاج إذنًا. لم نستخدم أي صورة من موقع بترخيص غير واضح، ولا أي صورة تحتوي على بيانات مريض.</p>`;
-  }
-
   function wireCards(){
     main.querySelectorAll('.marker').forEach(b=>b.onclick=e=>{ e.preventDefault(); openItem(b.dataset.id); });
     main.querySelectorAll('.tap').forEach(b=>b.onclick=e=>{ e.preventDefault(); openItem(b.dataset.id); });
   }
-
   function openItem(id){
     const it = ALL.find(i=>i.id===id); if(!it) return;
     const img = it.img ? `<img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" decoding="async">` : '';
-    mbody.innerHTML = `${img}<h3>${esc(it.ar)}</h3><div class="m-en">${esc(it.en)}</div>
-      ${it.fields.map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}`;
+    const cap = it.img ? `<div class="cap">${it.imgcap?`<span class="imgcap">صورة توضيحية: ${esc(it.imgcap)}</span>`:''}${credit(it.img)}</div>` : '';
+    mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)}</h3><div class="m-en">${esc(it.en)}</div>
+      <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
+      ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}`;
     if(typeof modal.showModal==='function') modal.showModal(); else modal.setAttribute('open','');
   }
   document.getElementById('mclose').onclick=()=>modal.close();
   modal.addEventListener('click', e=>{ if(e.target===modal) modal.close(); });
 
-  // search
+  // ---------- home ----------
+  const FEATURES = [
+    ['scope','بنك التحاليل','كل التحاليل من الأبسط للأصعب: العينة، الأنبوب، الجهاز، وقت النتيجة، والقيم الطبيعية.','#/tests'],
+    ['cells','رسابة البول والبراز','خلايا وأسطوانات وبلورات وطفيليات بصور مرجعية موثقة المصدر.','#/sediment'],
+    ['labs','المعامل المصرية والأجهزة','التحاليل اللي بتتعمل في المختبر ومكة والرعاية الصحية وقناة السويس، والأجهزة اللي بتشتغل عليها.','#/labs'],
+    ['compare','قارن صورة عينة','ارفع صورة من الميكروسكوب وشوف أقرب الصور المرجعية جنبها بنفس المقاس.','#/compare'],
+    ['book','مصادر علمية','كل صورة بمصدرها وترخيصها، وكل معلومة معمل مربوطة بمصدرها.','#/sources']
+  ];
+  function homeView(){
+    const tests = DATA.tests.items;
+    const withImg = ALL.filter(i=>i.img).length;
+    main.innerHTML = `<section class="hero">
+      <div class="herotext">
+        <h1>بنك <span class="gold">تحاليل</span></h1>
+        <p>دليلك الشامل في عالم التحاليل الطبية. من أبسط تحليل لأصعب واحد: العينة، الأنبوب، الجهاز، وقت النتيجة، والقيم الطبيعية، وكمان معامل مصر وأجهزتها.</p>
+        <form class="herosearch" id="hform">
+          <input id="hq" type="search" placeholder="ابحث عن أي تحليل أو عينة أو جهاز…" autocomplete="off" aria-label="بحث">
+          <button type="submit">ابحث</button>
+        </form>
+        <div class="herobtns">
+          <a class="btn gold" href="#/tests">${svg('scope')} ابدأ من التحاليل</a>
+          <a class="btn ghost" href="#/compare">${svg('compare')} قارن صورة عينة</a>
+        </div>
+      </div>
+      <div class="heroimgwrap"><img class="heroimg" src="assets/hero.jpg" alt="معمل تحاليل" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/sm_phleb.jpg'}else{this.closest('.hero').classList.add('noimg');this.closest('.heroimgwrap').remove()}"></div>
+    </section>
+    <div class="stats">
+      <div class="stat"><b>${tests.length}</b><span>تحليل مشروح</span></div>
+      <div class="stat"><b>${withImg}</b><span>عنصر بصورته</span></div>
+      <div class="stat"><b>${new Set(ALL.filter(i=>i.img).map(i=>i.img)).size}</b><span>صورة موثقة المصدر</span></div>
+      <div class="stat"><b>${SECTIONS.length}</b><span>أقسام</span></div>
+      <div class="stat"><b>${DATA.labs.items.length}</b><span>معمل وجهاز</span></div>
+    </div>
+    <div class="cards feats">${FEATURES.map(([ic,t,d,href])=>
+      `<a class="seccard${ic==='compare'?' tool':''}" href="${href}"><span class="ico">${svg(ic)}</span><strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('')}</div>
+    <h2 class="mini">أقسام الموقع</h2>
+    <div class="cards">${SECTIONS.map(s=>{
+      const n=(DATA[s.id]?.items||[]).length;
+      return `<a class="seccard" href="#/${s.id}"><span class="ico">${secIcon(s)}</span><strong>${esc(s.title)}</strong><span>${esc(s.intro)}</span><span class="count">${n} عنصر</span></a>`;
+    }).join('')}</div>`;
+    const f = document.getElementById('hform');
+    if(f) f.onsubmit = e=>{ e.preventDefault(); const v=document.getElementById('hq').value.trim(); if(v) location.hash='#/search/'+encodeURIComponent(v); };
+  }
+
+  function sectionsView(){
+    main.innerHTML = `<div class="sechead"><h2>${svg('scope')} أقسام الموقع</h2><p>كل قسم بيجمع نوع واحد من المحتوى، والأرقام بتتحدث مع كل إضافة.</p></div>
+      <div class="cards">${SECTIONS.map(s=>{
+        const n=(DATA[s.id]?.items||[]).length;
+        return `<a class="seccard" href="#/${s.id}"><span class="ico">${secIcon(s)}</span><strong>${esc(s.title)}</strong><span>${esc(s.intro)}</span><span class="count">${n} عنصر</span></a>`;
+      }).join('')}</div>`;
+  }
+
+  function servicesView(){
+    const cards = [
+      ['scope','بنك التحاليل','تصفح التحاليل حسب القسم أو المستوى، من الأساسي للمتقدم، مع العينة والأنبوب والجهاز والقيم الطبيعية.','#/tests'],
+      ['compare','أداة مقارنة الصور','ارفع صورة عينة من الميكروسكوب، وشوفها جنب أقرب الصور المرجعية بتكبير وتحريك وقايمة علامات. مش تشخيص.','#/compare'],
+      ['labs','مرجع المعامل المصرية','معامل المختبر، معامل مكة، الهيئة العامة للرعاية الصحية، ومستشفيات قناة السويس، والأجهزة الشائعة عندنا.','#/labs'],
+      ['drop','فحص البول والبراز','الفحص الكيميائي للبول، والرسابة تحت المجهر، وطفيليات البراز، بصور مرجعية وشرح مبسط.','#/sediment'],
+      ['clock','ما قبل التحليل','الصيام والتوقيت والنقل ورفض العينات: المرحلة اللي بتحدد صحة النتيجة قبل أي جهاز.','#/pre'],
+      ['book','المصادر والتراخيص','كل صورة بمصدرها وترخيصها، وكل معلومة معمل مربوطة بتغطيتها الصحفية أو صفحتها الرسمية.','#/sources']
+    ];
+    main.innerHTML = `<div class="sechead"><h2>${svg('labs')} الخدمات</h2><p>كل اللي الموقع بيعمله في مكان واحد.</p></div>
+      <div class="cards">${cards.map(([ic,t,d,h])=>`<a class="seccard" href="${h}"><span class="ico">${svg(ic)}</span><strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('')}</div>`;
+  }
+
+  function aboutView(){
+    main.innerHTML = `<div class="sechead"><h2>${svg('book')} عن الموقع</h2><p>بنك تحاليل — دليلك الشامل في عالم التحاليل الطبية.</p></div>
+      <div class="aboutbox">
+        <p><b>بنك تحاليل</b> مرجع عربي مكتوب لطلبة تكنولوجيا المختبرات الطبية والفنيين الجدد: كل تحليل وعنصر في المعمل، بصورته واسمه العلمي بالإنجليزي، وشرح بالعربي البسيط: إيه ده، وليه بيتطلب، وماذا يعني لو ظهر.</p>
+        <p>التحاليل مرتبة <b>من الأبسط للأصعب</b>: مستوى أساسي بيتعمل في أي معمل، ومتوسط في معمل متخصص، ومتقدم في مركز أو مستشفى كبير. وكل تحليل معاه العينة والأنبوب وطريقة السحب والجهاز ووقت النتيجة والقيم الطبيعية الإرشادية.</p>
+        <p>وفيه مرجع للمعامل المصرية اللي بتشتغل فعلًا في مصر (معامل المختبر، معامل مكة، الهيئة العامة للرعاية الصحية، مستشفيات قناة السويس) والأجهزة اللي بيشوفها الفني على أرض المعمل.</p>
+        <p><b>الصور:</b> كل صورة من ويكيميديا كومنز بترخيص مفتوح، ومصدرها ومؤلفها وترخيصها مذكورين تحتها وفي صفحة <a href="#/sources">المصادر</a>. الصور أعيد تحجيمها فقط، ولم تُعدل محتوياتها.</p>
+        <p><b>القيم الطبيعية:</b> الأرقام المكتوبة إرشادية للبالغين، وبتختلف من معمل لمعمل حسب الجهاز والطريقة. المرجع النهائي هو المدى المطبوع في تقرير المعمل نفسه.</p>
+        <p><b>أداة المقارنة:</b> أداة بصرية للمساعدة في المراجعة، مش تشخيصًا آليًا. صورة واحدة لا تكفي لتحديد اللي في العينة، والقرار للفني أو الطبيب.</p>
+        <div class="tagline2">معًا نحو مستقبل أفضل في مجال المختبرات الطبية</div>
+      </div>`;
+  }
+
+  // ---------- section ----------
+  function sectionView(id, group, level){
+    const s = SECMAP[id]; const d = DATA[id];
+    if(!s||!d){ location.hash='#/home'; return; }
+    const groups = d.groups||[];
+    let items = group ? d.items.filter(i=>i.group===group) : d.items.slice();
+    if(level) items = items.filter(i=>i.level===level);
+    const chips = groups.length>1 ? `<div class="chips"><button class="chip${!group?' on':''}" data-g="">الكل</button>` +
+      groups.map(g=>`<button class="chip${group===g?' on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('') + '</div>' : '';
+    const lvlBar = id==='tests' ? `<div class="chips lvlbar">
+        <span class="lbl2">المستوى:</span>
+        <button class="chip${!level?' on':''}" data-l="">كل المستويات</button>
+        ${[1,2,3].map(l=>`<button class="chip l${l}${level===l?' on':''}" data-l="${l}">${LEVELS[l]}</button>`).join('')}
+        <span class="lvlhint">التحاليل مرتبة من الأبسط للأصعب</span></div>` : '';
+    main.innerHTML = `<div class="sechead"><h2>${secIcon(s)} ${esc(s.title)}</h2><p>${esc(s.intro)}</p>
+      <div class="seccount">${items.length} عنصر</div></div>
+      ${chips}${lvlBar}<div class="grid">${items.map(cardHTML).join('')}</div>`;
+    main.querySelectorAll('.chip[data-g]').forEach(c=>c.onclick=()=>{ sectionView(id, c.dataset.g||null, level); window.scrollTo({top:0,behavior:'smooth'}); });
+    main.querySelectorAll('.chip[data-l]').forEach(c=>c.onclick=()=>{ sectionView(id, group, c.dataset.l?+c.dataset.l:null); window.scrollTo({top:0,behavior:'smooth'}); });
+    wireCards();
+  }
+
+  // ---------- search ----------
   const q = document.getElementById('q'), res = document.getElementById('results');
-  const SEARCH = ALL.map(it=>({it, hay: norm([it.ar,it.en,...it.fields.map(f=>f.text)].join(' '))}));
+  function hitsFor(term){
+    const toks = norm(term).split(' ').filter(Boolean);
+    if(!toks.length) return [];
+    return ALL.filter(it => toks.every(t => it.hay.includes(t)));
+  }
+  function snippet(it, term){
+    const toks = norm(term).split(' ').filter(Boolean);
+    const f = (it.fields||[]).find(x=>{ const n=norm(x.text); return toks.every(t=>n.includes(t)); });
+    if(f) return `<b>${esc(f.label)}:</b> ${esc(f.text.slice(0,110))}${f.text.length>110?'…':''}`;
+    return `<b>${esc(it.secTitle)}</b>${it.group?' · '+esc(it.group):''}`;
+  }
   q.addEventListener('input', ()=>{
-    const v = norm(q.value);
+    const v = q.value.trim();
     if(!v){ res.hidden=true; res.innerHTML=''; return; }
-    const hits = SEARCH.filter(x=>x.hay.includes(v)).slice(0,24);
+    const hits = hitsFor(v);
     res.hidden = false;
-    res.innerHTML = hits.length ? hits.map(({it})=>
+    res.innerHTML = hits.length ? hits.slice(0,14).map(it=>
       `<button data-sec="${it.sec}" data-id="${it.id}"><span class="r-ar">${esc(it.ar)}</span>
-        <span class="r-en">${esc(it.en)}</span><span class="r-meta">${esc(it.secTitle)}</span></button>`).join('')
-      : `<div class="empty">لا توجد نتيجة مطابقة. جرّب كلمة أخرى مثل «أسطوانة» أو «صديد».</div>`;
-    res.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-      const sec=b.dataset.sec, id=b.dataset.id;
-      res.hidden=true; q.value='';
-      location.hash = '#/'+sec;
-      setTimeout(()=>{
-        const el=document.getElementById('item-'+id);
-        if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('hl'); setTimeout(()=>el.classList.remove('hl'),1800); }
-      },120);
+        <span class="r-en">${esc(it.en)}</span><span class="r-meta">${snippet(it,v)}</span></button>`).join('') +
+      (hits.length>14?`<button class="more" data-all="1">شوف كل النتائج (${hits.length})</button>`:'')
+      : `<div class="empty">مفيش نتيجة لـ«${esc(v)}». جرّب كلمة تانية زي «هيالينية» أو «أسطوانة» أو «CBC».</div>`;
+    res.querySelectorAll('button[data-sec]').forEach(b=>b.onclick=()=>{
+      res.hidden=true;
+      const term=q.value; q.value='';
+      location.hash = '#/search/'+encodeURIComponent(term);
     });
+    const more = res.querySelector('button[data-all]');
+    if(more) more.onclick=()=>{ res.hidden=true; const t=q.value; q.value=''; location.hash='#/search/'+encodeURIComponent(t); };
+  });
+  q.addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ const t=q.value.trim(); if(t){ res.hidden=true; q.value=''; location.hash='#/search/'+encodeURIComponent(t); } }
   });
   document.addEventListener('click', e=>{ if(!e.target.closest('.searchwrap')) res.hidden=true; });
 
-  // theme
+  function searchView(term){
+    const hits = hitsFor(term);
+    main.innerHTML = `<div class="sechead"><h2>${svg('search')} نتائج البحث</h2>
+      <p>كلمة البحث: <b>${esc(term)}</b> — ${hits.length} نتيجة في كل الأقسام.</p></div>
+      ${hits.length?`<div class="grid">${hits.map(cardHTML).join('')}</div>`:'<p class="empty big">مفيش نتائج. جرّب كلمة أقصر أو بالإنجليزي.</p>'}`;
+    wireCards();
+  }
+
+  // ---------- compare tool ----------
+  const REF_SECS = ['sediment','stool','urine'];
+  const MICRO_TESTS = ['x-gram','x-afb','x-koh','x-film','x-retic','m-malaria','m-culture-as','m-fungal',
+                       'm-afbculture','x-throatculture','x-stoolculture','x-urineculture','x-ana','x-bloodculture'];
+  const REFS = ALL.filter(it => it.img && (REF_SECS.includes(it.sec) || MICRO_TESTS.includes(it.id)));
+  const CHECKLIST = [
+    ['خلايا','خلايا حمراء (RBC)','خلايا صديدية (WBC)','خلايا طلائية حرشفية','خلايا طلائية انتقالية','خلايا كلوية نبيبية'],
+    ['أسطوانات','أسطوانة هيالينية','أسطوانة حبيبية','أسطوانة دموية','أسطوانة صديدية','أسطوانة شمعية'],
+    ['بلورات','أوكسالات كالسيوم','يوريك أسيد','فوسفات ثلاثية','سيستين','كوليسترول'],
+    ['كائنات','بكتيريا','خمائر','طفيليات أو بيض','شعيرات فطرية'],
+    ['عناصر أخرى','أملاح غير متبلورة','مخاط','قطرات دهن','أجسام غريبة أو أتربة']
+  ];
+  let cState = { userSrc:null, refId:null, linked:true, uz:1, ux:0, uy:0, rz:1, rx:0, ry:0, ranked:null };
+
+  function compareView(){
+    main.innerHTML = `<div class="sechead"><h2>${svg('compare')} قارن صورة عينة</h2>
+      <p>ارفع صورة العينة اللي تحت الميكروسكوب، وشوفها جنب الصور المرجعية بنفس المقاس: تكبير وتحريك وتبديل، وقايمة علامات تشوفها بعينك.</p></div>
+      <div class="warn">${svg('warn')} <b>أداة مقارنة بصرية، مش تشخيص.</b> صورة واحدة مش كفاية لتحديد اللي في العينة، والترتيب بالتشابه البصري اقتراح مش نتيجة. القرار النهائي للفني أو الطبيب، ومعايرة الميكروسكوب والتكبير والتلوين بتغيّر الشكل.</div>
+      <div class="cmp">
+        <div class="pane">
+          <div class="panehead"><b>صورتك</b><span class="hint">بتفضل على جهازك — مش بتترفع لأي سيرفر</span></div>
+          <div class="drop" id="drop">
+            <input type="file" id="file" accept="image/*" capture="environment" hidden>
+            <div class="dropmsg" id="dropmsg">${svg('zoom')}<b>اختار صورة أو صوّر العينة</b><span>JPG أو PNG — ولو من الموبايل تقدر تصوّر على طول</span></div>
+          </div>
+          <div class="stage" id="ustage" hidden><img id="uimg" alt="صورتك"></div>
+          <div class="zoombar" id="uzoom" hidden>
+            <button data-z="out" aria-label="تصغير">−</button><button data-z="in" aria-label="تكبير">+</button>
+            <button data-z="reset">إعادة الضبط</button>
+            <label class="lnk"><input type="checkbox" id="linkzoom" checked> ربط التكبير بالصورة المرجعية</label>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="panehead"><b>الصورة المرجعية</b><span class="hint" id="refname">اختار من القايمة تحت</span></div>
+          <div class="stage" id="rstage"><div class="stageempty">اختار صورة مرجعية</div><img id="rimg" alt="صورة مرجعية" hidden></div>
+          <div class="zoombar" id="rzoom">
+            <button data-z="out" aria-label="تصغير">−</button><button data-z="in" aria-label="تكبير">+</button>
+            <button data-z="reset">إعادة الضبط</button>
+            <span class="hint" id="refcredit"></span>
+          </div>
+        </div>
+      </div>
+      <div class="cmprow">
+        <button class="btn primary" id="rankbtn">${svg('search')} رتّب المرجعية بالأقرب لصورتي</button>
+        <span class="hint" id="rankmsg">مقارنة بالألوان والنسيج داخل المتصفح — مفيش أي خدمة خارجية</span>
+      </div>
+      <div class="ranklist" id="ranklist"></div>
+      <h3 class="mini">الصور المرجعية</h3>
+      <div class="refchips" id="refchips"></div>
+      <div class="refgal" id="refgal"></div>
+      <h3 class="mini">قايمة العلامات اللي تشوفها بعينك</h3>
+      <div class="checklist" id="checklist"></div>
+      <div class="notes"><label for="cnotes">ملاحظاتك (التكبير، التلوين، عدد الخلايا في المجال…)</label>
+        <textarea id="cnotes" rows="3" placeholder="مثال: ٤٠×، صبغة…، شفت ٣ أسطوانات هيالينية وخلايا صديدية كتير"></textarea>
+        <div class="notesbtns"><button class="btn" id="copybtn">انسخ الملاحظات</button><button class="btn" id="clearbtn">امسح الكل</button></div>
+      </div>`;
+    buildRefGallery('sediment');
+    wireCompare();
+  }
+
+  function refChip(filter){
+    const chips = [['all','كل الصور المرجعية']].concat(
+      SECTIONS.filter(s=>REF_SECS.includes(s.id)).map(s=>[s.id, s.title])).concat([['micro','صبغات ومسحات']]);
+    document.getElementById('refchips').innerHTML = chips.map(([id,t])=>
+      `<button class="chip${(filter||'all')===id?' on':''}" data-f="${id}">${esc(t)}</button>`).join('');
+    document.querySelectorAll('#refchips .chip').forEach(c=>c.onclick=()=>buildRefGallery(c.dataset.f));
+  }
+  function buildRefGallery(filter){
+    const list = !filter || filter==='all' ? REFS
+      : filter==='micro' ? REFS.filter(r=>MICRO_TESTS.includes(r.id))
+      : REFS.filter(r=>r.sec===filter);
+    const gal = document.getElementById('refgal');
+    if(!gal) return;
+    gal.innerHTML = list.map(r=>`<button class="refthumb" data-id="${r.id}" title="${esc(r.ar)}">
+        <img src="assets/img/${r.img}.jpg" alt="${esc(r.en)}" loading="lazy">
+        <span>${esc(r.ar)}</span></button>`).join('');
+    gal.querySelectorAll('.refthumb').forEach(b=>b.onclick=()=>pickRef(b.dataset.id));
+    refChip(filter);
+  }
+  function pickRef(id){
+    const it = ALL.find(i=>i.id===id); if(!it||!it.img) return;
+    cState.refId = id; cState.rz=1; cState.rx=0; cState.ry=0;
+    const img = document.getElementById('rimg');
+    img.src = 'assets/img/'+it.img+'.jpg'; img.hidden=false;
+    const se = document.querySelector('#rstage .stageempty'); if(se) se.remove();
+    document.getElementById('refname').textContent = it.ar+' — '+it.en;
+    document.getElementById('refcredit').innerHTML = credit(it.img);
+    applyT('r');
+    document.querySelectorAll('.refthumb').forEach(b=>b.classList.toggle('on', b.dataset.id===id));
+  }
+  function applyT(which){
+    if(which==='u'||which==='both'){
+      const el=document.getElementById('uimg');
+      if(el) el.style.transform = `translate(${cState.ux}px,${cState.uy}px) scale(${cState.uz})`;
+    }
+    if(which==='r'||which==='both'){
+      const el=document.getElementById('rimg');
+      if(el) el.style.transform = `translate(${cState.rx}px,${cState.ry}px) scale(${cState.rz})`;
+    }
+  }
+  function zoom(which, factor){
+    const k = which==='u'?'uz':'rz';
+    const nz = Math.min(8, Math.max(0.5, cState[k]*factor));
+    cState[k]=nz;
+    if(which==='u' && cState.linked){ cState.rz=nz; applyT('both'); } else applyT(which);
+  }
+  function wireCompare(){
+    const file = document.getElementById('file'), drop = document.getElementById('drop');
+    drop.onclick = ()=>file.click();
+    drop.ondragover = e=>{ e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = ()=>drop.classList.remove('over');
+    drop.ondrop = e=>{ e.preventDefault(); drop.classList.remove('over'); if(e.dataTransfer.files[0]) loadUser(e.dataTransfer.files[0]); };
+    file.onchange = ()=>{ if(file.files[0]) loadUser(file.files[0]); };
+    function loadUser(f){
+      if(!/^image\//.test(f.type)) return;
+      const url = URL.createObjectURL(f);
+      const img = document.getElementById('uimg');
+      img.onload = ()=>{
+        document.getElementById('drop').hidden = true;
+        document.getElementById('ustage').hidden = false;
+        document.getElementById('uzoom').hidden = false;
+        cState.userSrc = url; cState.uz=1; cState.ux=0; cState.uy=0; applyT('u');
+      };
+      img.src = url;
+    }
+    document.querySelectorAll('#uzoom button[data-z]').forEach(b=>b.onclick=()=>{
+      const z=b.dataset.z;
+      if(z==='in') zoom('u',1.25); else if(z==='out') zoom('u',0.8);
+      else { cState.uz=1;cState.ux=0;cState.uy=0; if(cState.linked){cState.rz=1;cState.rx=0;cState.ry=0;} applyT('both'); }
+    });
+    document.querySelectorAll('#rzoom button[data-z]').forEach(b=>b.onclick=()=>{
+      const z=b.dataset.z;
+      if(z==='in') zoom('r',1.25); else if(z==='out') zoom('r',0.8);
+      else { cState.rz=1;cState.rx=0;cState.ry=0; applyT('r'); }
+    });
+    document.getElementById('linkzoom').onchange = e=>{ cState.linked = e.target.checked; };
+    // drag to pan + wheel zoom
+    [['ustage','u'],['rstage','r']].forEach(([id,w])=>{
+      const st = document.getElementById(id);
+      let drag=null;
+      st.addEventListener('pointerdown', e=>{ if(e.target.tagName!=='IMG') return; drag={x:e.clientX,y:e.clientY, ox:w==='u'?cState.ux:cState.rx, oy:w==='u'?cState.uy:cState.ry}; st.setPointerCapture(e.pointerId); });
+      st.addEventListener('pointermove', e=>{
+        if(!drag) return;
+        const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+        if(w==='u'){ cState.ux=drag.ox+dx; cState.uy=drag.oy+dy; } else { cState.rx=drag.ox+dx; cState.ry=drag.oy+dy; }
+        applyT(w);
+      });
+      st.addEventListener('pointerup', ()=>drag=null);
+      st.addEventListener('pointercancel', ()=>drag=null);
+      st.addEventListener('wheel', e=>{ e.preventDefault(); zoom(w, e.deltaY<0?1.12:0.89); }, {passive:false});
+    });
+    // checklist
+    document.getElementById('checklist').innerHTML = CHECKLIST.map(([g,...items])=>
+      `<div class="ckgroup"><b>${esc(g)}</b>${items.map(x=>
+        `<label class="ck"><input type="checkbox" value="${esc(x)}"><span>${esc(x)}</span></label>`).join('')}</div>`).join('');
+    document.getElementById('copybtn').onclick = ()=>{
+      const on=[...document.querySelectorAll('#checklist input:checked')].map(i=>i.value);
+      const notes=document.getElementById('cnotes').value.trim();
+      const ref = cState.refId?ALL.find(i=>i.id===cState.refId):null;
+      const txt = `بنك تحاليل — ملاحظات مقارنة صورة\nالعلامات: ${on.length?on.join('، '):'لا شيء محدد'}\nملاحظات: ${notes||'—'}\nالصورة المرجعية الأقرب: ${ref?ref.ar:'لم تُحدد'}\n(أداة مقارنة بصرية — ليست تشخيصًا)`;
+      navigator.clipboard?.writeText(txt).then(()=>{
+        const b=document.getElementById('copybtn'); b.textContent='اتنسخت ✓'; setTimeout(()=>b.textContent='انسخ الملاحظات',1600);
+      });
+    };
+    document.getElementById('clearbtn').onclick = ()=>{
+      document.querySelectorAll('#checklist input').forEach(i=>i.checked=false);
+      document.getElementById('cnotes').value='';
+      document.getElementById('ranklist').innerHTML='';
+    };
+    document.getElementById('rankbtn').onclick = rank;
+  }
+
+  // --- local similarity: coarse color histogram + edge density ---
+  const sigCache = new Map();
+  function signature(src){
+    if(sigCache.has(src)) return sigCache.get(src);
+    const p = new Promise(resolve=>{
+      const im = new Image();
+      im.onload = ()=>{
+        const N=48, c=document.createElement('canvas'); c.width=N; c.height=N;
+        const x=c.getContext('2d', {willReadFrequently:true});
+        x.drawImage(im,0,0,N,N);
+        let d;
+        try { d = x.getImageData(0,0,N,N).data; } catch(e){ resolve(null); return; }
+        const bins = new Float32Array(64); let sum=0, sat=0;
+        const gray = new Float32Array(N*N);
+        for(let i=0;i<N*N;i++){
+          const r=d[i*4],g=d[i*4+1],b=d[i*4+2];
+          bins[(r>>6)*16 + (g>>6)*4 + (b>>6)]++;
+          const mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+          sat += mx? (mx-mn)/mx : 0;
+          const v=(r*0.299+g*0.587+b*0.114); gray[i]=v; sum+=v;
+        }
+        for(let i=0;i<64;i++) bins[i]/= (N*N);
+        let edges=0;
+        for(let y=1;y<N;y++) for(let x2=1;x2<N;x2++){
+          const i=y*N+x2;
+          if(Math.abs(gray[i]-gray[i-1])>18 || Math.abs(gray[i]-gray[i-N])>18) edges++;
+        }
+        resolve({bins, mean:sum/(N*N), sat:sat/(N*N), edge:edges/(N*N)});
+      };
+      im.onerror = ()=>resolve(null);
+      im.src = src;
+    });
+    sigCache.set(src,p);
+    return p;
+  }
+  async function rank(){
+    const msg = document.getElementById('rankmsg'), out = document.getElementById('ranklist');
+    if(!cState.userSrc){ msg.textContent='ارفع صورتك الأول.'; return; }
+    msg.textContent='بحسب التشابه…';
+    const a = await signature(cState.userSrc);
+    if(!a){ msg.textContent='مش قادر أقرا الصورة، جرّب صورة تانية.'; return; }
+    const scored = [];
+    for(const r of REFS){
+      const b = await signature('assets/img/'+r.img+'.jpg');
+      if(!b) continue;
+      let chi=0;
+      for(let i=0;i<64;i++){ const s=a.bins[i]+b.bins[i]; if(s>0) chi += ((a.bins[i]-b.bins[i])**2)/s; }
+      const dm = Math.abs(a.mean-b.mean)/255, de = Math.abs(a.edge-b.edge), ds=Math.abs(a.sat-b.sat);
+      const d = chi*1.6 + dm*0.7 + de*0.9 + ds*0.3;
+      scored.push({r, d});
+    }
+    scored.sort((x,y)=>x.d-y.d);
+    const top = scored.slice(0,8);
+    const max = top.length? top[top.length-1].d || 1 : 1;
+    out.innerHTML = `<div class="rankhead">أقرب ${top.length} صورة مرجعية — الترتيب بالتشابه البصري التقريبي (مش تشخيص)</div>` +
+      top.map((s,i)=>`<button class="rankitem" data-id="${s.r.id}">
+        <img src="assets/img/${s.r.img}.jpg" alt="">
+        <span class="ri-txt"><b>${esc(s.r.ar)}</b><small>${esc(s.r.en)}</small></span>
+        <span class="pct">${Math.max(1,Math.round(100*(1-s.d/(max*1.25))))}%</span></button>`).join('');
+    out.querySelectorAll('.rankitem').forEach(b=>b.onclick=()=>{
+      pickRef(b.dataset.id);
+      document.getElementById('rstage').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    msg.textContent='الترتيب مقارنة ألوان ونسيج داخل المتصفح. اقتراح، مش نتيجة.';
+  }
+
+  // ---------- sources ----------
+  function sourcesView(){
+    const used = {};
+    ALL.forEach(it=>{ if(it.img){ (used[it.img]=used[it.img]||[]).push(it.ar); } });
+    const rows = Object.keys(used).sort().map(k=>{
+      const im=IMGS[k]||{};
+      return `<tr><td class="t">${esc(im.title||k)}</td><td>${esc(used[k].slice(0,6).join('، '))}${used[k].length>6?'…':''}</td>
+        <td class="t">${esc(im.artist||'غير معروف')}</td><td class="t">${esc(im.lic||'')}</td>
+        <td class="t"><a href="${esc(im.page||'#')}" target="_blank" rel="noopener">الصفحة الأصلية</a></td></tr>`;
+    }).join('');
+    main.innerHTML = `<div class="sechead"><h2>${svg('book')} المصادر والتراخيص</h2>
+      <p>كل صورة في الموقع مأخوذة من ويكيميديا كومنز بترخيص مفتوح، ومذكور تحتها مؤلفها وترخيصها. الصور أعيد تحجيمها فقط لتسريع التحميل، ولم تُعدل محتوياتها. بعض صور الأجهزة صور توضيحية للجهاز نفسه مش لنتيجة التحليل.</p></div>
+      <div class="tablewrap"><table><thead><tr><th>الصورة</th><th>تُستخدم في</th><th>المؤلف</th><th>الترخيص</th><th>المصدر</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+      <p class="tiny" style="margin-top:14px;color:var(--muted);font-size:12px">
+      تراخيص CC BY و CC BY-SA تسمح بالاستخدام مع ذكر المؤلف والترخيص، وترخيص CC BY-SA يشترط أن تُنشر الأعمال المشتقة منه بنفس الترخيص. الصور في الملكية العامة (Public Domain و CC0) لا تحتاج إذنًا. لم نستخدم أي صورة بترخيص غير واضح، ولا أي صورة تحتوي على بيانات مريض.</p>
+      <p class="tiny" style="color:var(--muted);font-size:12px">معلومات المعامل المصرية مأخوذة من صفحاتها الرسمية ومن تغطية صحفية بتاريخ ٢٠٢٦، ومكتوب مصدر كل معلومة جوه بطاقتها.</p>`;
+  }
+
+  // ---------- theme ----------
   const tbtn = document.getElementById('theme');
   const saved = localStorage.getItem('lab-theme');
   if(saved==='dark') document.documentElement.setAttribute('data-theme','dark');
@@ -178,11 +532,38 @@
     paint();
   };
 
+  // logo/favicon: لو ملف اللوجو موجود استخدمه
+  (function(){
+    const probe = new Image();
+    probe.onload = ()=>{
+      const f = document.getElementById('fav');
+      if(f) f.href = 'assets/logo.png';
+      document.querySelectorAll('.logo .logochar').forEach(e=>e.style.display='none');
+      document.querySelectorAll('.logo img').forEach(e=>e.style.display='block');
+    };
+    probe.onerror = ()=>{ document.querySelectorAll('.logo img').forEach(e=>e.remove()); };
+    probe.src = 'assets/logo.png';
+  })();
+
+  // ---------- router ----------
+  const SECTION_IDS = SECTIONS.map(x=>x.id);
   function route(){
-    const h = location.hash.replace('#/','') || 'home';
-    if(h==='home'){ setActiveTab('home'); homeView(); }
-    else if(h==='sources'){ setActiveTab('sources'); sourcesView(); }
-    else { setActiveTab(h); sectionView(h, null); }
+    const h = decodeURIComponent(location.hash.replace('#/','') || 'home');
+    const isSection = SECTION_IDS.includes(h);
+    tabsEl.hidden = !isSection;
+    let navKey = '';
+    if(h==='home'){ navKey='home'; homeView(); }
+    else if(h==='sections'){ navKey='sections'; sectionsView(); }
+    else if(h==='services'){ navKey='services'; servicesView(); }
+    else if(h==='about'){ navKey='about'; aboutView(); }
+    else if(h==='sources'){ sourcesView(); }
+    else if(h==='compare'){ navKey='compare'; compareView(); }
+    else if(h.indexOf('search/')===0){ searchView(h.slice(7)); }
+    else if(h==='tests'){ navKey='tests'; setActiveTab('tests'); sectionView('tests', null, null); }
+    else if(h==='labs'){ navKey='labs'; setActiveTab('labs'); sectionView('labs', null, null); }
+    else if(isSection){ setActiveTab(h); sectionView(h, null, null); }
+    else { navKey='home'; homeView(); }
+    setNav(navKey);
     window.scrollTo({top:0});
   }
   window.addEventListener('hashchange', route);

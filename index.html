@@ -3,34 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أطلس العينات الطبية | عينات المعمل بالصور والشرح العربي</title>
-<meta name="description" content="أطلس عربي لعينات المعمل: البول والبراز والدم والأنابيب والتحاليل، بصور حقيقية مفتوحة الترخيص وشرح مبسط لكل عنصر.">
+<title>بنك تحاليل | دليلك الشامل في عالم التحاليل الطبية</title>
+<meta name="description" content="بنك تحاليل: كل التحاليل الطبية من الأبسط للأصعب بالعربي والإنجليزي، العينة والأنبوب والجهاز والقيم الطبيعية، مع معامل مصر وأجهزتها، وبحث بأي كلمة وأداة مقارنة صورة العينة.">
+<meta name="keywords" content="بنك تحاليل، تحاليل طبية، صورة دم، رسابة بول، معامل مصر، أجهزة معمل، تحليل بول، تحليل براز، CBC، urinalysis">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="بنك تحاليل">
+<meta property="og:title" content="بنك تحاليل | دليلك الشامل في عالم التحاليل الطبية">
+<meta property="og:description" content="كل التحاليل من الأبسط للأصعب: العينة، الأنبوب، الجهاز، القيم الطبيعية، ومعامل مصر وأجهزتها. بحث بأي كلمة وأداة مقارنة صورة العينة بالصور المرجعية.">
+<meta property="og:url" content="https://adhamsobhy-eg.github.io/lab-samples/">
+<meta property="og:image" content="https://adhamsobhy-eg.github.io/lab-samples/assets/logo_full.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#001C43">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230d7a6f'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="icon" id="fav" href="assets/logo.png">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#/home">
-    <span class="logo">أ</span>
-    <span class="brandtxt"><strong>أطلس العينات الطبية</strong><small>صور حقيقية وشرح عربي</small></span>
+    <span class="logo" id="logo"><img src="assets/logo.png" alt="بنك تحاليل"><span class="logochar">ت</span></span>
+    <span class="brandtxt"><strong>بنك تحاليل</strong><small>دليلك الشامل في عالم التحاليل الطبية</small></span>
   </a>
+  <nav class="navmain" id="navmain">
+    <a href="#/home" data-nav="home">الرئيسية</a>
+    <a href="#/tests" data-nav="tests">بنك التحاليل</a>
+    <a href="#/sections" data-nav="sections">الأقسام</a>
+    <a href="#/labs" data-nav="labs">المعامل والأجهزة</a>
+    <a href="#/services" data-nav="services">الخدمات</a>
+    <a href="#/about" data-nav="about">عن الموقع</a>
+  </nav>
   <div class="searchwrap">
-    <input id="q" type="search" placeholder="ابحث عن عنصر أو تحليل… مثال: هيالينية، أسطوانة، صديد" autocomplete="off" aria-label="بحث">
+    <input id="q" type="search" placeholder="ابحث بأي كلمة: تحليل، عينة، جهاز، هيالينية…" autocomplete="off" aria-label="بحث">
     <div id="results" class="results" hidden></div>
   </div>
-  <button id="theme" class="iconbtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z"/></svg></button>
+  <a class="navcta" href="#/compare">قارن صورة</a>
+  <button id="theme" class="iconbtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي"></button>
 </header>
-<nav class="tabs" id="tabs"></nav>
+<nav class="tabs" id="tabs" hidden></nav>
 <main id="main"></main>
 <footer class="foot">
-  <p>أطلس تعليمي لعينات المعامل. الصور من مصادر مفتوحة الترخيص، ومصدر كل صورة وترخيصها مذكوران تحتها وفي صفحة <a href="#/sources">المصادر</a>.</p>
-  <p class="tiny">المحتوى للتعليم والمراجعة، ولا يُغني عن تفسير الطبيب أو أخصائي المعمل.</p>
+  <div class="footin">
+    <div>
+      <img src="assets/logo_dark.png" alt="بنك تحاليل">
+      <p>مرجع عربي لعينات المعامل وتحاليلها: صور حقيقية مفتوحة الترخيص، وشرح مبسط لكل عنصر، ومعامل مصر وأجهزتها.</p>
+      <div class="tagline">
+        <svg class="ecg" viewBox="0 0 220 24" fill="none" stroke="#D4A23C" stroke-width="1.6" aria-hidden="true"><path d="M0 12h44l6-8 6 16 6-12 5 4h38l6-7 6 14 6-11 5 4h78"/></svg>
+        معًا نحو مستقبل أفضل في مجال المختبرات الطبية
+        <svg class="ecg" viewBox="0 0 220 24" fill="none" stroke="#D4A23C" stroke-width="1.6" aria-hidden="true"><path d="M0 12h44l6-8 6 16 6-12 5 4h38l6-7 6 14 6-11 5 4h78"/></svg>
+      </div>
+    </div>
+    <div>
+      <h4>أقسام سريعة</h4>
+      <a href="#/tests">بنك التحاليل</a>
+      <a href="#/samples">أنواع العينات</a>
+      <a href="#/tubes">الأنابيب وترتيب السحب</a>
+      <a href="#/urine">فحص البول العام</a>
+      <a href="#/sediment">رسابة البول</a>
+      <a href="#/stool">فحص البراز</a>
+    </div>
+    <div>
+      <h4>خدمات وأدوات</h4>
+      <a href="#/compare">قارن صورة عينة</a>
+      <a href="#/labs">المعامل المصرية والأجهزة</a>
+      <a href="#/pre">ما قبل التحليل</a>
+      <a href="#/sources">المصادر والتراخيص</a>
+      <a href="#/about">عن الموقع</a>
+    </div>
+  </div>
+  <div class="footbar">© ٢٠٢٦ بنك تحاليل · المحتوى للتعليم والمراجعة، ولا يُغني عن تفسير الطبيب أو أخصائي المعمل، وأداة المقارنة ليست تشخيصًا.</div>
 </footer>
 <dialog id="modal" class="modal"><button class="close" id="mclose" aria-label="إغلاق">×</button><div id="mbody"></div></dialog>
-<script src="assets/data.js?v=9"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/data.js?v=11"></script>
+<script src="assets/app.js?v=11"></script>
 </body>
 </html>
