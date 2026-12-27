@@ -562,10 +562,10 @@
       const im=IMGS[k]||{};
       return `<tr><td class="t">${esc(im.title||k)}</td><td>${esc(used[k].slice(0,6).join('، '))}${used[k].length>6?'…':''}</td>
         <td class="t">${esc(im.artist||'غير معروف')}</td><td class="t">${esc(im.lic||'')}</td>
-        <td class="t"><a href="${esc(im.page||'#')}" target="_blank" rel="noopener">الصفحة الأصلية</a></td></tr>`;
+        <td class="t">${im.page?`<a href="${esc(im.page)}" target="_blank" rel="noopener">الصفحة الأصلية</a>`:'—'}</td></tr>`;
     }).join('');
     main.innerHTML = `<div class="sechead"><h2>${svg('book')} المصادر والتراخيص</h2>
-      <p>كل صورة في الموقع مأخوذة من ويكيميديا كومنز بترخيص مفتوح، ومذكور تحتها مؤلفها وترخيصها. الصور أعيد تحجيمها فقط لتسريع التحميل، ولم تُعدل محتوياتها. بعض صور الأجهزة صور توضيحية للجهاز نفسه مش لنتيجة التحليل.</p></div>
+      <p>كل صورة في الموقع من ويكيميديا كومنز بترخيص مفتوح، ومذكور تحتها مؤلفها وترخيصها، والصور أعيد تحجيمها فقط لتسريع التحميل. الاستثناء رسومات الأنابيب والسرنجة: من تصميم الموقع نفسه وليست صورًا منشورة، ومكتوب أمامها «رسم توضيحي». بعض صور الأجهزة صور توضيحية للجهاز نفسه، وليست لنتيجة تحليل.</p></div>
       <div class="tablewrap"><table><thead><tr><th>الصورة</th><th>تُستخدم في</th><th>المؤلف</th><th>الترخيص</th><th>المصدر</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
       <p class="tiny" style="margin-top:14px;color:var(--muted);font-size:12px">

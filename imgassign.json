@@ -50,5 +50,10 @@
  "s-ecoli": "mi_ecoli",
  "d-sperm": "mi_sperm",
  "c-boric": "ct_boric",
- "dv-bactec": "lab_bactec"
+ "dv-bactec": "lab_bactec",
+ "t-heparin": "dr_green",
+ "t-pst": "dr_lgreen",
+ "t-blue-royal": "dr_rblue",
+ "t-tan": "dr_tan",
+ "c-abg": "dr_abgsyringe"
 }
