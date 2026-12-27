@@ -1328,5 +1328,95 @@
   "desc": "",
   "w": 3177,
   "h": 1983
+ },
+ "sm_tissue": {
+  "file": "assets/img/sm_tissue.jpg",
+  "title": "File:Biopsy wrap, biopsy sponge, tissue processing cassette and biopsy bag.jpg",
+  "lic": "CC0",
+  "artist": "<figure typeof=\"mw:File/Thumb\"><a href=\"//commons.wikimedia.org/wiki/File:Mikael_H%C3%A4ggstr%C3%B6m_at_pathology_in_2019_(crop).jpg\" class=\"mw-file-description\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mikael_H%C3%A4ggstr%C3%B6m_at_pathology_in_2019_%28crop%29.jpg/250px-Mikael_H%C3%A4ggstr%C3%B6m_at_pathology_in_2019_%28crop%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"135\" height=\"159\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mikael_H%C3%A4ggstr%C3%B6m_at_pathology_in_2019_%28crop%29.jpg/330px-Mikael_H%C3%A4ggstr%C3%B6m_at_pathology_in_2019_%28crop%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"1439\" data-file-height=\"1697\"></a><figcaption><a href=\"//commons.wikimedia.org/wiki/User:Mikael_H%C3%A4ggstr%C3%B6m\" title=\"User:Mikael Häggström\">Mikael Häggström</a>, <a href=\"https://en.wikipedia.org/wiki/Medical_Doctor\" class=\"extiw\" title=\"en:Medical Doctor\">M.D.</a> <a href=\"//commons.wikimedia.org/wiki/Mikael_H%C3%A4ggstr%C3%B6m\" class=\"mw-redirect\" title=\"Mikael Häggström\">Author info</a><br> - <a href=\"//commons.wikimedia.org/wiki/User:Mikael_H%C3%A4ggstr%C3%B6m#Reusing_images\" title=\"User:Mikael Häggström\">Reusing images</a><br>- Conflicts of interest:<br>  None</figcaption></figure>\n<a href=\"//commons.wikimedia.org/wiki/User:Mikael_H%C3%A4ggstr%C3%B6m\" title=\"User:Mikael Häggström\">Mikael Häggström</a>, <a href=\"https://en.wikipedia.org/wiki/Medical_Doctor\" class=\"extiw\" title=\"en:Medical Doctor\">M.D.</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Biopsy_wrap,_biopsy_sponge,_tissue_processing_cassette_and_biopsy_bag.jpg",
+  "desc": "",
+  "w": 4681,
+  "h": 2537
+ },
+ "sm_gastric": {
+  "file": "assets/img/sm_gastric.jpg",
+  "title": "File:Kendall stomach tube Fr18.jpg",
+  "lic": "Public domain",
+  "artist": "<a href=\"https://en.wikipedia.org/wiki/User:AlexNB\" class=\"extiw\" title=\"wikipedia:User:AlexNB\">AlexNB</a> at <a href=\"https://en.wikipedia.org/wiki/\" class=\"extiw\" title=\"wikipedia:\">English Wikipedia</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Kendall_stomach_tube_Fr18.jpg",
+  "desc": "",
+  "w": 2592,
+  "h": 1944
+ },
+ "ct_stoolcont": {
+  "file": "assets/img/ct_stoolcont.jpg",
+  "title": "File:Stool specimen container.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Whispyhistory\" title=\"User:Whispyhistory\">Whispyhistory</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Stool_specimen_container.jpg",
+  "desc": "",
+  "w": 3024,
+  "h": 4032
+ },
+ "ct_univ": {
+  "file": "assets/img/ct_univ.jpg",
+  "title": "File:Sample Pots.jpg",
+  "lic": "CC BY 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Haydn.hammerton\" title=\"User:Haydn.hammerton\">Haydn Hammerton</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Sample_Pots.jpg",
+  "desc": "",
+  "w": 2500,
+  "h": 2000
+ },
+ "mi_fasciola": {
+  "file": "assets/img/mi_fasciola.jpg",
+  "title": "File:Fasciola hepatica egg (10X).tif",
+  "lic": "CC BY 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:BawCatAlike\" title=\"User:BawCatAlike\">BawCatAlike</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Fasciola_hepatica_egg_(10X).tif",
+  "desc": "",
+  "w": 4000,
+  "h": 3000
+ },
+ "mi_strongy": {
+  "file": "assets/img/mi_strongy.jpg",
+  "title": "File:Strongyloides stercoralis in Stool Wet Mount Microscopy.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Ajay_Kumar_Chaurasiya\" title=\"User:Ajay Kumar Chaurasiya\">Ajay Kumar Chaurasiya</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Strongyloides_stercoralis_in_Stool_Wet_Mount_Microscopy.jpg",
+  "desc": "",
+  "w": 3264,
+  "h": 2448
+ },
+ "mi_crypto": {
+  "file": "assets/img/mi_crypto.jpg",
+  "title": "File:Oocists de Cryptosporidium parvum 2.jpg",
+  "lic": "Public domain",
+  "artist": "CDC - DPDx - Laboratory Identification of Parasites of Public Health Concern",
+  "page": "https://commons.wikimedia.org/wiki/File:Oocists_de_Cryptosporidium_parvum_2.jpg",
+  "desc": "",
+  "w": 1354,
+  "h": 1383
+ },
+ "mi_ecoli": {
+  "file": "assets/img/mi_ecoli.jpg",
+  "title": "File:Entamoeba coli (Cyst).jpg",
+  "lic": "CC BY 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Punlop_Anusonpornperm&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Punlop Anusonpornperm (page does not exist)\">Punlop Anusonpornperm</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Entamoeba_coli_(Cyst).jpg",
+  "desc": "",
+  "w": 1760,
+  "h": 1176
+ },
+ "mi_sperm": {
+  "file": "assets/img/mi_sperm.jpg",
+  "title": "File:Spermatozoa in Semen Microscopy.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Ajay_Kumar_Chaurasiya\" title=\"User:Ajay Kumar Chaurasiya\">Ajay Kumar Chaurasiya</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Spermatozoa_in_Semen_Microscopy.jpg",
+  "desc": "",
+  "w": 3264,
+  "h": 2448
  }
 }

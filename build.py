@@ -99,6 +99,7 @@ CAT_IMG = {
 
 IMG_OVERRIDE = {
  'x-kidney': ('eq_chemistry2', 'جهاز كيمياء حيوية — تُقاس به الكرياتينين والبولينا'),
+ 'x-tsh': ('tu_sst', 'العينة في أنبوب ذهبي (SST)'),
 }
 CAP_OVERRIDE = {}
 

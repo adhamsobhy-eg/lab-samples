@@ -39,5 +39,14 @@
  "d-biurate": "mi_biurate",
  "p-lipemia": "pre_lipemia",
  "p-rejection": "pre_hemolysis",
- "x-kidney": "eq_chemistry2"
+ "x-kidney": "eq_chemistry2",
+ "s-tissue": "sm_tissue",
+ "s-gastric": "sm_gastric",
+ "c-saf": "ct_stoolcont",
+ "c-universal": "ct_univ",
+ "s-fasciola": "mi_fasciola",
+ "s-strongyloides": "mi_strongy",
+ "s-crypto": "mi_crypto",
+ "s-ecoli": "mi_ecoli",
+ "d-sperm": "mi_sperm"
 }
