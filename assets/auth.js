@@ -217,7 +217,7 @@
       if (s) { syncLogout(s); return; }
       if (onPriv()) { syncLogout(null); return; }
       online().then(function (up) {
-        if (!up) { var n = el('div', 'lbg-banner', 'خدمة الحسابات غير متاحة الآن — الموقع يعمل عاديًا دون تسجيل دخول.'); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); return; }
+        if (!up) { var n = el('div', 'lbg-banner', 'خدمة الحسابات غير متاحة الآن — يمكنك التصفح دون تسجيل دخول مؤقتًا.'); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); return; }
         mount('login');
       });
     }).catch(function () {});
