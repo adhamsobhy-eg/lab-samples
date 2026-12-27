@@ -1418,5 +1418,25 @@
   "desc": "",
   "w": 3264,
   "h": 2448
+ },
+ "ct_boric": {
+  "file": "assets/img/ct_boric.jpg",
+  "title": "File:Trace metal-free 24 hour urine container.jpg",
+  "lic": "CC BY 4.0",
+  "artist": "Johnson-Arbor K, Tefera E, Farrell J Jr.",
+  "page": "https://commons.wikimedia.org/wiki/File:Trace_metal-free_24_hour_urine_container.jpg",
+  "desc": "",
+  "w": 709,
+  "h": 532
+ },
+ "lab_bactec": {
+  "file": "assets/img/lab_bactec.jpg",
+  "title": "File:Positive BD Bactec blood culture vial expressing turbidity-Serratia marcescens.jpg",
+  "lic": "CC0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Ajay_Kumar_Chaurasiya\" title=\"User:Ajay Kumar Chaurasiya\">Ajay Kumar Chaurasiya</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Positive_BD_Bactec_blood_culture_vial_expressing_turbidity-Serratia_marcescens.jpg",
+  "desc": "",
+  "w": 3000,
+  "h": 4000
  }
 }

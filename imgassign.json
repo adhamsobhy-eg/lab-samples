@@ -48,5 +48,7 @@
  "s-strongyloides": "mi_strongy",
  "s-crypto": "mi_crypto",
  "s-ecoli": "mi_ecoli",
- "d-sperm": "mi_sperm"
+ "d-sperm": "mi_sperm",
+ "c-boric": "ct_boric",
+ "dv-bactec": "lab_bactec"
 }
