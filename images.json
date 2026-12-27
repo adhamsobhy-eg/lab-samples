@@ -1208,5 +1208,125 @@
   "desc": "Sputum specimen containers",
   "w": 900,
   "h": 675
+ },
+ "pa_paracentesis": {
+  "file": "assets/img/pa_paracentesis.jpg",
+  "title": "File:Blausen 0004 AbdominalParacentesis.png",
+  "lic": "CC BY 3.0",
+  "artist": "<p><a href=\"//commons.wikimedia.org/wiki/User:BruceBlaus\" title=\"User:BruceBlaus\">BruceBlaus</a>. When using this image in external sources it can be cited as:\n</p>\n<ul><li><cite style=\"font-style:normal\">Blausen.com staff (2014). \"<a class=\"external text\" href=\"https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/Medical_gallery_of_Blausen_Medical_2014\">Medical gallery of Blausen Medical 2014</a>\". <i>WikiJournal of Medicine</i> <b>1</b> (2). <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Digital_object_identifier\" class=\"extiw\" title=\"en:Digital object identifier\">DOI</a></span>:<a rel=\"nofollow\" class=\"external text\" href=\"https://doi.org/10.15347/wjm/2014.010\">10.15347/wjm/2014.010</a>. <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/ISSN\" class=\"extiw\" title=\"en:ISSN\"><span lang=\"en\" dir=\"ltr\">ISSN</span></a></span> <a rel=\"nofollow\" class=\"external text\" href=\"https://www.worldcat.org/issn/2002-4436\">2002-4436</a>.</cite></li></ul>",
+  "page": "https://commons.wikimedia.org/wiki/File:Blausen_0004_AbdominalParacentesis.png",
+  "desc": "",
+  "w": 1500,
+  "h": 1500
+ },
+ "pa_pericard": {
+  "file": "assets/img/pa_pericard.jpg",
+  "title": "File:Pericardiocentesis locations.png",
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Goobernaculum&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Goobernaculum (page does not exist)\">Goobernaculum</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Pericardiocentesis_locations.png",
+  "desc": "",
+  "w": 870,
+  "h": 614
+ },
+ "pa_sweat": {
+  "file": "assets/img/pa_sweat.jpg",
+  "title": "File:Sweat Test Infant.png",
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:BruceBlaus\" title=\"User:BruceBlaus\">BruceBlaus</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Sweat_Test_Infant.png",
+  "desc": "",
+  "w": 1500,
+  "h": 1500
+ },
+ "pa_throat": {
+  "file": "assets/img/pa_throat.jpg",
+  "title": "File:Throat Culture.png",
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:BruceBlaus\" title=\"User:BruceBlaus\">BruceBlaus</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Throat_Culture.png",
+  "desc": "",
+  "w": 1200,
+  "h": 1200
+ },
+ "sm_heel": {
+  "file": "assets/img/sm_heel.jpg",
+  "title": "File:Phenylketonuria testing.jpg",
+  "lic": "Public domain",
+  "artist": "U.S. Air Force photo/Staff Sgt Eric T. Sheler",
+  "page": "https://commons.wikimedia.org/wiki/File:Phenylketonuria_testing.jpg",
+  "desc": "",
+  "w": 2823,
+  "h": 1563
+ },
+ "sm_synovial": {
+  "file": "assets/img/sm_synovial.jpg",
+  "title": "File:Joint Fluid.JPG",
+  "lic": "CC BY-SA 3.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Jmh649\" class=\"mw-redirect\" title=\"User:Jmh649\">James Heilman, MD</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Joint_Fluid.JPG",
+  "desc": "",
+  "w": 1988,
+  "h": 3274
+ },
+ "sm_amniotic": {
+  "file": "assets/img/sm_amniotic.jpg",
+  "title": "File:Amniocentesis tubes.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Eliran_t\" title=\"User:Eliran t\">Eliran t</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Amniocentesis_tubes.jpg",
+  "desc": "",
+  "w": 1494,
+  "h": 1505
+ },
+ "sm_npswab": {
+  "file": "assets/img/sm_npswab.jpg",
+  "title": "File:Man undergoes a COVID-19 swab test A.jpg",
+  "lic": "Public domain",
+  "artist": "Navy Medicine",
+  "page": "https://commons.wikimedia.org/wiki/File:Man_undergoes_a_COVID-19_swab_test_A.jpg",
+  "desc": "",
+  "w": 3936,
+  "h": 2624
+ },
+ "sm_wound": {
+  "file": "assets/img/sm_wound.jpg",
+  "title": "File:Culture swab with blood.jpg",
+  "lic": "CC BY-SA 2.0",
+  "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/21124414@N00\">Reuben Strayer</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Culture_swab_with_blood.jpg",
+  "desc": "",
+  "w": 1600,
+  "h": 1200
+ },
+ "mi_biurate": {
+  "file": "assets/img/mi_biurate.jpg",
+  "title": "File:Ammonium biurate crystals found during Urine Microscopy.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Ajay_Kumar_Chaurasiya\" title=\"User:Ajay Kumar Chaurasiya\">Ajay Kumar Chaurasiya</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Ammonium_biurate_crystals_found_during_Urine_Microscopy.jpg",
+  "desc": "",
+  "w": 3264,
+  "h": 2448
+ },
+ "pre_lipemia": {
+  "file": "assets/img/pre_lipemia.jpg",
+  "title": "File:Hyperlipidaemia - lipid in EDTA tube.jpg",
+  "lic": "Public domain",
+  "artist": "<a href=\"https://en.wikipedia.org/wiki/User:Mark-shea\" class=\"extiw\" title=\"wikipedia:User:Mark-shea\">Mark-shea</a> at <a href=\"https://en.wikipedia.org/wiki/\" class=\"extiw\" title=\"wikipedia:\">English Wikipedia</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:Hyperlipidaemia_-_lipid_in_EDTA_tube.jpg",
+  "desc": "",
+  "w": 614,
+  "h": 1568
+ },
+ "pre_hemolysis": {
+  "file": "assets/img/pre_hemolysis.jpg",
+  "title": "File:HEMOLYSIS.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Vioximiko&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Vioximiko (page does not exist)\">Vioximiko</a>",
+  "page": "https://commons.wikimedia.org/wiki/File:HEMOLYSIS.jpg",
+  "desc": "",
+  "w": 3177,
+  "h": 1983
  }
 }

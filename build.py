@@ -97,6 +97,11 @@ CAT_IMG = {
  "طوارئ وحرجة": ("eq_bloodgas", "جهاز غازات الدم"),
 }
 
+IMG_OVERRIDE = {
+ 'x-kidney': ('eq_chemistry2', 'جهاز كيمياء حيوية — تُقاس به الكرياتينين والبولينا'),
+}
+CAP_OVERRIDE = {}
+
 TUBE_IMG = [('EDTA', 'tu_edta'), ('سيترات', 'tu_blue'), ('ذهبي', 'tu_sst'), ('أحمر', 'tu_sst'),
             ('رمادي', 'tu_grey'), ('وردي', 'tu_pink'), ('أصفر', 'tu_yellow'), ('ملكي', 'tu_rainbow')]
 
@@ -167,6 +172,10 @@ for sec, lst in allsec:
                 cand = CAT_IMG.get(it.get('group', ''))
                 if cand:
                     img, imgcap = cand[0], cand[1]
+        if sec == 'tests' and it['id'] in IMG_OVERRIDE:
+            img, imgcap = IMG_OVERRIDE[it['id']]
+        if imgcap is None and sec == 'tests' and it['id'] in CAP_OVERRIDE:
+            imgcap = CAP_OVERRIDE[it['id']]
         if img and img not in imgs:
             print('!! missing image key', img, 'in', it['id'])
             img = None
