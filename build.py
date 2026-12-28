@@ -121,7 +121,11 @@ CAP_OVERRIDE = {
  'x-gram': 'صبغة جرام: بكتيريا سالبة الجرام وخلايا صديدية',
  'x-throatculture': 'زرع حلق على طبق أغار', 'x-urineculture': 'زرع بول على وسط CLED',
  'x-bloodculture': 'نمو بكتيريا في قنينة زرع دم', 'x-urinalysis': 'قراءة شريط البول بمقارنته بمفتاح الألوان',
- 'dv-cobas': 'محلل كيمياء حيوية', 'dv-architect': 'منصة مناعة آلية', 'dv-centrifuge': 'جهاز طرد مركزي',
+ 'dv-cobas': 'محلل كيمياء حيوية',
+ 'h-karyo': 'انتشار كروموسومات في الطور الاستوائي (46,XX)', 'm-pinworm': 'الدودة الدبوسية وبيضها تحت المجهر',
+ 'm-rotavirus': 'فيروس الروتا بالمجهر الإلكتروني', 'm-cdiff': 'مستعمرات كلوستريديوم ديفيسيل على الطبق',
+ 'f-drug': 'جهاز فحص المخدرات في البول (شرائح متعددة)', 'f-nbs': 'ورق ترشيح بعد قطرات الدم من كعب المولود',
+ 'f-stone': 'حصوة بولية بعد إخراجها', 'm-afbculture': 'زرع بلغم لدرن الرئة', 's-ob': 'اختبار الدم الخفي', 'dv-architect': 'منصة مناعة آلية', 'dv-centrifuge': 'جهاز طرد مركزي',
 }
 
 TUBE_IMG = [('EDTA', 'tu_edta'), ('سيترات', 'tu_blue'), ('ذهبي', 'tu_sst'), ('أحمر', 'tu_sst'),
@@ -221,8 +225,9 @@ for sec, lst in DATA.items():
         if it['id'] in ('u-color', 'u-clarity', 'u-dysrbc'):
             it['markers'] = []
 
+_used = {it['img'] for v in DATA.values() for it in v['items'] if it['img']}
 pub = {k: dict(artist=v['artist'], lic=v['lic'], page=v['page'], title=v['title'].replace('File:', ''))
-       for k, v in imgs.items()}
+       for k, v in imgs.items() if k in _used}
 
 
 # ---------- صفحة إحصاءات غير مربوطة بأي لينك ----------

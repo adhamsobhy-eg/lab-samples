@@ -1488,5 +1488,75 @@
   "desc": "رسم توضيحي من تصميم الموقع",
   "w": 1000,
   "h": 420
+ },
+ "karyo1": {
+  "file": "assets/img/karyo1.jpg",
+  "title": "File:Human karyotype (259 33) Karyotype Human 46,XX (woman).jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Doc. RNDr. Josef Reischig, CSc.",
+  "page": "https://commons.wikimedia.org/wiki/File:Human_karyotype_(259_33)_Karyotype_Human_46,XX_(woman).jpg",
+  "desc": "This image comes from the archive of Josef Reischig and is part of the 384 pictures kindly donated by the authorship heirs under CC BY SA 3.0 license as a part of Wikimedia Czech Republic's GLAM initi",
+  "w": 3751,
+  "h": 2401
+ },
+ "pinworm1": {
+  "file": "assets/img/pinworm1.jpg",
+  "title": "File:Antonio e Biagio e Cesare Arrigo Enterobius vermicularis Eggs.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Ufficio Comunicazione, Azienda Ospedaliera SS. Antonio e Biagio e Cesare Arrigo, Alessandria and Biblioteca Biomedica Centro di Documentazione",
+  "page": "https://commons.wikimedia.org/wiki/File:Antonio_e_Biagio_e_Cesare_Arrigo_Enterobius_vermicularis_Eggs.jpg",
+  "desc": "Full growt enterobius vermicularis and eggs",
+  "w": 1280,
+  "h": 960
+ },
+ "rota1": {
+  "file": "assets/img/rota1.jpg",
+  "title": "File:Rotavirus TEM B82-0337 lores.jpg",
+  "lic": "Public domain",
+  "artist": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Rotavirus_TEM_B82-0337_lores.jpg",
+  "desc": "ID#: 273 Description: Transmission electron micrograph of intact rotavirus particles, double-shelled Transmission electron micrograph of intact rotavirus particles, double-shelled. Distinctive rim of ",
+  "w": 648,
+  "h": 500
+ },
+ "cdiff1": {
+  "file": "assets/img/cdiff1.jpg",
+  "title": "File:Clostridium difficile colonies.png",
+  "lic": "Public domain",
+  "artist": "Content Providers(s): CDC/Dr. Holdeman",
+  "page": "https://commons.wikimedia.org/wiki/File:Clostridium_difficile_colonies.png",
+  "desc": "This photograph depicts Clostridium difficile colonies after 48hrs growth on a blood agar plate; Magnified 4.8X. C. difficile, an anaerobic gram-positive rod, is the most frequently identified cause o",
+  "w": 600,
+  "h": 400
+ },
+ "drug1": {
+  "file": "assets/img/drug1.jpg",
+  "title": "File:Urine drug screen.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Spicy",
+  "page": "https://commons.wikimedia.org/wiki/File:Urine_drug_screen.jpg",
+  "desc": "Device used to screen urine for drugs of abuse. There is no line present at the benzodiazepine area, indicating a positive screen for this drug. Other drugs, and the negative control (labelled \"C\"), a",
+  "w": 1891,
+  "h": 1950
+ },
+ "nbs1": {
+  "file": "assets/img/nbs1.jpg",
+  "title": "File:Phenylketonuria testing.jpg",
+  "lic": "Public domain",
+  "artist": "U.S. Air Force photo/Staff Sgt Eric T. Sheler",
+  "page": "https://commons.wikimedia.org/wiki/File:Phenylketonuria_testing.jpg",
+  "desc": "The blood of a two week-old infant is collected for a Phenylketonuria, or PKU, screening.",
+  "w": 2823,
+  "h": 1563
+ },
+ "stone1": {
+  "file": "assets/img/stone1.jpg",
+  "title": "File:Kidney stone 4mm 05.jpg",
+  "lic": "CC0",
+  "artist": "Jacek Proszyk",
+  "page": "https://commons.wikimedia.org/wiki/File:Kidney_stone_4mm_05.jpg",
+  "desc": "Kidney stone 4mm",
+  "w": 2626,
+  "h": 1803
  }
 }

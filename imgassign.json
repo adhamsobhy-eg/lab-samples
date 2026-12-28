@@ -23,7 +23,7 @@
  "m-malaria": "mi_malaria",
  "m-culture-as": "mi_gpc",
  "m-fungal": "mi_koh",
- "m-afbculture": "mi_afb",
+ "m-afbculture": "ct_sputumculture",
  "m-semenculture": "mi_semen",
  "s-stool": "mi_stooliodine",
  "d-artifact": "mi_stooliodine",
@@ -55,5 +55,6 @@
  "t-pst": "dr_lgreen",
  "t-blue-royal": "dr_rblue",
  "t-tan": "dr_tan",
- "c-abg": "dr_abgsyringe"
+ "c-abg": "dr_abgsyringe",
+ "s-ob": "st_fit"
 }
