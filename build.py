@@ -226,7 +226,13 @@ for sec, lst in DATA.items():
             it['markers'] = []
 
 _used = {it['img'] for v in DATA.values() for it in v['items'] if it['img']}
-pub = {k: dict(artist=v['artist'], lic=v['lic'], page=v['page'], title=v['title'].replace('File:', ''))
+import html as _html
+def _plain(s):
+    s = re.sub(r'<[^>]+>', '', s or '')
+    s = _html.unescape(s)
+    return re.sub(r'\s+', ' ', s).strip()
+pub = {k: dict(artist=_plain(v['artist']) or 'غير معروف', lic=_plain(v['lic']), page=v['page'],
+               title=v['title'].replace('File:', ''))
        for k, v in imgs.items() if k in _used}
 
 
