@@ -15,12 +15,12 @@ SECTIONS = [
  dict(id="samples", title="أنواع العينات", intro="كل نوع عينة يُسحب في وعاء خاص، وطريقة السحب والحفظ تحدد صحة النتيجة."),
  dict(id="tubes", title="الأنابيب وترتيب السحب", intro="لون الغطاء يدل على المادة الموجودة داخل الأنبوب، وكل مادة تخدم تحاليل محددة."),
  dict(id="containers", title="أوعية وأدوات", intro="الأوعية التي تُجمع فيها العينات وأدوات النقل والزرع."),
- dict(id="tests", title="بنك التحاليل", intro="التحاليل مرتبة من الأبسط للأصعب: العينة، الأنبوب، الجهاز، وقت النتيجة، القيم الطبيعية، وليه بيتطلب."),
+ dict(id="tests", title="بنك التحاليل", intro="التحاليل مرتبة من الأبسط للأصعب: العينة، والأنبوب، والجهاز، ووقت النتيجة، والقيم الطبيعية، ولماذا تُطلب."),
  dict(id="pre", title="ما قبل التحليل", intro="المرحلة التي تحدث قبل الجهاز: الصيام والتوقيت والنقل. أكثر أخطاء المعامل تبدأ من هنا."),
  dict(id="urine", title="فحص البول العام", intro="الفحص الفيزيائي والكيميائي للبول، وما يعنيه كل حقل في ورقة النتيجة."),
  dict(id="sediment", title="رسابة البول", intro="ما يُرى تحت المجهر بعد طرد البول: خلايا وأسطوانات وبلورات وكائنات."),
  dict(id="stool", title="فحص البراز", intro="الطفيليات وبيضها، والعناصر غير المهضومة، والدم الخفي."),
- dict(id="labs", title="المعامل المصرية والأجهزة", intro="التحاليل اللي بتتعمل فعلًا في معامل مصر، والأجهزة اللي بيشتغل عليها الفني، بمصادرها."),
+ dict(id="labs", title="المعامل المصرية والأجهزة", intro="التحاليل التي تُجرى فعليًا في معامل مصر، والأجهزة التي يعمل عليها الفني، بمصادرها."),
 ]
 
 
@@ -101,7 +101,28 @@ IMG_OVERRIDE = {
  'x-kidney': ('eq_chemistry2', 'جهاز كيمياء حيوية — تُقاس به الكرياتينين والبولينا'),
  'x-tsh': ('tu_sst', 'العينة في أنبوب ذهبي (SST)'),
 }
-CAP_OVERRIDE = {}
+CAP_OVERRIDE = {
+ 'x-ferritin': 'سيرم في أنبوب فاصل', 'x-albumin': 'سيرم في أنبوب فاصل', 'x-lft': 'سيرم في أنبوب فاصل',
+ 'x-lipid': 'سيرم في أنبوب فاصل', 'x-crp': 'سيرم في أنبوب فاصل', 'x-hcg': 'سيرم في أنبوب فاصل',
+ 'x-vitd': 'سيرم في أنبوب فاصل', 'x-b12': 'سيرم في أنبوب فاصل', 'x-lytes': 'سيرم في أنبوب فاصل',
+ 'x-troponin': 'سيرم في أنبوب فاصل', 'p-hemolysis': 'سيرم في أنبوب فاصل',
+ 'x-malb': 'عينة بول', 'x-semen': 'السائل المنوي تحت المجهر',
+ 'u-protein': 'شريط بول مرجعي', 'u-bilirubin': 'شريط بول مرجعي', 'u-urobilinogen': 'شريط بول مرجعي',
+ 'u-le': 'شريط بول مرجعي', 'u-color': 'عينات بول مختلفة اللون والعكارة', 'u-clarity': 'عينات بول مختلفة اللون والعكارة',
+ 's-stool': 'حاوية عينة براز', 'c-stool': 'حاوية عينة براز', 'p-stoolrules': 'حاوية عينة براز',
+ 's-csf': 'أنابيب سائل النخاع الشوكي', 'c-csftube': 'أنابيب سائل النخاع الشوكي', 'x-csf': 'أنابيب سائل النخاع الشوكي',
+ 's-urine24': 'حاوية بول ٢٤ ساعة', 'c-urine24': 'حاوية بول ٢٤ ساعة', 'p-24h': 'حاوية بول ٢٤ ساعة',
+ 'x-abg': 'دم شرياني ووريدي — عينة غازات الدم', 'e-ketone': 'دم شرياني ووريدي — عينة غازات الدم',
+ 'ho-cortisol-u': 'قياس طيفي في المعمل', 'ho-vma': 'قياس طيفي في المعمل',
+ 'x-urineprotein': 'محلل كيمياء حيوية', 'x-crcl': 'محلل كيمياء حيوية',
+ 'i-hpylori': 'جهاز إليزا', 'mo-covid': 'جهاز PCR', 'm-fungal': 'صبغة KOH للفطريات',
+ 'x-ob': 'اختبار الدم الخفي', 'c-eppendorf': 'فصل البلازما في أنابيب دقيقة',
+ 'c-swabtransport': 'مسحة في وسط نقل', 'p-midstream': 'كوب البول',
+ 'x-gram': 'صبغة جرام: بكتيريا سالبة الجرام وخلايا صديدية',
+ 'x-throatculture': 'زرع حلق على طبق أغار', 'x-urineculture': 'زرع بول على وسط CLED',
+ 'x-bloodculture': 'نمو بكتيريا في قنينة زرع دم', 'x-urinalysis': 'قراءة شريط البول بمقارنته بمفتاح الألوان',
+ 'dv-cobas': 'محلل كيمياء حيوية', 'dv-architect': 'منصة مناعة آلية', 'dv-centrifuge': 'جهاز طرد مركزي',
+}
 
 TUBE_IMG = [('EDTA', 'tu_edta'), ('سيترات', 'tu_blue'), ('ذهبي', 'tu_sst'), ('أحمر', 'tu_sst'),
             ('رمادي', 'tu_grey'), ('وردي', 'tu_pink'), ('أصفر', 'tu_yellow'), ('ملكي', 'tu_rainbow')]
@@ -163,9 +184,9 @@ for sec, lst in allsec:
         g = it.get('group')
         if g and g not in gset:
             gset.append(g)
-        img = it.get('img') or IMGASSIGN.get(it['id'])
+        img = it.get('img') or (None if it.get('noimg') else IMGASSIGN.get(it['id']))
         imgcap = None
-        if not img and sec == 'tests':
+        if not img and sec == 'tests' and not it.get('noimg'):
             timg = tube_img(it)
             if timg:
                 img, imgcap = timg, 'العينة في أنبوب ' + (it.get('tube') or '')
@@ -175,7 +196,7 @@ for sec, lst in allsec:
                     img, imgcap = cand[0], cand[1]
         if sec == 'tests' and it['id'] in IMG_OVERRIDE:
             img, imgcap = IMG_OVERRIDE[it['id']]
-        if imgcap is None and sec == 'tests' and it['id'] in CAP_OVERRIDE:
+        if imgcap is None and it['id'] in CAP_OVERRIDE:
             imgcap = CAP_OVERRIDE[it['id']]
         if img and img not in imgs:
             print('!! missing image key', img, 'in', it['id'])
@@ -259,7 +280,7 @@ _html = """<!doctype html>
   <tr><td>متوسط</td><td>%d</td><td></td></tr>
   <tr><td>متقدم</td><td>%d</td><td></td></tr>
  </tbody></table>
- <p class="meta">آخر تحديث للبيانات: %s (توقيت القاهرة) — الأرقام بتتحسب لوحدها وقت بناء الموقع.</p>
+ <p class="meta">آخر تحديث للبيانات: %s (توقيت القاهرة) — تُحسب الأرقام تلقائيًا وقت بناء الموقع.</p>
 </main></body></html>
 """ % (_n_tests, _n_items, _n_imgs, len(SECTIONS), len(DATA['labs']['items']), _rows,
        _lv[1], _lv[2], _lv[3], _stamp)

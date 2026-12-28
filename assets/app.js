@@ -13,7 +13,7 @@
       .replace(/[^\w\u0600-\u06FF\s]/g,' ')
       .replace(/\s+/g,' ').trim();
   const LEVELS = {1:'أساسي', 2:'متوسط', 3:'متقدم'};
-  const LEVEL_DESC = {1:'بيتعمل في أي معمل', 2:'معمل متخصص', 3:'مركز أو مستشفى كبير'};
+  const LEVEL_DESC = {1:'يُجرى في أي معمل', 2:'معمل متخصص', 3:'مركز أو مستشفى كبير'};
 
   // ---------- icons ----------
   const ICONS = {
@@ -122,8 +122,8 @@
   const FEATURES = [
     ['scope','بنك التحاليل','كل التحاليل من الأبسط للأصعب: العينة، الأنبوب، الجهاز، وقت النتيجة، والقيم الطبيعية.','#/tests'],
     ['cells','رسابة البول والبراز','خلايا وأسطوانات وبلورات وطفيليات بصور مرجعية موثقة المصدر.','#/sediment'],
-    ['labs','المعامل المصرية والأجهزة','التحاليل اللي بتتعمل في المختبر ومكة والرعاية الصحية وقناة السويس، والأجهزة اللي بتشتغل عليها.','#/labs'],
-    ['compare','قارن صورة عينة','ارفع صورة من الميكروسكوب وشوف أقرب الصور المرجعية جنبها بنفس المقاس.','#/compare'],
+    ['labs','المعامل المصرية والأجهزة','التحاليل التي تُجرى في المختبر ومكة والرعاية الصحية وقناة السويس، والأجهزة التي تعمل عليها.','#/labs'],
+    ['compare','قارن صورة عينة','ارفع صورة من الميكروسكوب لعرض أقرب الصور المرجعية إليها بالمقاس نفسه.','#/compare'],
     ['book','مصادر علمية','كل صورة بمصدرها وترخيصها، وكل معلومة معمل مربوطة بمصدرها.','#/sources']
   ];
   function homeView(){
@@ -132,7 +132,7 @@
     main.innerHTML = `<section class="hero">
       <div class="herotext">
         <h1>بنك <span class="gold">تحاليل</span></h1>
-        <p>دليلك الشامل في عالم التحاليل الطبية. من أبسط تحليل إلى أصعبها: العينة، الأنبوب، الجهاز، وقت النتيجة، والقيم الطبيعية، وكمان معامل مصر وأجهزتها.</p>
+        <p>دليلك الشامل في عالم التحاليل الطبية. من أبسط تحليل إلى أصعبها: العينة، الأنبوب، الجهاز، وقت النتيجة، والقيم الطبيعية، مع معامل مصر وأجهزتها.</p>
         <form class="herosearch" id="hform">
           <input id="hq" type="search" placeholder="ابحث عن أي تحليل أو عينة أو جهاز…" autocomplete="off" aria-label="بحث">
           <button type="submit">ابحث</button>
@@ -166,8 +166,8 @@
   function servicesView(){
     const cards = [
       ['scope','بنك التحاليل','تصفح التحاليل حسب القسم أو المستوى، من الأساسي للمتقدم، مع العينة والأنبوب والجهاز والقيم الطبيعية.','#/tests'],
-      ['compare','أداة مقارنة الصور','ارفع صورة عينة من الميكروسكوب، وشوفها جنب أقرب الصور المرجعية بتكبير وتحريك وقايمة علامات. مش تشخيص.','#/compare'],
-      ['labs','مرجع المعامل المصرية','معامل المختبر، معامل مكة، الهيئة العامة للرعاية الصحية، ومستشفيات قناة السويس، والأجهزة الشائعة عندنا.','#/labs'],
+      ['compare','أداة مقارنة الصور','ارفع صورة عينة من الميكروسكوب لعرضها بجوار أقرب الصور المرجعية بتكبير وتحريك وقائمة علامات. وهي أداة مساعدة وليست تشخيصًا.','#/compare'],
+      ['labs','مرجع المعامل المصرية','معامل المختبر، ومعامل مكة، والهيئة العامة للرعاية الصحية، ومستشفيات قناة السويس، والأجهزة الشائعة في مصر.','#/labs'],
       ['drop','فحص البول والبراز','الفحص الكيميائي للبول، والرسابة تحت المجهر، وطفيليات البراز، بصور مرجعية وشرح مبسط.','#/sediment'],
       ['clock','ما قبل التحليل','الصيام والتوقيت والنقل ورفض العينات: المرحلة التي تحدد صحة النتيجة قبل أي جهاز.','#/pre'],
       ['book','المصادر والتراخيص','كل صورة بمصدرها وترخيصها، وكل معلومة معمل مربوطة بتغطيتها الصحفية أو صفحتها الرسمية.','#/sources']
@@ -180,7 +180,7 @@
     main.innerHTML = `<div class="sechead"><h2>${svg('book')} عن الموقع</h2><p>بنك تحاليل — دليلك الشامل في عالم التحاليل الطبية.</p></div>
       <div class="aboutbox">
         <p><b>بنك تحاليل</b> مرجع عربي مكتوب لطلبة تكنولوجيا المختبرات الطبية والفنيين الجدد: كل تحليل وعنصر في المعمل، بصورته واسمه العلمي بالإنجليزي، وشرح بالعربي المبسّط: ما هو، ولماذا يُطلب، وماذا يعني ظهوره.</p>
-        <p>التحاليل مرتبة <b>من الأبسط للأصعب</b>: مستوى أساسي يُجرى في أي معمل، ومتوسط في معمل متخصص، ومتقدم في مركز أو مستشفى كبير. وكل تحليل معاه العينة والأنبوب وطريقة السحب والجهاز ووقت النتيجة والقيم الطبيعية الإرشادية.</p>
+        <p>التحاليل مرتبة <b>من الأبسط للأصعب</b>: مستوى أساسي يُجرى في أي معمل، ومتوسط في معمل متخصص، ومتقدم في مركز أو مستشفى كبير. ولكل تحليل العينة والأنبوب وطريقة السحب والجهاز ووقت النتيجة والقيم الطبيعية الإرشادية.</p>
         <p>ويضم مرجعًا للمعامل المصرية التي تعمل فعليًا في مصر (معامل المختبر، معامل مكة، الهيئة العامة للرعاية الصحية، مستشفيات قناة السويس) والأجهزة التي يراها الفني على أرض المعمل.</p>
         <p><b>الصور:</b> كل صورة من ويكيميديا كومنز بترخيص مفتوح، ومصدرها ومؤلفها وترخيصها مذكورين تحتها وفي صفحة <a href="#/sources">المصادر</a>. الصور أعيد تحجيمها فقط، ولم تُعدل محتوياتها.</p>
         <p><b>القيم الطبيعية:</b> الأرقام المكتوبة إرشادية للبالغين، وتختلف من معمل لمعمل حسب الجهاز والطريقة. المرجع النهائي هو المدى المطبوع في تقرير المعمل نفسه.</p>
@@ -195,7 +195,7 @@
         <p><b>الحساب مطلوب لاستخدام الموقع:</b> كل التحاليل والصور وأداة المقارنة تحتاج تسجيل الدخول، ما عدا صفحة سياسة الخصوصية هذه. التسجيل مجاني، والبيانات المطلوبة محدودة كما هو موضح أدناه.</p>
         <p><b>البيانات التي نجمعها ولماذا:</b></p>
         <ul class="plist">
-          <li><b>البريد الإلكتروني:</b> لتسجيل الدخول واستعادة الحساب لو نسيت كلمة السر.</li>
+          <li><b>البريد الإلكتروني:</b> لتسجيل الدخول واستعادة الحساب عند نسيان كلمة السر.</li>
           <li><b>كلمة السر:</b> تُخزَّن مشفّرة عند مزوّد المصادقة، ولا يراها أحد ولا نستطيع قراءتها.</li>
           <li><b>السن:</b> للتأكد من بلوغ السن الأدنى (١٦ سنة) فقط.</li>
           <li><b>الوظيفة:</b> لتصنيف نوع المستخدم (طالب، موظف، باحث…) وتخصيص المحتوى في تحديثات قادمة.</li>
@@ -253,7 +253,7 @@
     res.hidden = false;
     res.innerHTML = hits.length ? hits.slice(0,14).map(it=>
       `<button data-sec="${it.sec}" data-id="${it.id}"><span class="r-ar">${esc(it.ar)} <span class="r-en">(${esc(it.en)})</span></span><span class="r-meta">${snippet(it,v)}</span></button>`).join('') +
-      (hits.length>14?`<button class="more" data-all="1">شوف كل النتائج (${hits.length})</button>`:'')
+      (hits.length>14?`<button class="more" data-all="1">اعرض كل النتائج (${hits.length})</button>`:'')
       : `<div class="empty">لا توجد نتيجة لـ«${esc(v)}». جرّب كلمة أخرى مثل «هيالينية» أو «Urine» أو «CBC».</div>`;
     res.querySelectorAll('button[data-sec]').forEach(b=>b.onclick=()=>{
       res.hidden=true;
@@ -324,7 +324,7 @@
           <div class="panehead"><b>صورتك</b><span class="hint">تبقى على جهازك — ولا تُرفع إلى أي سيرفر</span></div>
           <div class="drop" id="drop">
             <input type="file" id="file" accept="image/*" capture="environment" hidden>
-            <div class="dropmsg" id="dropmsg">${svg('zoom')}<b>اختار صورة أو صوّر العينة</b><span>JPG أو PNG — ولو من الموبايل تقدر تصوّر على طول</span></div>
+            <div class="dropmsg" id="dropmsg">${svg('zoom')}<b>اختر صورة أو صوِّر العينة</b><span>JPG أو PNG — ومن الهاتف يمكنك التصوير مباشرة</span></div>
           </div>
           <div class="stage" id="ustage" hidden><img id="uimg" alt="صورتك"></div>
           <div class="zoombar" id="uzoom" hidden>
@@ -355,7 +355,7 @@
       <h3 class="mini">قائمة العلامات التي تراها بعينك</h3>
       <div class="checklist" id="checklist"></div>
       <div class="notes"><label for="cnotes">ملاحظاتك (التكبير، التلوين، عدد الخلايا في المجال…)</label>
-        <textarea id="cnotes" rows="3" placeholder="مثال: ٤٠×، صبغة…، شفت ٣ أسطوانات هيالينية وخلايا صديدية كتير"></textarea>
+        <textarea id="cnotes" rows="3" placeholder="مثال: ٤٠×، صبغة…، رأيت ٣ أسطوانات هيالينية وخلايا صديدية كثيرة"></textarea>
         <div class="notesbtns"><button class="btn" id="copybtn">انسخ الملاحظات</button><button class="btn" id="clearbtn">امسح الكل</button></div>
       </div>`;
     buildRefGallery('sediment');
@@ -418,7 +418,7 @@
     function loadUser(f){
       if(!/^image\//.test(f.type)){
         const m=document.getElementById('dropmsg');
-        if(m) m.innerHTML = '<b>الملف ده مش صورة</b><span>اختار صورة JPG أو PNG أو صوّر العينة بالموبايل.</span>';
+        if(m) m.innerHTML = '<b>هذا الملف ليس صورة</b><span>اختر صورة JPG أو PNG أو صوِّر العينة بالهاتف.</span>';
         return;
       }
       const url = URL.createObjectURL(f);
@@ -437,7 +437,7 @@
         const im=document.getElementById('uimg'); im.removeAttribute('src');
         document.getElementById('ustage').hidden=true; document.getElementById('uzoom').hidden=true;
         document.getElementById('drop').hidden=false;
-        document.getElementById('dropmsg').innerHTML='<b>اختار صورة أو صوّر العينة</b><span>JPG أو PNG — ولو من الموبايل تقدر تصوّر على طول</span>';
+        document.getElementById('dropmsg').innerHTML='<b>اختر صورة أو صوِّر العينة</b><span>JPG أو PNG — ومن الهاتف يمكنك التصوير مباشرة</span>';
         document.getElementById('ranklist').innerHTML=''; document.getElementById('rankmsg').textContent='مقارنة بالألوان والنسيج داخل المتصفح — دون أي خدمة خارجية';
         cState.userSrc=null; cState.uz=1; cState.ux=0; cState.uy=0; applyT('u');
         document.getElementById('file').value='';
@@ -477,7 +477,7 @@
       const ref = cState.refId?ALL.find(i=>i.id===cState.refId):null;
       const txt = `بنك تحاليل — ملاحظات مقارنة صورة\nالعلامات: ${on.length?on.join('، '):'لا شيء محدد'}\nملاحظات: ${notes||'—'}\nالصورة المرجعية الأقرب: ${ref?ref.ar:'لم تُحدد'}\n(أداة مقارنة بصرية — ليست تشخيصًا)`;
       navigator.clipboard?.writeText(txt).then(()=>{
-        const b=document.getElementById('copybtn'); b.textContent='اتنسخت ✓'; setTimeout(()=>b.textContent='انسخ الملاحظات',1600);
+        const b=document.getElementById('copybtn'); b.textContent='تم النسخ ✓'; setTimeout(()=>b.textContent='انسخ الملاحظات',1600);
       });
     };
     document.getElementById('clearbtn').onclick = ()=>{
@@ -528,7 +528,7 @@
     if(!cState.userSrc){ msg.textContent='ارفع صورتك الأول.'; return; }
     msg.textContent='بحسب التشابه…';
     const a = await signature(cState.userSrc);
-    if(!a){ msg.textContent='مش قادر أقرا الصورة، جرّب صورة تانية.'; return; }
+    if(!a){ msg.textContent='تعذّرت قراءة الصورة، جرّب صورة أخرى.'; return; }
     const scored = [];
     for(const r of REFS){
       const b = await signature('assets/img/'+r.img+'.jpg');
@@ -551,7 +551,7 @@
       pickRef(b.dataset.id);
       document.getElementById('rstage').scrollIntoView({behavior:'smooth',block:'center'});
     });
-    msg.textContent='الترتيب مقارنة ألوان ونسيج داخل المتصفح. اقتراح، مش نتيجة.';
+    msg.textContent='الترتيب بمقارنة الألوان والنسيج داخل المتصفح. وهو اقتراح وليس نتيجة.';
   }
 
   // ---------- sources ----------
@@ -570,7 +570,7 @@
       <tbody>${rows}</tbody></table></div>
       <p class="tiny" style="margin-top:14px;color:var(--muted);font-size:12px">
       تراخيص CC BY و CC BY-SA تسمح بالاستخدام مع ذكر المؤلف والترخيص، وترخيص CC BY-SA يشترط أن تُنشر الأعمال المشتقة منه بنفس الترخيص. الصور في الملكية العامة (Public Domain و CC0) لا تحتاج إذنًا. لم نستخدم أي صورة بترخيص غير واضح، ولا أي صورة تحتوي على بيانات مريض.</p>
-      <p class="tiny" style="color:var(--muted);font-size:12px">معلومات المعامل المصرية مأخوذة من صفحاتها الرسمية ومن تغطية صحفية بتاريخ ٢٠٢٦، ومكتوب مصدر كل معلومة جوه بطاقتها.</p>`;
+      <p class="tiny" style="color:var(--muted);font-size:12px">معلومات المعامل المصرية مأخوذة من صفحاتها الرسمية ومن تغطية صحفية بتاريخ ٢٠٢٦، ومصدر كل معلومة مذكور داخل بطاقتها.</p>`;
   }
 
   // ---------- theme ----------

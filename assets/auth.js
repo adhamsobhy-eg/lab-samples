@@ -133,7 +133,7 @@
       var pass = f.password.value || '';
       if (!email || pass.length < 8) { msg.className = 'lbg-msg bad'; msg.textContent = 'اكتب بريدًا صحيحًا وكلمة سر من ٨ أحرف على الأقل.'; return; }
       submit.disabled = true;
-      submit.textContent = 'لحظة…';
+      submit.textContent = 'جارٍ…';
 
       if (mode === 'signup') {
         if (consent && !consent.checked) {
@@ -162,7 +162,7 @@
               .then(function () { done(s); })
               .catch(function () { done(s); });
           })
-          .catch(function (err) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = err.status === 422 || err.status === 400 ? 'هذا البريد مسجّل من قبل، جرّب تسجيل الدخول.' : 'حدثت مشكلة في إنشاء الحساب. جرّب بعد قليل.'; });
+          .catch(function (err) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = err.status === 422 || err.status === 400 ? 'هذا البريد مسجّل من قبل، سجّل الدخول بحسابك.' : 'حدثت مشكلة في إنشاء الحساب. حاول بعد قليل.'; });
       } else {
         api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: pass } })
           .then(function (d) { var s = sessFromAuth(d); if (!s) throw new Error('no session'); store(s); done(s); })
