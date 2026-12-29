@@ -61,7 +61,11 @@
   }
   const NAVMAP = {home:'home', tests:'tests', sections:'sections', labs:'labs', services:'services', about:'about', compare:'compare'};
   function setNav(key){
-    document.querySelectorAll('#navmain a').forEach(a=>a.classList.toggle('on', a.dataset.nav===key));
+    document.querySelectorAll('#navmain a').forEach(a=>{
+      const on = a.dataset.nav===key;
+      a.classList.toggle('on', on);
+      if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
   }
 
   // ---------- shared bits ----------
@@ -271,25 +275,50 @@
     if(f) return `<b>${esc(f.label)}:</b> ${esc(f.text.slice(0,110))}${f.text.length>110?'…':''}`;
     return `<b>${esc(it.secTitle)}</b>${it.group?' · '+esc(it.group):''}`;
   }
+  let selIdx = -1;
+  function selButtons(){ return [...res.querySelectorAll('button[data-sec]')]; }
+  function paintSel(){
+    selButtons().forEach((b,i)=>{
+      const on = i===selIdx;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function closeResults(){ res.hidden=true; res.innerHTML=''; selIdx=-1; }
   q.addEventListener('input', ()=>{
     const v = q.value.trim();
-    if(!v){ res.hidden=true; res.innerHTML=''; return; }
+    if(!v){ closeResults(); return; }
     const hits = hitsFor(v);
+    selIdx = -1;
     res.hidden = false;
     res.innerHTML = hits.length ? hits.slice(0,14).map(it=>
-      `<button data-sec="${it.sec}" data-id="${it.id}"><span class="r-ar">${esc(it.ar)} <span class="r-en">(${esc(it.en)})</span></span><span class="r-meta">${snippet(it,v)}</span></button>`).join('') +
+      `<button role="option" aria-selected="false" data-sec="${it.sec}" data-id="${it.id}"><span class="r-ar">${esc(it.ar)} <span class="r-en">(${esc(it.en)})</span></span><span class="r-meta">${snippet(it,v)}</span></button>`).join('') +
       (hits.length>14?`<button class="more" data-all="1">اعرض كل النتائج (${hits.length})</button>`:'')
       : `<div class="empty">لا توجد نتيجة لـ«${esc(v)}». جرّب كلمة أخرى مثل «هيالينية» أو «Urine» أو «CBC».</div>`;
     res.querySelectorAll('button[data-sec]').forEach(b=>b.onclick=()=>{
-      res.hidden=true;
-      const term=q.value; q.value='';
-      location.hash = '#/search/'+encodeURIComponent(term);
+      const id = b.dataset.id; closeResults(); q.value='';
+      location.hash = '#/item/' + id;
     });
     const more = res.querySelector('button[data-all]');
-    if(more) more.onclick=()=>{ res.hidden=true; const t=q.value; q.value=''; location.hash='#/search/'+encodeURIComponent(t); };
+    if(more) more.onclick=()=>{ closeResults(); const t=q.value; q.value=''; location.hash='#/search/'+encodeURIComponent(t); };
   });
   q.addEventListener('keydown', e=>{
-    if(e.key==='Enter'){ const t=q.value.trim(); if(t){ res.hidden=true; q.value=''; location.hash='#/search/'+encodeURIComponent(t); } }
+    const list = selButtons();
+    if(e.key==='ArrowDown' && list.length){
+      e.preventDefault(); selIdx = (selIdx+1) % list.length; paintSel(); list[selIdx].scrollIntoView({block:'nearest'});
+      return;
+    }
+    if(e.key==='ArrowUp' && list.length){
+      e.preventDefault(); selIdx = selIdx<=0 ? list.length-1 : selIdx-1; paintSel(); list[selIdx].scrollIntoView({block:'nearest'});
+      return;
+    }
+    if(e.key==='Escape'){ closeResults(); return; }
+    if(e.key==='Enter'){
+      if(!res.hidden && selIdx>-1 && list[selIdx]){
+        e.preventDefault(); const id=list[selIdx].dataset.id; closeResults(); q.value=''; location.hash='#/item/'+id; return;
+      }
+      const t=q.value.trim(); if(t){ closeResults(); q.value=''; location.hash='#/search/'+encodeURIComponent(t); }
+    }
   });
   document.addEventListener('click', e=>{ if(!e.target.closest('.searchwrap')) res.hidden=true; });
   document.addEventListener('keydown', e=>{
