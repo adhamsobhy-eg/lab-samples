@@ -15,6 +15,8 @@
       .replace(/[^\w\u0600-\u06FF\s]/g,' ')
       .replace(/\s+/g,' ').trim();
   const LEVELS = {1:'أساسي', 2:'متوسط', 3:'متقدم'};
+  // الاسم الإنجليزي قد يحتوي أقواسًا أصلًا، فلا نضيف له قوسين آخرين
+  const enLabel = it => it.en && it.en.indexOf('(') > -1 ? esc(it.en) : '(' + esc(it.en) + ')';
   const LEVEL_DESC = {1:'يُجرى في أي معمل', 2:'معمل متخصص', 3:'مركز أو مستشفى كبير'};
 
   // ---------- icons ----------
@@ -101,7 +103,7 @@
     return `<article class="card" id="item-${it.id}">
       ${figHTML(it)}
       <div class="body">
-        <div class="names"><h3>${esc(it.ar)} ${levelBadge(it)} <span class="en">(${esc(it.en)})</span></h3></div>
+        <div class="names"><h3>${esc(it.ar)} ${levelBadge(it)} <span class="en">${enLabel(it)}</span></h3></div>
         ${chips?`<div class="tags">${chips}</div>`:''}
         ${flds}
         <button class="tap" data-id="${it.id}">الشرح كامل ${svg('back','ic flip')}</button>
@@ -118,13 +120,13 @@
     opener = from || null;
     const img = it.img ? `<img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" decoding="async">` : '';
     const cap = it.img ? `<div class="cap">${it.imgcap?`<span class="imgcap">صورة توضيحية: ${esc(it.imgcap)}</span>`:''}${credit(it.img)}</div>` : '';
-    mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">(${esc(it.en)})</span></h3>
+    mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">${enLabel(it)}</span></h3>
       <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
       ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}
       <div class="mact"><button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button></div>`;
     const mt = document.getElementById('mtext');
     if(mt) mt.onclick = async ()=>{
-      const lines = [it.ar + ' (' + it.en + ')', it.secTitle + (it.group ? ' · ' + it.group : '')];
+      const lines = [it.ar + ' ' + (it.en.indexOf('(') > -1 ? it.en : '(' + it.en + ')'), it.secTitle + (it.group ? ' · ' + it.group : '')];
       (it.fields||[]).forEach(f=>lines.push(f.label + ': ' + f.text));
       if(it.img && it.imgcap) lines.push('صورة توضيحية: ' + it.imgcap);
       lines.push('المصدر: ' + (location.origin + location.pathname + '#/item/' + it.id));
