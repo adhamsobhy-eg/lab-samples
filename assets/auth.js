@@ -152,7 +152,7 @@
           prof.university = (f.university.value || '').trim() || null;
           if (!prof.field || !prof.college || !prof.university) { submit.disabled = false; submit.textContent = 'إنشاء الحساب'; msg.className = 'lbg-msg bad'; msg.textContent = 'إن كنت طالبًا: اكتب المجال والكلية والجامعة.'; return; }
         }
-        api('/auth/v1/signup', { method: 'POST', body: { email: email, password: pass } })
+        api('/auth/v1/signup?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { method: 'POST', body: { email: email, password: pass } })
           .then(function (d) {
             var s = sessFromAuth(d);
             if (!s) { msg.className = 'lbg-msg ok'; msg.textContent = 'تم إنشاء الحساب. أكّد بريدك ثم سجّل الدخول.'; submit.disabled = false; submit.textContent = 'إنشاء الحساب'; return; }
