@@ -155,7 +155,7 @@
         api('/auth/v1/signup?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { method: 'POST', body: { email: email, password: pass } })
           .then(function (d) {
             var s = sessFromAuth(d);
-            if (!s) { msg.className = 'lbg-msg ok'; msg.textContent = 'تم إنشاء الحساب. أكّد بريدك ثم سجّل الدخول.'; submit.disabled = false; submit.textContent = 'إنشاء الحساب'; return; }
+            if (!s) { msg.className = 'lbg-msg ok'; msg.textContent = 'تم إنشاء الحساب. سجّل الدخول ببريدك وكلمة السر.'; submit.disabled = false; submit.textContent = 'إنشاء الحساب'; return; }
             store(s);
             prof.id = s.uid;
             return api('/rest/v1/profiles', { method: 'POST', token: s.access_token, headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: prof })
@@ -168,11 +168,11 @@
             var raw = String(d.msg || d.message || d.error_description || d.error || '').toLowerCase();
             var code = String(d.code || d.error_code || err.status || '');
             if (err.status === 429 || raw.indexOf('rate limit') > -1) {
-              msg.textContent = 'الخدمة مشغولة الآن: تجاوزنا الحد المسموح لإرسال إيميلات التأكيد. حاول بعد ساعة، أو راسلنا على بريد الموقع ونفعّل حسابك يدويًا.';
+              msg.textContent = 'الخدمة مشغولة الآن: تجاوزنا الحد المسموح لإرسال الإيميلات. حاول بعد ساعة، أو راسلنا على بريد الموقع ونفعّل حسابك يدويًا.';
             } else if (raw.indexOf('already registered') > -1 || raw.indexOf('already been registered') > -1 || raw.indexOf('user already exists') > -1) {
               msg.textContent = 'هذا البريد مسجّل من قبل، سجّل الدخول بحسابك.';
             } else if (raw.indexOf('validate email') > -1 || raw.indexOf('invalid email') > -1 || raw.indexOf('email address') > -1 && raw.indexOf('invalid') > -1) {
-              msg.textContent = 'البريد الإلكتروني غير مقبول. اكتب بريدًا حقيقيًا تستطيع فتحه، لأن رابط التأكيد يصلك عليه.';
+              msg.textContent = 'البريد الإلكتروني غير مقبول. اكتب بريدًا حقيقيًا تستطيع فتحه، لأنه وسيلة استعادة الحساب.';
             } else if (raw.indexOf('password') > -1) {
               msg.textContent = 'كلمة السر مرفوضة. اجعلها ٨ أحرف على الأقل، ويفضل حروف وأرقام معًا.';
             } else {
