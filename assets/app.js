@@ -350,17 +350,37 @@
     if(!best) return null;
     return {word: best};
   }
-  function searchView(term){
-    const hits = hitsFor(term);
-    const bySec = {};
-    hits.forEach(h=>{ bySec[h.secTitle] = (bySec[h.secTitle]||0) + 1; });
-    const split = Object.keys(bySec).map(t=>`${esc(t)}: ${bySec[t]}`).join(' · ');
+  const SEARCH_PAGE = 30;
+  function searchView(term, sec){
+    const all = hitsFor(term);
+    const counts = {};
+    all.forEach(h=>{ counts[h.sec] = (counts[h.sec]||0) + 1; });
+    const hits = sec ? all.filter(h=>h.sec===sec) : all;
+    const chips = all.length ? `<div class="chips sechips">
+        <span class="lbl2">القسم:</span>
+        <button class="chip${!sec?' on':''}" data-f="" type="button">كل الأقسام (${all.length})</button>
+        ${Object.keys(counts).map(id=>`<button class="chip${sec===id?' on':''}" data-f="${esc(id)}" type="button">${esc((SECMAP[id]&&SECMAP[id].title)||id)} (${counts[id]})</button>`).join('')}
+      </div>` : '';
+    const shown = hits.slice(0, SEARCH_PAGE);
     main.innerHTML = `<div class="sechead"><h2>${svg('search')} نتائج البحث</h2>
-      <p>كلمة البحث: <b>${esc(term)}</b> — ${hits.length} نتيجة في كل الأقسام.${split?'<br><span class="split">'+split+'</span>':''}</p></div>
-      ${hits.length?`<div class="grid">${hits.map(cardHTML).join('')}</div>`:
+      <p>كلمة البحث: <b>${esc(term)}</b> — ${all.length} نتيجة في كل الأقسام.${sec?`<br><span class="split">تعرض الآن قسم «${esc((SECMAP[sec]&&SECMAP[sec].title)||sec)}» وحده: ${hits.length} نتيجة.</span>`:''}</p></div>
+      ${chips}
+      ${hits.length?`<div class="grid">${shown.map(cardHTML).join('')}</div>`+
+        (hits.length>shown.length?`<div class="morewrap"><button class="btn" id="morehits" type="button">اعرض الباقي (${hits.length-shown.length})</button></div>`:'')
+        :
         (function(){ const sg=suggest(term);
-          return `<p class="empty big">لا توجد نتائج لكلمة «${esc(term)}». جرّب كلمة أقصر أو بالإنجليزية.` +
+          return `<p class="empty big">لا توجد نتائج لكلمة «${esc(term)}»${sec?' في هذا القسم':''}. جرّب كلمة أقصر أو بالإنجليزية.` +
             (sg?`<br><a href="#/search/${encodeURIComponent(sg.word)}">هل تقصد «${esc(sg.word)}»؟</a>`:'') + '</p>'; })()}`;
+    main.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{
+      searchView(term, c.dataset.f || null);
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    const more = main.querySelector('#morehits');
+    if(more) more.onclick=()=>{
+      const grid = main.querySelector('.grid');
+      hits.slice(SEARCH_PAGE).forEach(it=>{ grid.insertAdjacentHTML('beforeend', cardHTML(it)); });
+      wireCards(); more.remove();
+    };
     wireCards();
   }
 
