@@ -121,7 +121,18 @@
     mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">(${esc(it.en)})</span></h3>
       <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
       ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}
-      <div class="mact"><button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button></div>`;
+      <div class="mact"><button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button></div>`;
+    const mt = document.getElementById('mtext');
+    if(mt) mt.onclick = async ()=>{
+      const lines = [it.ar + ' (' + it.en + ')', it.secTitle + (it.group ? ' · ' + it.group : '')];
+      (it.fields||[]).forEach(f=>lines.push(f.label + ': ' + f.text));
+      if(it.img && it.imgcap) lines.push('صورة توضيحية: ' + it.imgcap);
+      lines.push('المصدر: ' + (location.origin + location.pathname + '#/item/' + it.id));
+      const txt = lines.join('\n');
+      try { await navigator.clipboard.writeText(txt); mt.textContent = 'تم نسخ الشرح'; }
+      catch(e){ mt.textContent = 'تعذّر النسخ'; }
+      setTimeout(()=>{ mt.textContent = 'نسخ الشرح كنص'; }, 2400);
+    };
     const cp = document.getElementById('mcopy');
     if(cp) cp.onclick = async ()=>{
       const url = location.origin + location.pathname + '#/item/' + it.id;
