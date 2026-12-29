@@ -563,9 +563,9 @@
     const rows = Object.keys(used).sort().map(k=>{
       const im=IMGS[k]||{};
       const name = esc(im.title||k);
-      return `<tr><td class="t">${im.page?`<a href="${esc(im.page)}" target="_blank" rel="noopener">${name}</a>`:name}</td>
-        <td>${esc(used[k].slice(0,6).join('، '))}${used[k].length>6?'…':''}</td>
-        <td class="t">${esc(im.artist||'غير معروف')}</td><td class="t lic">${esc(im.lic||'')}</td></tr>`;
+      return `<tr><td class="t" data-l="الصورة">${im.page?`<a href="${esc(im.page)}" target="_blank" rel="noopener">${name}</a>`:name}</td>
+        <td data-l="تُستخدم في">${esc(used[k].slice(0,6).join('، '))}${used[k].length>6?'…':''}</td>
+        <td class="t" data-l="المؤلف">${esc(im.artist||'غير معروف')}</td><td class="t lic" data-l="الترخيص">${esc(im.lic||'')}</td></tr>`;
     }).join('');
     main.innerHTML = `<div class="sechead"><h2>${svg('book')} المصادر والتراخيص</h2>
       <p>كل صورة في الموقع من ويكيميديا كومنز بترخيص مفتوح، ومذكور تحتها مؤلفها وترخيصها، والصور أعيد تحجيمها فقط لتسريع التحميل. الاستثناء رسومات الأنابيب والسرنجة: من تصميم الموقع نفسه وليست صورًا منشورة، ومكتوب أمامها «رسم توضيحي». بعض صور الأجهزة صور توضيحية للجهاز نفسه، وليست لنتيجة تحليل.</p></div>
