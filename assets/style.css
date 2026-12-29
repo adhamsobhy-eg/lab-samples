@@ -491,3 +491,10 @@ body.lbg-locked{overflow:hidden}
 /* card modal action + search section split */
 .mact{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
 .split{color:var(--muted);font-size:12.5px;line-height:1.9}
+
+/* skip link + keyboard highlight in the search dropdown */
+.skip{position:absolute;inset-inline-start:-9999px;top:0;z-index:60;background:var(--blue);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;font-weight:800;font-size:13px}
+.skip:focus{inset-inline-start:0}
+#main:focus{outline:none}
+.results button.on{background:var(--brand-soft);border-color:var(--blue)}
+.results button.on .r-ar{color:var(--blue)}
