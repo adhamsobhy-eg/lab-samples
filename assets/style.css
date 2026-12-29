@@ -498,3 +498,7 @@ body.lbg-locked{overflow:hidden}
 #main:focus{outline:none}
 .results button.on{background:var(--brand-soft);border-color:var(--blue)}
 .results button.on .r-ar{color:var(--blue)}
+
+/* search page: section filter chips + load more */
+.sechips{margin:6px 0 16px}
+.morewrap{display:flex;justify-content:center;margin:20px 0 8px}
