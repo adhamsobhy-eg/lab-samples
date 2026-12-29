@@ -487,3 +487,7 @@ body.lbg-locked{overflow:hidden}
 
 .footbar .footpriv{color:var(--gold);font-weight:800;text-decoration:none}
 .footbar .footpriv:hover{text-decoration:underline}
+
+/* card modal action + search section split */
+.mact{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.split{color:var(--muted);font-size:12.5px;line-height:1.9}
