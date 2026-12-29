@@ -106,19 +106,37 @@
   }
   function wireCards(){
     main.querySelectorAll('.marker').forEach(b=>b.onclick=e=>{ e.preventDefault(); openItem(b.dataset.id); });
-    main.querySelectorAll('.tap').forEach(b=>b.onclick=e=>{ e.preventDefault(); openItem(b.dataset.id); });
+    main.querySelectorAll('.tap').forEach(b=>b.onclick=e=>{ e.preventDefault(); openItem(b.dataset.id, b); });
   }
-  function openItem(id){
+  let opener = null;
+  function openItem(id, from){
     const it = ALL.find(i=>i.id===id); if(!it) return;
+    opener = from || null;
     const img = it.img ? `<img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" decoding="async">` : '';
     const cap = it.img ? `<div class="cap">${it.imgcap?`<span class="imgcap">صورة توضيحية: ${esc(it.imgcap)}</span>`:''}${credit(it.img)}</div>` : '';
     mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">(${esc(it.en)})</span></h3>
       <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
-      ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}`;
+      ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}
+      <div class="mact"><button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button></div>`;
+    const cp = document.getElementById('mcopy');
+    if(cp) cp.onclick = async ()=>{
+      const url = location.origin + location.pathname + '#/item/' + it.id;
+      try { await navigator.clipboard.writeText(url); cp.textContent = 'تم نسخ الرابط'; }
+      catch(e){ location.hash = '#/item/' + it.id; cp.textContent = 'الرابط في شريط العنوان'; }
+      setTimeout(()=>{ cp.textContent = 'نسخ رابط البطاقة'; }, 2400);
+    };
     if(typeof modal.showModal==='function') modal.showModal(); else modal.setAttribute('open','');
   }
   document.getElementById('mclose').onclick=()=>modal.close();
   modal.addEventListener('click', e=>{ if(e.target===modal) modal.close(); });
+  modal.addEventListener('close', ()=>{
+    if(opener && document.body.contains(opener)) opener.focus({preventScroll:true});
+    opener = null;
+    if(location.hash.indexOf('#/item/')===0){
+      const cur = ALL.find(i=>'#/item/'+i.id===location.hash);
+      location.hash = '#/' + (cur ? cur.sec : 'tests');
+    }
+  });
 
   // ---------- home ----------
   const FEATURES = [
@@ -227,9 +245,14 @@
         <button class="chip${!level?' on':''}" data-l="">كل المستويات</button>
         ${[1,2,3].map(l=>`<button class="chip l${l}${level===l?' on':''}" data-l="${l}">${LEVELS[l]}</button>`).join('')}
         <span class="lvlhint">التحاليل مرتبة من الأبسط للأصعب</span></div>` : '';
+    const gridHTML = items.length
+      ? `<div class="grid">${items.map(cardHTML).join('')}</div>`
+      : `<p class="empty big">لا يوجد عنصر في هذا القسم بهذه التركيبة. <button class="chip" id="resetf" type="button">إظهار كل عناصر القسم</button></p>`;
     main.innerHTML = `<div class="sechead"><h2>${secIcon(s)} ${esc(s.title)}</h2><p>${esc(s.intro)}</p>
       <div class="seccount">${items.length} عنصر</div></div>
-      ${chips}${lvlBar}<div class="grid">${items.map(cardHTML).join('')}</div>`;
+      ${chips}${lvlBar}${gridHTML}`;
+    const rf = main.querySelector('#resetf');
+    if(rf) rf.onclick = ()=> sectionView(id, null, null);
     main.querySelectorAll('.chip[data-g]').forEach(c=>c.onclick=()=>{ sectionView(id, c.dataset.g||null, level); window.scrollTo({top:0,behavior:'smooth'}); });
     main.querySelectorAll('.chip[data-l]').forEach(c=>c.onclick=()=>{ sectionView(id, group, c.dataset.l?+c.dataset.l:null); window.scrollTo({top:0,behavior:'smooth'}); });
     wireCards();
@@ -269,6 +292,12 @@
     if(e.key==='Enter'){ const t=q.value.trim(); if(t){ res.hidden=true; q.value=''; location.hash='#/search/'+encodeURIComponent(t); } }
   });
   document.addEventListener('click', e=>{ if(!e.target.closest('.searchwrap')) res.hidden=true; });
+  document.addEventListener('keydown', e=>{
+    if(e.key!=='/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target, tag = (t && t.tagName) || '';
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (t && t.isContentEditable)) return;
+    e.preventDefault(); q.focus(); if(q.select) q.select();
+  });
 
   const VOCAB = (function(){
     const set=new Set();
@@ -294,8 +323,11 @@
   }
   function searchView(term){
     const hits = hitsFor(term);
+    const bySec = {};
+    hits.forEach(h=>{ bySec[h.secTitle] = (bySec[h.secTitle]||0) + 1; });
+    const split = Object.keys(bySec).map(t=>`${esc(t)}: ${bySec[t]}`).join(' · ');
     main.innerHTML = `<div class="sechead"><h2>${svg('search')} نتائج البحث</h2>
-      <p>كلمة البحث: <b>${esc(term)}</b> — ${hits.length} نتيجة في كل الأقسام.</p></div>
+      <p>كلمة البحث: <b>${esc(term)}</b> — ${hits.length} نتيجة في كل الأقسام.${split?'<br><span class="split">'+split+'</span>':''}</p></div>
       ${hits.length?`<div class="grid">${hits.map(cardHTML).join('')}</div>`:
         (function(){ const sg=suggest(term);
           return `<p class="empty big">لا توجد نتائج لكلمة «${esc(term)}». جرّب كلمة أقصر أو بالإنجليزية.` +
@@ -617,6 +649,11 @@
     else if(h==='sources'){ sourcesView(); }
     else if(h==='compare'){ navKey='compare'; compareView(); }
     else if(h.indexOf('search/')===0){ searchView(h.slice(7)); }
+    else if(h.indexOf('item/')===0){
+      const it = ALL.find(i=>i.id===h.slice(5));
+      if(it){ setActiveTab(it.sec); tabsEl.hidden = !SECTION_IDS.includes(it.sec); sectionView(it.sec, null, null); openItem(it.id); }
+      else { navKey='home'; homeView(); }
+    }
     else if(h==='tests'){ navKey='tests'; setActiveTab('tests'); sectionView('tests', null, null); }
     else if(h==='labs'){ navKey='labs'; setActiveTab('labs'); sectionView('labs', null, null); }
     else if(isSection){ setActiveTab(h); sectionView(h, null, null); }
