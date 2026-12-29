@@ -211,15 +211,52 @@
 
   function onPriv() { return /^#\/privacy/.test(location.hash); }
 
+  /* جلسة تصل في رابط تأكيد البريد بعد Supabase: #access_token=…&refresh_token=… */
+  function sessFromHash() {
+    var h = location.hash || '';
+    if (h.indexOf('access_token=') < 0) return null;
+    var p = {};
+    h.replace(/^#/, '').split('&').forEach(function (kv) {
+      var i = kv.indexOf('='); if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
+    });
+    if (!p.access_token) return null;
+    var s = { access_token: p.access_token, refresh_token: p.refresh_token || '',
+              expires_at: p.expires_at ? Number(p.expires_at) * 1000 : Date.now() + 3600000, uid: null, email: '' };
+    try {
+      var b = p.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      var j = JSON.parse(atob(b + '==='.slice((b.length + 3) % 4)));
+      s.uid = j.sub || null; s.email = j.email || '';
+    } catch (e) {}
+    store(s);
+    try { history.replaceState(null, '', location.pathname + location.search + '#/home'); } catch (e) {}
+    return s;
+  }
+
+  /* التأكد من الجلسة المحفوظة عند الخادم: حساب محذوف أو جلسة منتهية تُغلق البوابة */
+  function serverOk(s) {
+    return api('/auth/v1/user', { token: s.access_token }).then(function (u) {
+      if (u && u.id) { if (!s.email && u.email) { s.email = u.email; store(s); } return s; }
+      return null;
+    }).catch(function (e) {
+      if (e && (e.status === 401 || e.status === 403)) clear();
+      return null;
+    });
+  }
+
+  function gateFlow() {
+    if (onPriv()) { syncLogout(null); return; }
+    online().then(function (up) {
+      if (!up) { var n = el('div', 'lbg-banner', 'خدمة الحسابات غير متاحة الآن — يمكنك التصفح دون تسجيل دخول مؤقتًا.'); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); return; }
+      mount('login');
+    });
+  }
+
   function boot() {
     addEventListener('hashchange', function () { if (onPriv()) hide(); });
-    validSession().then(function (s) {
-      if (s) { syncLogout(s); return; }
-      if (onPriv()) { syncLogout(null); return; }
-      online().then(function (up) {
-        if (!up) { var n = el('div', 'lbg-banner', 'خدمة الحسابات غير متاحة الآن — يمكنك التصفح دون تسجيل دخول مؤقتًا.'); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); return; }
-        mount('login');
-      });
+    var fromUrl = sessFromHash();
+    (fromUrl ? Promise.resolve(fromUrl) : validSession()).then(function (s) {
+      if (!s) { gateFlow(); return; }
+      return serverOk(s).then(function (ok) { if (ok) syncLogout(ok); else gateFlow(); });
     }).catch(function () {});
   }
 
