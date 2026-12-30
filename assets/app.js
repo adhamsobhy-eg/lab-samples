@@ -31,6 +31,7 @@
     dish:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/>',
     book:'<path d="M5 4h9.5a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M16.5 6H19v14h-2.5"/>',
     study:'<rect x="4.5" y="7" width="13" height="14" rx="2.5"/><path d="M8.5 3.5h9.5a2.5 2.5 0 0 1 2.5 2.5v10.5"/>',
+    star:'<path d="M12 4.3l2.33 4.86 5.3.72-3.86 3.72.92 5.28L12 16.36l-4.69 2.52.92-5.28L4.37 9.88l5.3-.72L12 4.3z"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>',
     moon:'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z"/>',
     labs:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/>',
@@ -55,6 +56,36 @@
   });
   const BYID = {}; ALL.forEach(it=>{ BYID[it.id] = it; });
   const IMGUSE = {}; ALL.forEach(it=>{ if(it.img) IMGUSE[it.img] = (IMGUSE[it.img]||0) + 1; });
+
+  // ---------- بطاقات محفوظة للمراجعة (على الجهاز فقط) ----------
+  const SAVED = new Set();
+  try { (JSON.parse(localStorage.getItem('lab-saved')||'[]')||[]).forEach(id=>{ if(BYID[id]) SAVED.add(id); }); } catch(e){}
+  function savedStore(){ try { localStorage.setItem('lab-saved', JSON.stringify([...SAVED])); } catch(e){} }
+  function saveLabel(on){ return on ? 'محفوظة' : 'حفظ للمراجعة'; }
+  function saveBtn(it, cls){
+    const on = SAVED.has(it.id);
+    return `<button class="tap save${on?' on':''}${cls?' '+cls:''}" type="button" data-save="${it.id}" aria-pressed="${on?'true':'false'}">${svg('star')}<span class="savelbl">${saveLabel(on)}</span></button>`;
+  }
+  function refreshSavedUI(){
+    document.querySelectorAll('[data-save]').forEach(b=>{
+      const on = SAVED.has(b.dataset.save);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const l = b.querySelector('.savelbl');
+      if(l) l.textContent = saveLabel(on);
+    });
+    document.querySelectorAll('[data-savecount]').forEach(e=>{
+      e.textContent = SAVED.size ? 'المحفوظة (' + SAVED.size + ')' : 'المحفوظة';
+      e.hidden = SAVED.size === 0;
+    });
+  }
+  function saveToggle(id){
+    if(!BYID[id]) return false;
+    if(SAVED.has(id)) SAVED.delete(id); else SAVED.add(id);
+    savedStore();
+    refreshSavedUI();
+    return SAVED.has(id);
+  }
 
   // ---------- section strip ----------
   tabsEl.innerHTML = SECTIONS.map(s=>`<a href="#/${s.id}" data-sec="${s.id}">${secIcon(s)} ${esc(s.title)}</a>`).join('');
@@ -109,13 +140,14 @@
         <div class="names"><h3>${esc(it.ar)} ${levelBadge(it)} <span class="en">${enLabel(it)}</span></h3></div>
         ${chips?`<div class="tags">${chips}</div>`:''}
         ${flds}
-        <button class="tap" data-id="${it.id}">الشرح كامل ${svg('back','ic flip')}</button>
+        <div class="cardacts"><button class="tap" data-id="${it.id}">الشرح كامل ${svg('back','ic flip')}</button>${saveBtn(it)}</div>
       </div>
     </article>`;
   }
   function wireCards(){
     main.querySelectorAll('.marker').forEach(b=>b.onclick=e=>{ e.preventDefault(); openItem(b.dataset.id); });
-    main.querySelectorAll('.tap').forEach(b=>b.onclick=e=>{ e.preventDefault(); openItem(b.dataset.id, b); });
+    main.querySelectorAll('.tap[data-id]').forEach(b=>b.onclick=e=>{ e.preventDefault(); openItem(b.dataset.id, b); });
+    main.querySelectorAll('[data-save]').forEach(b=>b.onclick=e=>{ e.preventDefault(); saveToggle(b.dataset.save); });
   }
   let opener = null;
   function openItem(id, from){
@@ -126,7 +158,9 @@
     mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">${enLabel(it)}</span></h3>
       <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
       ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}
-      <div class="mact"><button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button></div>`;
+      <div class="mact">${saveBtn(it)}<button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button></div>`;
+    const msave = mbody.querySelector('[data-save]');
+    if(msave) msave.onclick = ()=>saveToggle(msave.dataset.save);
     const mt = document.getElementById('mtext');
     if(mt) mt.onclick = async ()=>{
       const lines = [it.ar + ' ' + (it.en.indexOf('(') > -1 ? it.en : '(' + it.en + ')'), it.secTitle + (it.group ? ' · ' + it.group : '')];
@@ -273,7 +307,8 @@
       : `<p class="empty big">لا يوجد عنصر في هذا القسم بهذه التركيبة. <button class="chip" id="resetf" type="button">إظهار كل عناصر القسم</button></p>`;
     main.innerHTML = `<div class="sechead"><h2>${secIcon(s)} ${esc(s.title)}</h2><p>${esc(s.intro)}</p>
       <div class="seccount">${items.length} عنصر</div>
-      <a class="rvcta" href="#/review/${esc(id)}">${svg('study')} راجع هذا القسم كبطاقات</a></div>
+      <a class="rvcta" href="#/review/${esc(id)}">${svg('study')} راجع هذا القسم كبطاقات</a>
+      <a class="rvcta" href="#/saved" data-savecount${SAVED.size?'':' hidden'}>${svg('star')} المحفوظة${SAVED.size?' ('+SAVED.size+')':''}</a></div>
       ${chips}${lvlBar}${gridHTML}`;
     const rf = main.querySelector('#resetf');
     if(rf) rf.onclick = ()=> sectionView(id, null, null);
@@ -661,7 +696,8 @@
   const rv = { sec:null, level:null, shuffle:true, order:[], i:0, revealed:false };
 
   function rvPool(sec, level){
-    let pool = sec ? (DATA[sec]?.items||[]).map(it=>Object.assign({secTitle:SECMAP[sec].title}, it)) : ALL.slice();
+    let pool = sec==='saved' ? [...SAVED].map(id=>BYID[id]).filter(Boolean)
+      : sec ? (DATA[sec]?.items||[]).map(it=>Object.assign({secTitle:SECMAP[sec].title}, it)) : ALL.slice();
     if(level) pool = pool.filter(it=>it.level===level);
     return pool;
   }
@@ -680,6 +716,7 @@
   function rvChips(sec, level){
     const secs = `<div class="chips rvsecs"><span class="lbl2">القسم:</span>` +
       `<button class="chip${!sec?' on':''}" data-rvsec="" type="button">كل الموقع</button>` +
+      `<button class="chip${sec==='saved'?' on':''}" data-rvsec="saved" data-savecount type="button"${SAVED.size?'':' hidden'}>المحفوظة${SAVED.size?' ('+SAVED.size+')':''}</button>` +
       SECTIONS.map(s=>`<button class="chip${sec===s.id?' on':''}" data-rvsec="${esc(s.id)}" type="button">${esc(s.title)}</button>`).join('') + '</div>';
     const lvl = sec==='tests' ? `<div class="chips lvlbar rvlvl"><span class="lbl2">المستوى:</span>` +
       `<button class="chip${!level?' on':''}" data-rvlvl="" type="button">كل المستويات</button>` +
@@ -696,6 +733,15 @@
     if(pr) pr.style.width = (100*(rv.i+1)/rv.order.length).toFixed(1) + '%';
     const fb = document.getElementById('rvflip');
     if(fb) fb.innerHTML = svg('back') + (rv.revealed ? ' أخفِ الإجابة' : ' اقلب البطاقة');
+    const sb = document.getElementById('rvsave');
+    if(sb){
+      const on = SAVED.has(it.id);
+      sb.dataset.save = it.id;
+      sb.classList.toggle('on', on);
+      sb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const sl = sb.querySelector('.savelbl');
+      if(sl) sl.textContent = saveLabel(on);
+    }
     const imgFront = !!it.img && IMGUSE[it.img] === 1;
     const showFig = !!it.img && (rv.revealed || imgFront);
     const fig = showFig
@@ -718,12 +764,12 @@
     card.innerHTML = fig + `<div class="rvbody">${head}${body}</div>`;
   }
   function reviewView(sec, level){
-    sec = (sec && DATA[sec]) ? sec : null;
+    sec = (sec==='saved' || (sec && DATA[sec])) ? sec : null;
     level = level ? +level : null;
     const pool = rvPool(sec, level);
     if(rv.sec!==sec || rv.level!==level || rv.order.length!==pool.length || !rv.order.length) rvBuild(sec, level);
     if(!rv.order.length){
-      main.innerHTML = `<div class="sechead"><h2>${svg('study')} مراجعة</h2><p>لا توجد بطاقات بهذه التركيبة. اختر قسمًا آخر أو مستوى آخر.</p></div>` + rvChips(sec, level);
+      main.innerHTML = `<div class="sechead"><h2>${svg('study')} مراجعة</h2><p>${sec==='saved' ? 'لا توجد بطاقات محفوظة بعد. اضغط «حفظ للمراجعة» على أي بطاقة لتظهر هنا.' : 'لا توجد بطاقات بهذه التركيبة. اختر قسمًا آخر أو مستوى آخر.'}</p></div>` + rvChips(sec, level);
       main.querySelectorAll('.chip[data-rvsec]').forEach(c=>c.onclick=()=>{ location.hash = '#/review' + (c.dataset.rvsec ? '/'+c.dataset.rvsec : ''); });
       return;
     }
@@ -745,6 +791,7 @@
           <button class="btn" id="rvprev" type="button">السابق</button>
           <button class="btn" id="rvnext" type="button">التالي ${svg('back','ic flip')}</button>
           <button class="btn" id="rvfull" type="button">${svg('book')} الشرح كامل</button>
+          <button class="btn save" id="rvsave" type="button">${svg('star')}<span class="savelbl">حفظ للمراجعة</span></button>
         </div>
         <p class="rvkeys">على الحاسب: ← التالي · → السابق · مسافة للقلب. وعلى الهاتف: اسحب البطاقة إلى اليسار للانتقال.</p>
       </div>`;
@@ -762,6 +809,7 @@
     document.getElementById('rvshuf').onclick = ()=>{ rv.shuffle = !rv.shuffle; rvBuild(sec, level); reviewView(sec, level); };
     document.getElementById('rvrestart').onclick = ()=>{ rvBuild(sec, level); reviewView(sec, level); window.scrollTo({top:0,behavior:'smooth'}); };
     document.getElementById('rvfull').onclick = e=>{ e.preventDefault(); openItem(rv.order[rv.i], e.currentTarget); };
+    document.getElementById('rvsave').onclick = ()=>saveToggle(rv.order[rv.i]);
     const card = document.getElementById('rvcard');
     let sx = null, sy = null;
     card.addEventListener('pointerdown', e=>{ sx = e.clientX; sy = e.clientY; });
@@ -783,6 +831,19 @@
     else if(e.key==='ArrowRight'){ e.preventDefault(); rvGo(-1); }
     else if(e.key===' '){ e.preventDefault(); rvFlip(); }
   });
+
+  // ---------- المحفوظة ----------
+  function savedView(){
+    const items = [...SAVED].map(id=>BYID[id]).filter(Boolean);
+    main.innerHTML = `<div class="sechead"><h2>${svg('star')} المحفوظة</h2>
+      <p>البطاقات التي حفظتها للمراجعة لاحقًا. الحفظ على هذا الجهاز وحده ولا يُرسل إلى أي سيرفر، ويبقى بعد إغلاق المتصفح.</p>
+      <div class="seccount">${items.length} بطاقة</div>
+      ${items.length?`<a class="rvcta" href="#/review/saved">${svg('study')} راجعها كبطاقات</a>`:''}</div>
+      ${items.length
+        ? `<div class="grid">${items.map(cardHTML).join('')}</div>`
+        : `<p class="empty big">لا توجد بطاقات محفوظة بعد. اضغط «حفظ للمراجعة» على أي بطاقة في الموقع لتظهر هنا، وتراجعها كلها في وضع المراجعة.</p>`}`;
+    wireCards();
+  }
 
   // ---------- sources ----------
   function sourcesView(){
@@ -845,6 +906,7 @@
     else if(h==='sources'){ sourcesView(); }
     else if(h==='compare'){ navKey='compare'; compareView(); }
     else if(h==='review' || h.indexOf('review/')===0){ navKey='review'; reviewView(h.split('/')[1]||null); }
+    else if(h==='saved'){ navKey='saved'; savedView(); }
     else if(h.indexOf('search/')===0){ searchView(h.slice(7)); }
     else if(h.indexOf('item/')===0){
       const it = ALL.find(i=>i.id===h.slice(5));
