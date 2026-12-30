@@ -349,6 +349,15 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
 .sechead .rvcta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--blue);border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px}
 .sechead .rvcta:hover{border-color:var(--gold);text-decoration:none}
 .sechead .rvcta .ic{width:15px;height:15px}
+.sechead .rvcta+.rvcta{margin-inline-start:8px}
+.cardacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.cardacts .tap{margin-top:0}
+.tap.save{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.tap.save .ic,.btn.save .ic{width:15px;height:15px}
+.tap.save.on,.btn.save.on{color:#8a5a00;border-color:var(--gold);background:var(--gold-soft)}
+[data-theme="dark"] .tap.save.on,[data-theme="dark"] .btn.save.on{color:#F3CE86;background:#3A2E14;border-color:#7A5F22}
+.btn.save{display:inline-flex;align-items:center;gap:6px}
+.mact .tap.save{margin-inline-start:0}
 [data-theme="dark"] .rvname,[data-theme="dark"] .rvpos,[data-theme="dark"] .rvask{color:#fff}
 @media (max-width:620px){
   .chips.rvsecs,.chips.rvlvl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-inline:-12px;padding-inline:12px}
