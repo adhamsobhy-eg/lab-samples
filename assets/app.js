@@ -30,6 +30,7 @@
     cells:'<circle cx="9" cy="9" r="3.2"/><circle cx="16" cy="12.5" r="2.6"/><circle cx="9.5" cy="16.5" r="2.2"/>',
     dish:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/>',
     book:'<path d="M5 4h9.5a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M16.5 6H19v14h-2.5"/>',
+    study:'<rect x="4.5" y="7" width="13" height="14" rx="2.5"/><path d="M8.5 3.5h9.5a2.5 2.5 0 0 1 2.5 2.5v10.5"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>',
     moon:'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z"/>',
     labs:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/>',
@@ -52,6 +53,8 @@
     const f = (it.fields||[]).map(x=>x.text).join(' ');
     it.hay = norm([it.ar, it.en, f, it.kw||'', it.group||'', it.secTitle, LEVELS[it.level]||''].join(' '));
   });
+  const BYID = {}; ALL.forEach(it=>{ BYID[it.id] = it; });
+  const IMGUSE = {}; ALL.forEach(it=>{ if(it.img) IMGUSE[it.img] = (IMGUSE[it.img]||0) + 1; });
 
   // ---------- section strip ----------
   tabsEl.innerHTML = SECTIONS.map(s=>`<a href="#/${s.id}" data-sec="${s.id}">${secIcon(s)} ${esc(s.title)}</a>`).join('');
@@ -61,7 +64,7 @@
       a.classList.toggle('on', t===id);
     });
   }
-  const NAVMAP = {home:'home', tests:'tests', sections:'sections', labs:'labs', services:'services', about:'about', compare:'compare'};
+  const NAVMAP = {home:'home', tests:'tests', sections:'sections', labs:'labs', services:'services', about:'about', compare:'compare', review:'review'};
   function setNav(key){
     document.querySelectorAll('#navmain a').forEach(a=>{
       const on = a.dataset.nav===key;
@@ -158,6 +161,7 @@
   // ---------- home ----------
   const FEATURES = [
     ['scope','بنك التحاليل','كل التحاليل من الأبسط للأصعب: العينة، الأنبوب، الجهاز، وقت النتيجة، والقيم الطبيعية.','#/tests'],
+    ['study','مراجعة سريعة','بطاقة واحدة في المرة بترتيب عشوائي: صورة أو اسم إنجليزي، ثم اقلب البطاقة لتتأكد من الاسم والشرح.','#/review'],
     ['cells','رسابة البول والبراز','خلايا وأسطوانات وبلورات وطفيليات بصور مرجعية موثقة المصدر.','#/sediment'],
     ['labs','المعامل المصرية والأجهزة','التحاليل التي تُجرى في المختبر ومكة والرعاية الصحية وقناة السويس، والأجهزة التي تعمل عليها.','#/labs'],
     ['compare','قارن صورة عينة','ارفع صورة من الميكروسكوب لعرض أقرب الصور المرجعية إليها بالمقاس نفسه.','#/compare'],
@@ -177,6 +181,7 @@
         <div class="herobtns">
           <a class="btn gold" href="#/tests">${svg('scope')} ابدأ من التحاليل</a>
           <a class="btn ghost" href="#/compare">${svg('compare')} قارن صورة عينة</a>
+          <a class="btn" href="#/review">${svg('study')} مراجعة سريعة</a>
         </div>
       </div>
       <div class="heroimgwrap"><img class="heroimg" src="assets/hero.jpg" alt="معمل تحاليل" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/sm_phleb.jpg'}else{this.closest('.hero').classList.add('noimg');this.closest('.heroimgwrap').remove()}"></div>
@@ -203,6 +208,7 @@
   function servicesView(){
     const cards = [
       ['scope','بنك التحاليل','تصفح التحاليل حسب القسم أو المستوى، من الأساسي للمتقدم، مع العينة والأنبوب والجهاز والقيم الطبيعية.','#/tests'],
+      ['study','وضع المراجعة','بطاقة واحدة في المرة بترتيب عشوائي، بصورها وشرحها: اقرأ السؤال، ثم اقلب البطاقة لتتأكد.','#/review'],
       ['compare','أداة مقارنة الصور','ارفع صورة عينة من الميكروسكوب لعرضها بجوار أقرب الصور المرجعية بتكبير وتحريك وقائمة علامات. وهي أداة مساعدة وليست تشخيصًا.','#/compare'],
       ['labs','مرجع المعامل المصرية','معامل المختبر، ومعامل مكة، والهيئة العامة للرعاية الصحية، ومستشفيات قناة السويس، والأجهزة الشائعة في مصر.','#/labs'],
       ['drop','فحص البول والبراز','الفحص الكيميائي للبول، والرسابة تحت المجهر، وطفيليات البراز، بصور مرجعية وشرح مبسط.','#/sediment'],
@@ -266,7 +272,8 @@
       ? `<div class="grid">${items.map(cardHTML).join('')}</div>`
       : `<p class="empty big">لا يوجد عنصر في هذا القسم بهذه التركيبة. <button class="chip" id="resetf" type="button">إظهار كل عناصر القسم</button></p>`;
     main.innerHTML = `<div class="sechead"><h2>${secIcon(s)} ${esc(s.title)}</h2><p>${esc(s.intro)}</p>
-      <div class="seccount">${items.length} عنصر</div></div>
+      <div class="seccount">${items.length} عنصر</div>
+      <a class="rvcta" href="#/review/${esc(id)}">${svg('study')} راجع هذا القسم كبطاقات</a></div>
       ${chips}${lvlBar}${gridHTML}`;
     const rf = main.querySelector('#resetf');
     if(rf) rf.onclick = ()=> sectionView(id, null, null);
@@ -650,6 +657,133 @@
     msg.textContent='الترتيب بمقارنة الألوان والنسيج داخل المتصفح. وهو اقتراح وليس نتيجة.';
   }
 
+  // ---------- review mode ----------
+  const rv = { sec:null, level:null, shuffle:true, order:[], i:0, revealed:false };
+
+  function rvPool(sec, level){
+    let pool = sec ? (DATA[sec]?.items||[]).map(it=>Object.assign({secTitle:SECMAP[sec].title}, it)) : ALL.slice();
+    if(level) pool = pool.filter(it=>it.level===level);
+    return pool;
+  }
+  function rvBuild(sec, level){
+    const ids = rvPool(sec, level).map(it=>it.id);
+    if(rv.shuffle) for(let i=ids.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=ids[i]; ids[i]=ids[j]; ids[j]=t; }
+    rv.sec = sec; rv.level = level; rv.order = ids; rv.i = 0; rv.revealed = false;
+  }
+  function rvGo(delta){
+    const n = rv.order.length; if(!n) return;
+    rv.i = (rv.i + delta + n) % n;
+    rv.revealed = false;
+    renderRv();
+  }
+  function rvFlip(){ rv.revealed = !rv.revealed; renderRv(); }
+  function rvChips(sec, level){
+    const secs = `<div class="chips rvsecs"><span class="lbl2">القسم:</span>` +
+      `<button class="chip${!sec?' on':''}" data-rvsec="" type="button">كل الموقع</button>` +
+      SECTIONS.map(s=>`<button class="chip${sec===s.id?' on':''}" data-rvsec="${esc(s.id)}" type="button">${esc(s.title)}</button>`).join('') + '</div>';
+    const lvl = sec==='tests' ? `<div class="chips lvlbar rvlvl"><span class="lbl2">المستوى:</span>` +
+      `<button class="chip${!level?' on':''}" data-rvlvl="" type="button">كل المستويات</button>` +
+      [1,2,3].map(l=>`<button class="chip l${l}${level===l?' on':''}" data-rvlvl="${l}" type="button">${LEVELS[l]}</button>`).join('') + '</div>' : '';
+    return secs + lvl;
+  }
+  function renderRv(){
+    const it = BYID[rv.order[rv.i]];
+    const card = document.getElementById('rvcard');
+    if(!it || !card) return;
+    const pos = document.getElementById('rvpos');
+    if(pos) pos.textContent = 'بطاقة ' + (rv.i+1) + ' من ' + rv.order.length;
+    const pr = document.getElementById('rvprog');
+    if(pr) pr.style.width = (100*(rv.i+1)/rv.order.length).toFixed(1) + '%';
+    const fb = document.getElementById('rvflip');
+    if(fb) fb.innerHTML = svg('back') + (rv.revealed ? ' أخفِ الإجابة' : ' اقلب البطاقة');
+    const imgFront = !!it.img && IMGUSE[it.img] === 1;
+    const showFig = !!it.img && (rv.revealed || imgFront);
+    const fig = showFig
+      ? `<div class="rvfig"><img src="assets/img/${it.img}.jpg" alt="${rv.revealed?esc(it.en):''}" decoding="async" onerror="this.parentNode.classList.add('imgfail');this.style.display='none'">${imgFront && !rv.revealed ? '<span class="rvbadge">ما هذا العنصر؟</span>' : ''}</div>`
+      : '';
+    let head, body;
+    if(rv.revealed){
+      head = `<h3 class="rvname">${esc(it.ar)} ${levelBadge(it)} <span class="en">${enLabel(it)}</span></h3>` +
+        `<div class="rvsub">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>`;
+      body = (it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('') +
+        (it.img && it.imgcap ? `<div class="rvnote">صورة توضيحية: ${esc(it.imgcap)}</div>` : '') +
+        (it.img ? `<div class="cap">${credit(it.img)}</div>` : '');
+    } else {
+      head = `<div class="rvsub">${esc(it.secTitle)}</div>` +
+        (imgFront ? '' : `<div class="rvask">${esc(it.en)}</div>`);
+      body = `<div class="rvhint">${imgFront
+        ? 'سمِّ هذا العنصر، وتذكّر لماذا يُطلب وما يعنيه، ثم اقلب البطاقة لتتأكد.'
+        : 'الاسم الإنجليزي أمامك: تذكّر اسمه العربي وشرحه، ثم اقلب البطاقة لتتأكد.'}</div>`;
+    }
+    card.innerHTML = fig + `<div class="rvbody">${head}${body}</div>`;
+  }
+  function reviewView(sec, level){
+    sec = (sec && DATA[sec]) ? sec : null;
+    level = level ? +level : null;
+    const pool = rvPool(sec, level);
+    if(rv.sec!==sec || rv.level!==level || rv.order.length!==pool.length || !rv.order.length) rvBuild(sec, level);
+    if(!rv.order.length){
+      main.innerHTML = `<div class="sechead"><h2>${svg('study')} مراجعة</h2><p>لا توجد بطاقات بهذه التركيبة. اختر قسمًا آخر أو مستوى آخر.</p></div>` + rvChips(sec, level);
+      main.querySelectorAll('.chip[data-rvsec]').forEach(c=>c.onclick=()=>{ location.hash = '#/review' + (c.dataset.rvsec ? '/'+c.dataset.rvsec : ''); });
+      return;
+    }
+    main.innerHTML = `<div class="sechead"><h2>${svg('study')} مراجعة</h2>
+      <p>بطاقة واحدة في المرة: انظر إلى الصورة أو إلى الاسم الإنجليزي، وحاول أن تتذكّر الاسم العربي والشرح، ثم اقلب البطاقة لتتأكد. ${rv.shuffle?'الترتيب عشوائي في كل مرة، حتى لا تحفظ ترتيب البطاقات بدل المعلومة.':'الترتيب كما هو في الموقع.'}</p>
+      <div class="seccount">${rv.order.length} بطاقة</div></div>
+      ${rvChips(sec, level)}
+      <div class="rvwrap">
+        <div class="rvbar"><span class="rvpos" id="rvpos"></span>
+          <div class="rvtools">
+            <button class="chip${rv.shuffle?' on':''}" id="rvshuf" type="button">ترتيب عشوائي</button>
+            <button class="chip" id="rvrestart" type="button">أعد من البداية</button>
+          </div>
+        </div>
+        <div class="rvprog"><i id="rvprog" style="width:0"></i></div>
+        <div class="rvcard" id="rvcard"></div>
+        <div class="rvactions">
+          <button class="btn gold" id="rvflip" type="button">${svg('back')} اقلب البطاقة</button>
+          <button class="btn" id="rvprev" type="button">السابق</button>
+          <button class="btn" id="rvnext" type="button">التالي ${svg('back','ic flip')}</button>
+          <button class="btn" id="rvfull" type="button">${svg('book')} الشرح كامل</button>
+        </div>
+        <p class="rvkeys">على الحاسب: ← التالي · → السابق · مسافة للقلب. وعلى الهاتف: اسحب البطاقة إلى اليسار للانتقال.</p>
+      </div>`;
+    main.querySelectorAll('.chip[data-rvsec]').forEach(c=>c.onclick=()=>{
+      const t = '#/review' + (c.dataset.rvsec ? '/'+c.dataset.rvsec : '');
+      if(location.hash===t) reviewView(c.dataset.rvsec||null, level); else location.hash = t;
+    });
+    main.querySelectorAll('.chip[data-rvlvl]').forEach(c=>c.onclick=()=>{
+      reviewView(sec, c.dataset.rvlvl||null);
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    document.getElementById('rvflip').onclick = rvFlip;
+    document.getElementById('rvprev').onclick = ()=>rvGo(-1);
+    document.getElementById('rvnext').onclick = ()=>rvGo(1);
+    document.getElementById('rvshuf').onclick = ()=>{ rv.shuffle = !rv.shuffle; rvBuild(sec, level); reviewView(sec, level); };
+    document.getElementById('rvrestart').onclick = ()=>{ rvBuild(sec, level); reviewView(sec, level); window.scrollTo({top:0,behavior:'smooth'}); };
+    document.getElementById('rvfull').onclick = e=>{ e.preventDefault(); openItem(rv.order[rv.i], e.currentTarget); };
+    const card = document.getElementById('rvcard');
+    let sx = null, sy = null;
+    card.addEventListener('pointerdown', e=>{ sx = e.clientX; sy = e.clientY; });
+    card.addEventListener('pointerup', e=>{
+      if(sx===null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null;
+      if(Math.abs(dx) < 60 || Math.abs(dy) > 50) return;
+      rvGo(dx < 0 ? 1 : -1);
+    });
+    card.addEventListener('pointercancel', ()=>{ sx = null; });
+    renderRv();
+  }
+  document.addEventListener('keydown', e=>{
+    if(location.hash.indexOf('#/review')!==0) return;
+    const t = e.target, tag = (t && t.tagName) || '';
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (t && t.isContentEditable)) return;
+    if(e.key==='ArrowLeft'){ e.preventDefault(); rvGo(1); }
+    else if(e.key==='ArrowRight'){ e.preventDefault(); rvGo(-1); }
+    else if(e.key===' '){ e.preventDefault(); rvFlip(); }
+  });
+
   // ---------- sources ----------
   function sourcesView(){
     const used = {};
@@ -710,6 +844,7 @@
     else if(h==='privacy'){ privacyView(); }
     else if(h==='sources'){ sourcesView(); }
     else if(h==='compare'){ navKey='compare'; compareView(); }
+    else if(h==='review' || h.indexOf('review/')===0){ navKey='review'; reviewView(h.split('/')[1]||null); }
     else if(h.indexOf('search/')===0){ searchView(h.slice(7)); }
     else if(h.indexOf('item/')===0){
       const it = ALL.find(i=>i.id===h.slice(5));
