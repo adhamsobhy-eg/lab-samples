@@ -553,6 +553,7 @@ body.lbg-locked{overflow:hidden}
   .card{break-inside:avoid;page-break-inside:avoid;border:1px solid #bbb;border-radius:4px;
         box-shadow:none;margin:0 0 4mm;width:auto}
   .fldmore{display:block}
+  .mnav{display:none !important}
   .card:hover{transform:none;box-shadow:none;border-color:#bbb}
   .fig{max-height:38mm;overflow:hidden;background:#fff !important}
   .fig img{height:38mm !important;object-fit:contain}
@@ -592,6 +593,13 @@ body.lbg-locked{overflow:hidden}
 .footbar .footpriv:hover{text-decoration:underline}
 
 /* card modal action + search section split */
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+.mnav .navbtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  font:inherit;font-size:13px;color:var(--ink);cursor:pointer;min-width:92px}
+.mnav .navbtn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.mnav .navbtn:disabled{opacity:.35;cursor:default}
+.mnav .mpos{font-size:12px;color:var(--muted)}
 .mact{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
 .split{color:var(--muted);font-size:12.5px;line-height:1.9}
 
