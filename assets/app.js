@@ -14,6 +14,7 @@
       .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ؤئ]/g,'ء')
       .replace(/[^\w\u0600-\u06FF\s]/g,' ')
       .replace(/\s+/g,' ').trim();
+  const toAr = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
   const LEVELS = {1:'أساسي', 2:'متوسط', 3:'متقدم'};
   // الاسم الإنجليزي قد يحتوي أقواسًا أصلًا، فلا نضيف له قوسين آخرين
   const enLabel = it => it.en && it.en.indexOf('(') > -1 ? esc(it.en) : '(' + esc(it.en) + ')';
@@ -176,8 +177,11 @@
     opener = from || null;
     const img = it.img ? `<img src="assets/img/${it.img}.jpg" alt="${esc(it.en)}" decoding="async">` : '';
     const cap = it.img ? `<div class="cap">${it.imgcap?`<span class="imgcap">صورة توضيحية: ${esc(it.imgcap)}</span>`:''}${credit(it.img)}</div>` : '';
-    mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">${enLabel(it)}</span></h3>
-      <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
+    const secList = ALL.filter(x=>x.sec===it.sec);
+    const idx = secList.findIndex(x=>x.id===it.id);
+    const navRow = secList.length > 1 ? `<div class="mnav"><button class="tap navbtn" type="button" id="mprev"${idx<=0?' disabled':''}>السابق</button><span class="mpos">${toAr(idx+1)} من ${toAr(secList.length)}</span><button class="tap navbtn" type="button" id="mnext"${idx<0||idx>=secList.length-1?' disabled':''}>التالي</button></div>` : '';
+    mbody.innerHTML = `${img}${cap}<h3 id="mtitle">${esc(it.ar)} ${levelBadge(it)} <span class="m-en">${enLabel(it)}</span></h3>
+      <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>${navRow}
       ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}
       <div class="mact">${saveBtn(it)}<button class="tap" id="mshare" type="button">${svg('share')} مشاركة</button><button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button><button class="tap" id="mprint" type="button">${svg('print')} طباعة البطاقة</button></div>
       ${(function(){ const rel = relatedIds(it, 4); if(!rel.length) return '';
@@ -222,10 +226,27 @@
       catch(e){ location.hash = '#/item/' + it.id; cp.textContent = 'الرابط في شريط العنوان'; }
       setTimeout(()=>{ cp.textContent = 'نسخ رابط البطاقة'; }, 2400);
     };
+    const goCard = d => {
+      const n = secList[idx + d];
+      if(!n) return;
+      openItem(n.id, opener);
+      const nb = document.getElementById(d > 0 ? 'mnext' : 'mprev');
+      if(nb && !nb.disabled) nb.focus({preventScroll:true});
+    };
+    const mp = document.getElementById('mprev'), mn = document.getElementById('mnext');
+    if(mp) mp.onclick = ()=>goCard(-1);
+    if(mn) mn.onclick = ()=>goCard(1);
     if(!modal.open){
       if(typeof modal.showModal==='function') modal.showModal(); else modal.setAttribute('open','');
     }
   }
+  document.addEventListener('keydown', e=>{
+    if(!modal.open) return;
+    const t = e.target, tag = (t && t.tagName) || '';
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    if(e.key==='ArrowLeft'){ const b=document.getElementById('mnext'); if(b && !b.disabled){ e.preventDefault(); b.click(); } }
+    else if(e.key==='ArrowRight'){ const b=document.getElementById('mprev'); if(b && !b.disabled){ e.preventDefault(); b.click(); } }
+  });
   document.getElementById('mclose').onclick=()=>modal.close();
   modal.addEventListener('click', e=>{ if(e.target===modal) modal.close(); });
   modal.addEventListener('close', ()=>{
