@@ -33,6 +33,7 @@
     study:'<rect x="4.5" y="7" width="13" height="14" rx="2.5"/><path d="M8.5 3.5h9.5a2.5 2.5 0 0 1 2.5 2.5v10.5"/>',
     star:'<path d="M12 4.3l2.33 4.86 5.3.72-3.86 3.72.92 5.28L12 16.36l-4.69 2.52.92-5.28L4.37 9.88l5.3-.72L12 4.3z"/>',
     share:'<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/>',
+    print:'<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>',
     moon:'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z"/>',
     labs:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/>',
@@ -148,15 +149,18 @@
             <div class="cap">${credit(it.img)}</div>`;
   }
   function cardHTML(it){
-    const shown = (it.fields||[]).slice(0, 3);
-    const flds = shown.map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('');
+    const all = it.fields||[];
+    const flds = all.slice(0, 3).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('');
+    const more = all.length > 3
+      ? `<div class="fldmore">${all.slice(3).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}</div>`
+      : '';
     const chips = [it.group && `<span class="tag">${esc(it.group)}</span>`].filter(Boolean).join('');
     return `<article class="card" id="item-${it.id}">
       ${figHTML(it)}
       <div class="body">
         <div class="names"><h3>${esc(it.ar)} ${levelBadge(it)} <span class="en">${enLabel(it)}</span></h3></div>
         ${chips?`<div class="tags">${chips}</div>`:''}
-        ${flds}
+        ${flds}${more}
         <div class="cardacts"><button class="tap" data-id="${it.id}">الشرح كامل ${svg('back','ic flip')}</button>${saveBtn(it)}</div>
       </div>
     </article>`;
@@ -175,7 +179,7 @@
     mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">${enLabel(it)}</span></h3>
       <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
       ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}
-      <div class="mact">${saveBtn(it)}<button class="tap" id="mshare" type="button">${svg('share')} مشاركة</button><button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button></div>
+      <div class="mact">${saveBtn(it)}<button class="tap" id="mshare" type="button">${svg('share')} مشاركة</button><button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button><button class="tap" id="mprint" type="button">${svg('print')} طباعة البطاقة</button></div>
       ${(function(){ const rel = relatedIds(it, 4); if(!rel.length) return '';
         return `<div class="relwrap"><div class="rellbl">بطاقات ذات صلة</div><div class="relchips">${rel.map(id=>{ const r=BYID[id];
           return `<button class="relchip" type="button" data-rel="${r.id}">${esc(r.ar)} <span class="relen">${esc(r.en)}</span></button>`; }).join('')}</div></div>`; })()}`;
@@ -194,6 +198,8 @@
       catch(e){ mt.textContent = 'تعذّر النسخ'; }
       setTimeout(()=>{ mt.textContent = 'نسخ الشرح كنص'; }, 2400);
     };
+    const pr = document.getElementById('mprint');
+    if(pr) pr.onclick = ()=>window.print();
     const sh = document.getElementById('mshare');
     if(sh) sh.onclick = async ()=>{
       const url = location.origin + location.pathname + '#/item/' + it.id;
@@ -350,10 +356,13 @@
     main.innerHTML = `<div class="sechead"><h2>${secIcon(s)} ${esc(s.title)}</h2><p>${esc(s.intro)}</p>
       <div class="seccount">${items.length} عنصر</div>
       <a class="rvcta" href="#/review/${esc(id)}">${svg('study')} راجع هذا القسم كبطاقات</a>
-      <a class="rvcta" href="#/saved" data-savecount${SAVED.size?'':' hidden'}>${svg('star')} المحفوظة${SAVED.size?' ('+SAVED.size+')':''}</a></div>
+      <a class="rvcta" href="#/saved" data-savecount${SAVED.size?'':' hidden'}>${svg('star')} المحفوظة${SAVED.size?' ('+SAVED.size+')':''}</a>
+      <button class="rvcta printbtn" id="printsec" type="button">${svg('print')} طباعة القسم</button></div>
       ${chips}${lvlBar}${gridHTML}`;
     const rf = main.querySelector('#resetf');
     if(rf) rf.onclick = ()=> sectionView(id, null, null);
+    const ps = main.querySelector('#printsec');
+    if(ps) ps.onclick = ()=> window.print();
     main.querySelectorAll('.chip[data-g]').forEach(c=>c.onclick=()=>{ sectionView(id, c.dataset.g||null, level); window.scrollTo({top:0,behavior:'smooth'}); });
     main.querySelectorAll('.chip[data-l]').forEach(c=>c.onclick=()=>{ sectionView(id, group, c.dataset.l?+c.dataset.l:null); window.scrollTo({top:0,behavior:'smooth'}); });
     wireCards();
