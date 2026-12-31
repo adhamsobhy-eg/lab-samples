@@ -56,6 +56,22 @@
   });
   const BYID = {}; ALL.forEach(it=>{ BYID[it.id] = it; });
   const IMGUSE = {}; ALL.forEach(it=>{ if(it.img) IMGUSE[it.img] = (IMGUSE[it.img]||0) + 1; });
+  const BYSEC = {}, BYGROUP = {}, POS = {};
+  ALL.forEach((it, i)=>{ POS[it.id] = i; (BYSEC[it.sec]=BYSEC[it.sec]||[]).push(it.id); if(it.group){ const k = it.sec+'|'+it.group; (BYGROUP[k]=BYGROUP[k]||[]).push(it.id); } });
+  // البطاقات القريبة: نفس المجموعة أولًا (الأقرب في الترتيب)، ثم الجيران في القسم
+  function relatedIds(it, n){
+    const out = [];
+    const push = id => { if(id!==it.id && out.indexOf(id)<0 && out.length<n) out.push(id); };
+    const g = (BYGROUP[it.sec+'|'+it.group]||[]).slice().sort((a,b)=>Math.abs(POS[a]-POS[it.id])-Math.abs(POS[b]-POS[it.id]));
+    g.forEach(push);
+    const sec = BYSEC[it.sec]||[];
+    const at = sec.indexOf(it.id);
+    for(let d=1; d<sec.length && out.length<n; d++){
+      if(sec[at-d]) push(sec[at-d]);
+      if(sec[at+d]) push(sec[at+d]);
+    }
+    return out;
+  }
 
   // ---------- بطاقات محفوظة للمراجعة (على الجهاز فقط) ----------
   const SAVED = new Set();
@@ -158,9 +174,14 @@
     mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">${enLabel(it)}</span></h3>
       <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
       ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}
-      <div class="mact">${saveBtn(it)}<button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button></div>`;
+      <div class="mact">${saveBtn(it)}<button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button></div>
+      ${(function(){ const rel = relatedIds(it, 4); if(!rel.length) return '';
+        return `<div class="relwrap"><div class="rellbl">بطاقات ذات صلة</div><div class="relchips">${rel.map(id=>{ const r=BYID[id];
+          return `<button class="relchip" type="button" data-rel="${r.id}">${esc(r.ar)} <span class="relen">${esc(r.en)}</span></button>`; }).join('')}</div></div>`; })()}`;
     const msave = mbody.querySelector('[data-save]');
     if(msave) msave.onclick = ()=>saveToggle(msave.dataset.save);
+    mbody.querySelectorAll('[data-rel]').forEach(b=>b.onclick = ()=>openItem(b.dataset.rel, opener));
+    modal.scrollTop = 0;
     const mt = document.getElementById('mtext');
     if(mt) mt.onclick = async ()=>{
       const lines = [it.ar + ' ' + (it.en.indexOf('(') > -1 ? it.en : '(' + it.en + ')'), it.secTitle + (it.group ? ' · ' + it.group : '')];
@@ -179,7 +200,9 @@
       catch(e){ location.hash = '#/item/' + it.id; cp.textContent = 'الرابط في شريط العنوان'; }
       setTimeout(()=>{ cp.textContent = 'نسخ رابط البطاقة'; }, 2400);
     };
-    if(typeof modal.showModal==='function') modal.showModal(); else modal.setAttribute('open','');
+    if(!modal.open){
+      if(typeof modal.showModal==='function') modal.showModal(); else modal.setAttribute('open','');
+    }
   }
   document.getElementById('mclose').onclick=()=>modal.close();
   modal.addEventListener('click', e=>{ if(e.target===modal) modal.close(); });
