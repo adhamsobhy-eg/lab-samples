@@ -32,6 +32,7 @@
     book:'<path d="M5 4h9.5a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M16.5 6H19v14h-2.5"/>',
     study:'<rect x="4.5" y="7" width="13" height="14" rx="2.5"/><path d="M8.5 3.5h9.5a2.5 2.5 0 0 1 2.5 2.5v10.5"/>',
     star:'<path d="M12 4.3l2.33 4.86 5.3.72-3.86 3.72.92 5.28L12 16.36l-4.69 2.52.92-5.28L4.37 9.88l5.3-.72L12 4.3z"/>',
+    share:'<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>',
     moon:'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z"/>',
     labs:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/>',
@@ -174,7 +175,7 @@
     mbody.innerHTML = `${img}${cap}<h3>${esc(it.ar)} ${levelBadge(it)} <span class="m-en">${enLabel(it)}</span></h3>
       <div class="m-sec">${esc(it.secTitle)}${it.group?' · '+esc(it.group):''}</div>
       ${(it.fields||[]).map(f=>`<div class="fld"><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}
-      <div class="mact">${saveBtn(it)}<button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button></div>
+      <div class="mact">${saveBtn(it)}<button class="tap" id="mshare" type="button">${svg('share')} مشاركة</button><button class="tap" id="mcopy" type="button">نسخ رابط البطاقة</button><button class="tap" id="mtext" type="button">نسخ الشرح كنص</button></div>
       ${(function(){ const rel = relatedIds(it, 4); if(!rel.length) return '';
         return `<div class="relwrap"><div class="rellbl">بطاقات ذات صلة</div><div class="relchips">${rel.map(id=>{ const r=BYID[id];
           return `<button class="relchip" type="button" data-rel="${r.id}">${esc(r.ar)} <span class="relen">${esc(r.en)}</span></button>`; }).join('')}</div></div>`; })()}`;
@@ -192,6 +193,21 @@
       try { await navigator.clipboard.writeText(txt); mt.textContent = 'تم نسخ الشرح'; }
       catch(e){ mt.textContent = 'تعذّر النسخ'; }
       setTimeout(()=>{ mt.textContent = 'نسخ الشرح كنص'; }, 2400);
+    };
+    const sh = document.getElementById('mshare');
+    if(sh) sh.onclick = async ()=>{
+      const url = location.origin + location.pathname + '#/item/' + it.id;
+      const head = it.ar + ' ' + (it.en.indexOf('(') > -1 ? it.en : '(' + it.en + ')');
+      const why = (it.fields||[]).filter(f=>f.label==='لماذا يُطلب'||f.label==='ما هو')[0];
+      const txt = head + (why ? ' — ' + why.text : '') + '\n' + url;
+      if(navigator.share){
+        try { await navigator.share({title: it.ar, text: txt, url: url}); sh.textContent = 'تمت المشاركة'; }
+        catch(e){ return; }
+      } else {
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+        sh.textContent = 'فتح واتساب';
+      }
+      setTimeout(()=>{ sh.innerHTML = svg('share') + ' مشاركة'; }, 2200);
     };
     const cp = document.getElementById('mcopy');
     if(cp) cp.onclick = async ()=>{
@@ -894,7 +910,8 @@
   // ---------- theme ----------
   const tbtn = document.getElementById('theme');
   const saved = localStorage.getItem('lab-theme');
-  if(saved==='dark') document.documentElement.setAttribute('data-theme','dark');
+  const prefersDark = !saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if(saved==='dark' || prefersDark) document.documentElement.setAttribute('data-theme','dark');
   const paint = ()=> tbtn.innerHTML = document.documentElement.getAttribute('data-theme')==='dark' ? svg('sun') : svg('moon');
   paint();
   tbtn.onclick=()=>{
