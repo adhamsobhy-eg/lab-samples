@@ -910,11 +910,27 @@
     main.innerHTML = `<div class="sechead"><h2>${svg('star')} المحفوظة</h2>
       <p>البطاقات التي حفظتها للمراجعة لاحقًا. الحفظ على هذا الجهاز وحده ولا يُرسل إلى أي سيرفر، ويبقى بعد إغلاق المتصفح.</p>
       <div class="seccount">${items.length} بطاقة</div>
-      ${items.length?`<a class="rvcta" href="#/review/saved">${svg('study')} راجعها كبطاقات</a>`:''}</div>
+      ${items.length?`<a class="rvcta" href="#/review/saved">${svg('study')} راجعها كبطاقات</a><button class="rvcta" id="savedprint" type="button">${svg('print')} طباعة المحفوظة</button><button class="rvcta" id="savedcopy" type="button">نسخ الكل كنص</button>`:''}</div>
       ${items.length
         ? `<div class="grid">${items.map(cardHTML).join('')}</div>`
         : `<p class="empty big">لا توجد بطاقات محفوظة بعد. اضغط «حفظ للمراجعة» على أي بطاقة في الموقع لتظهر هنا، وتراجعها كلها في وضع المراجعة.</p>`}`;
     wireCards();
+    const sp = document.getElementById('savedprint');
+    if(sp) sp.onclick = ()=>window.print();
+    const sc = document.getElementById('savedcopy');
+    if(sc) sc.onclick = async ()=>{
+      const lines = ['بطاقات محفوظة للمراجعة (' + toAr(items.length) + ')', ''];
+      items.forEach(it=>{
+        lines.push(it.ar + ' ' + (it.en.indexOf('(') > -1 ? it.en : '(' + it.en + ')'));
+        lines.push(it.secTitle + (it.group ? ' · ' + it.group : ''));
+        (it.fields||[]).forEach(f=>lines.push(f.label + ': ' + f.text));
+        lines.push('');
+      });
+      lines.push('المصدر: ' + location.origin + location.pathname);
+      try { await navigator.clipboard.writeText(lines.join('\n')); sc.textContent = 'تم نسخ الكل'; }
+      catch(e){ sc.textContent = 'تعذّر النسخ'; }
+      setTimeout(()=>{ sc.textContent = 'نسخ الكل كنص'; }, 2400);
+    };
   }
 
   // ---------- sources ----------
