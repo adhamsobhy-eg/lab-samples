@@ -356,7 +356,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
 .rvnote{font-size:11.5px;color:var(--muted);padding-top:8px;margin-top:4px;border-top:1px dashed var(--line)}
 .rvactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .rvactions .btn.gold{flex:1 1 190px;justify-content:center}
-.rvsecwrap{display:none}
+.rvsecwrap,.fselwrap{display:none}
 .rvkeys{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.8}
 .sechead .rvcta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--blue);border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px}
 .sechead .rvcta:hover{border-color:var(--gold);text-decoration:none}
@@ -376,7 +376,8 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
 .mact .tap#mshare .ic{width:14px;height:14px}
 [data-theme="dark"] .rvname,[data-theme="dark"] .rvpos,[data-theme="dark"] .rvask{color:#fff}
 @media (max-width:620px){
-  .rvsecwrap{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .rvsecwrap,.fselwrap{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .chips.gchips{display:none}
   .rvsecsel{flex:1 1 auto;min-width:0;font-family:inherit;font-size:13.5px;padding:8px 10px;border-radius:10px;
     border:1px solid var(--line);background:var(--card);color:var(--ink)}
   .chips.rvsecs{display:none}

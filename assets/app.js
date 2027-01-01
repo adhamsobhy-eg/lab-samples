@@ -379,7 +379,10 @@
     const groups = d.groups||[];
     let items = group ? d.items.filter(i=>i.group===group) : d.items.slice();
     if(level) items = items.filter(i=>i.level===level);
-    const chips = groups.length>1 ? `<div class="chips"><button class="chip${!group?' on':''}" data-g="">الكل</button>` +
+    const gsel = groups.length>1 ? `<div class="fselwrap"><label class="lbl2" for="gsel">الصنف:</label><select id="gsel" class="rvsecsel">` +
+      `<option value=""${!group?' selected':''}>الكل</option>` +
+      groups.map(g=>`<option value="${esc(g)}"${group===g?' selected':''}>${esc(g)}</option>`).join('') + `</select></div>` : '';
+    const chips = groups.length>1 ? gsel + `<div class="chips gchips"><button class="chip${!group?' on':''}" data-g="">الكل</button>` +
       groups.map(g=>`<button class="chip${group===g?' on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('') + '</div>' : '';
     const lvlBar = id==='tests' ? `<div class="chips lvlbar">
         <span class="lbl2">المستوى:</span>
@@ -414,6 +417,8 @@
       setTimeout(()=>{ ss.innerHTML = svg('share') + ' مشاركة القسم'; }, 2400);
     };
     main.querySelectorAll('.chip[data-g]').forEach(c=>c.onclick=()=>{ sectionView(id, c.dataset.g||null, level); window.scrollTo({top:0,behavior:'smooth'}); });
+    const gs = main.querySelector('#gsel');
+    if(gs) gs.onchange = ()=>{ sectionView(id, gs.value||null, level); window.scrollTo({top:0,behavior:'smooth'}); };
     main.querySelectorAll('.chip[data-l]').forEach(c=>c.onclick=()=>{ sectionView(id, group, c.dataset.l?+c.dataset.l:null); window.scrollTo({top:0,behavior:'smooth'}); });
     wireCards();
   }
