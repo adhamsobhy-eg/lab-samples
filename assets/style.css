@@ -571,7 +571,9 @@ body.lbg-locked{overflow:hidden}
   .tag{border:1px solid #bbb;background:#fff !important;color:#333 !important}
   a{color:#000 !important;text-decoration:none}
   /* طباعة بطاقة واحدة من النافذة: تظهر النافذة وحدها لما تكون مفتوحة */
-  body:has(#modal[open]) > *:not(#modal){display:none !important}
+  body:has(#modal[open]):not(.printing) > *:not(#modal){display:none !important}
+  body.printing > *:not(#printcard){display:none !important}
+  body.printing #printcard{display:block !important;margin:0 auto;max-width:132mm}
   body:has(#modal[open]) #modal{border:0 !important;box-shadow:none !important;width:132mm !important;max-width:132mm !important;
          max-height:none !important;overflow:visible !important;position:absolute !important;
          top:0 !important;bottom:auto !important;left:0 !important;right:0 !important;
@@ -580,6 +582,11 @@ body.lbg-locked{overflow:hidden}
   body:has(#modal[open]) #modal img{display:block;max-height:55mm;max-width:80mm;width:auto;margin:0 0 4mm auto;object-fit:contain}
   body:has(#modal[open]) #mbody{padding:0}
   body:has(#modal[open]) #mbody h3{color:#000 !important;font-size:14pt}
+  #printcard{display:none}
+  #printcard img{display:block;max-height:55mm;max-width:80mm;width:auto;margin:0 0 4mm auto;object-fit:contain}
+  #printcard h3{color:#000;font-size:14pt}
+  #printcard .mact,#printcard .mnav,#printcard .cap{display:none}
+  #printcard .pfoot{margin-top:6mm;padding-top:2mm;border-top:1px solid #bbb;font-size:8pt;color:#444;word-break:break-all}
 }
 
 /* privacy page list */

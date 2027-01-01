@@ -203,7 +203,22 @@
       setTimeout(()=>{ mt.textContent = 'نسخ الشرح كنص'; }, 2400);
     };
     const pr = document.getElementById('mprint');
-    if(pr) pr.onclick = ()=>window.print();
+    if(pr) pr.onclick = ()=>{
+      const pc = document.getElementById('printcard');
+      if(!pc){ window.print(); return; }
+      pc.innerHTML = mbody.innerHTML;
+      pc.querySelectorAll('.mact,.mnav,.cap,.relwrap').forEach(n=>n.remove());
+      const when = new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+      const foot = document.createElement('div');
+      foot.className = 'pfoot';
+      foot.textContent = 'المصدر: ' + location.origin + location.pathname + '#/item/' + it.id + ' · طُبعت في ' + when;
+      pc.appendChild(foot);
+      document.body.classList.add('printing');
+      const done = ()=>{ document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+      window.print();
+      setTimeout(done, 8000);
+    };
     const sh = document.getElementById('mshare');
     if(sh) sh.onclick = async ()=>{
       const url = location.origin + location.pathname + '#/item/' + it.id;
