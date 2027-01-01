@@ -826,7 +826,13 @@
   }
   function rvFlip(){ rv.revealed = !rv.revealed; renderRv(); }
   function rvChips(sec, level){
-    const secs = `<div class="chips rvsecs"><span class="lbl2">القسم:</span>` +
+    const sel = `<div class="rvsecwrap"><label class="lbl2" for="rvsecsel">القسم:</label>` +
+      `<select id="rvsecsel" class="rvsecsel">` +
+      `<option value=""${!sec?' selected':''}>كل الموقع</option>` +
+      `<option value="saved"${sec==='saved'?' selected':''}${SAVED.size?'':' hidden'}>المحفوظة${SAVED.size?' ('+SAVED.size+')':''}</option>` +
+      SECTIONS.map(s=>`<option value="${esc(s.id)}"${sec===s.id?' selected':''}>${esc(s.title)}</option>`).join('') +
+      `</select></div>`;
+    const secs = sel + `<div class="chips rvsecs"><span class="lbl2">القسم:</span>` +
       `<button class="chip${!sec?' on':''}" data-rvsec="" type="button">كل الموقع</button>` +
       `<button class="chip${sec==='saved'?' on':''}" data-rvsec="saved" data-savecount type="button"${SAVED.size?'':' hidden'}>المحفوظة${SAVED.size?' ('+SAVED.size+')':''}</button>` +
       SECTIONS.map(s=>`<button class="chip${sec===s.id?' on':''}" data-rvsec="${esc(s.id)}" type="button">${esc(s.title)}</button>`).join('') + '</div>';
@@ -911,6 +917,12 @@
       const t = '#/review' + (c.dataset.rvsec ? '/'+c.dataset.rvsec : '');
       if(location.hash===t) reviewView(c.dataset.rvsec||null, level); else location.hash = t;
     });
+    const ssel = document.getElementById('rvsecsel');
+    if(ssel) ssel.onchange = ()=>{
+      const v = ssel.value;
+      const t = '#/review' + (v ? '/'+v : '');
+      if(location.hash===t) reviewView(v||null, level); else location.hash = t;
+    };
     main.querySelectorAll('.chip[data-rvlvl]').forEach(c=>c.onclick=()=>{
       reviewView(sec, c.dataset.rvlvl||null);
       window.scrollTo({top:0,behavior:'smooth'});
