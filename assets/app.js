@@ -410,16 +410,27 @@
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    const cur = selButtons()[selIdx];
+    if(cur && cur.id) q.setAttribute('aria-activedescendant', cur.id);
+    else q.removeAttribute('aria-activedescendant');
   }
-  function closeResults(){ res.hidden=true; res.innerHTML=''; selIdx=-1; }
+  const srlive = document.getElementById('srlive');
+  function announce(n){
+    if(!srlive) return;
+    srlive.textContent = n === 0 ? 'لا نتائج' : (n === 1 ? 'نتيجة واحدة' : 'عدد النتائج: ' + toAr(n));
+  }
+  function setExpanded(on){ q.setAttribute('aria-expanded', on ? 'true' : 'false'); if(!on) q.removeAttribute('aria-activedescendant'); }
+  function closeResults(){ res.hidden=true; res.innerHTML=''; selIdx=-1; setExpanded(false); }
   q.addEventListener('input', ()=>{
     const v = q.value.trim();
     if(!v){ closeResults(); return; }
     const hits = hitsFor(v);
     selIdx = -1;
     res.hidden = false;
-    res.innerHTML = hits.length ? hits.slice(0,14).map(it=>
-      `<button role="option" aria-selected="false" data-sec="${it.sec}" data-id="${it.id}"><span class="r-ar">${esc(it.ar)} <span class="r-en">(${esc(it.en)})</span></span><span class="r-meta">${snippet(it,v)}</span></button>`).join('') +
+    setExpanded(true);
+    announce(hits.length);
+    res.innerHTML = hits.length ? hits.slice(0,14).map((it,i)=>
+      `<button role="option" id="resopt${i}" aria-selected="false" data-sec="${it.sec}" data-id="${it.id}"><span class="r-ar">${esc(it.ar)} <span class="r-en">(${esc(it.en)})</span></span><span class="r-meta">${snippet(it,v)}</span></button>`).join('') +
       (hits.length>14?`<button class="more" data-all="1">اعرض كل النتائج (${hits.length})</button>`:'')
       : `<div class="empty">لا توجد نتيجة لـ«${esc(v)}». جرّب كلمة أخرى مثل «هيالينية» أو «Urine» أو «CBC».</div>`;
     res.querySelectorAll('button[data-sec]').forEach(b=>b.onclick=()=>{
