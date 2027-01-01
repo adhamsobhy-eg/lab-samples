@@ -609,6 +609,11 @@ body.lbg-locked{overflow:hidden}
 /* skip link + keyboard highlight in the search dropdown */
 .skip{position:absolute;inset-inline-start:-9999px;top:0;z-index:60;background:var(--blue);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;font-weight:800;font-size:13px}
 .skip:focus{inset-inline-start:0}
+/* حلقة تركيز واضحة لمستخدمي الكيبورد في كل العناصر التفاعلية */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--gold);outline-offset:2px;border-radius:6px;
+}
+:where(a,button,summary,[tabindex]):focus:not(:focus-visible){outline:none}
 #main:focus{outline:none}
 .results button.on{background:var(--brand-soft);border-color:var(--blue)}
 .results button.on .r-ar{color:var(--blue)}
