@@ -378,12 +378,26 @@
       <div class="seccount">${items.length} عنصر</div>
       <a class="rvcta" href="#/review/${esc(id)}">${svg('study')} راجع هذا القسم كبطاقات</a>
       <a class="rvcta" href="#/saved" data-savecount${SAVED.size?'':' hidden'}>${svg('star')} المحفوظة${SAVED.size?' ('+SAVED.size+')':''}</a>
-      <button class="rvcta printbtn" id="printsec" type="button">${svg('print')} طباعة القسم</button></div>
+      <button class="rvcta printbtn" id="printsec" type="button">${svg('print')} طباعة القسم</button>
+      <button class="rvcta" id="sharesec" type="button">${svg('share')} مشاركة القسم</button></div>
       ${chips}${lvlBar}${gridHTML}`;
     const rf = main.querySelector('#resetf');
     if(rf) rf.onclick = ()=> sectionView(id, null, null);
     const ps = main.querySelector('#printsec');
     if(ps) ps.onclick = ()=> window.print();
+    const ss = main.querySelector('#sharesec');
+    if(ss) ss.onclick = async ()=>{
+      const url = location.origin + location.pathname + '#/' + id;
+      const txt = s.title + ' — بنك تحاليل';
+      if(navigator.share){
+        try { await navigator.share({title: s.title, text: txt, url}); ss.innerHTML = svg('share') + ' تمت المشاركة'; }
+        catch(e){ return; }
+      } else {
+        try { await navigator.clipboard.writeText(url); ss.innerHTML = svg('share') + ' تم نسخ رابط القسم'; }
+        catch(e){ location.hash = '#/' + id; ss.innerHTML = svg('share') + ' الرابط في شريط العنوان'; }
+      }
+      setTimeout(()=>{ ss.innerHTML = svg('share') + ' مشاركة القسم'; }, 2400);
+    };
     main.querySelectorAll('.chip[data-g]').forEach(c=>c.onclick=()=>{ sectionView(id, c.dataset.g||null, level); window.scrollTo({top:0,behavior:'smooth'}); });
     main.querySelectorAll('.chip[data-l]').forEach(c=>c.onclick=()=>{ sectionView(id, group, c.dataset.l?+c.dataset.l:null); window.scrollTo({top:0,behavior:'smooth'}); });
     wireCards();
