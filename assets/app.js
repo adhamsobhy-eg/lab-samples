@@ -1038,6 +1038,19 @@
   })();
 
   // ---------- router ----------
+  const SITE_NAME = 'بنك تحاليل';
+  const HOME_TITLE = SITE_NAME + ' | دليلك الشامل في عالم التحاليل الطبية';
+  const VIEW_TITLES = {sections:'أقسام الموقع', services:'الخدمات', about:'عن الموقع', privacy:'سياسة الخصوصية',
+    sources:'المصادر والتراخيص', compare:'قارن صورة عينة', review:'مراجعة', saved:'المحفوظة', tests:'بنك التحاليل', labs:'المعامل والأجهزة'};
+  // عنوان التبويب يتبع الصفحة المفتوحة، فيسهل التمييز بين التبويبات وحفظ الرابط
+  function setTitle(h){
+    let t = VIEW_TITLES[h] || '';
+    if(h.indexOf('search/')===0) t = 'بحث: ' + h.slice(7);
+    else if(h.indexOf('review/')===0) t = VIEW_TITLES.review;
+    else if(h.indexOf('item/')===0){ const it = ALL.find(i=>i.id===h.slice(5)); t = it ? it.ar + ' ' + (it.en.indexOf('(') > -1 ? it.en : '(' + it.en + ')') : ''; }
+    else if(!t && SECTION_IDS.includes(h)) t = (SECTIONS.find(s=>s.id===h) || {}).title || '';
+    document.title = t ? t + ' | ' + SITE_NAME : HOME_TITLE;
+  }
   const SECTION_IDS = SECTIONS.map(x=>x.id);
   function route(){
     const h = decodeURIComponent(location.hash.replace('#/','') || 'home');
@@ -1064,7 +1077,18 @@
     else if(isSection){ setActiveTab(h); sectionView(h, null, null); }
     else { navKey='home'; homeView(); }
     setNav(navKey);
+    setTitle(h);
     window.scrollTo({top:0});
+    if(firstRoute) firstRoute = false;
+    else focusView();
+  }
+  // بعد الانتقال بين الصفحات ننقل التركيز لعنوان الصفحة الجديدة ليقرأه قارئ الشاشة
+  let firstRoute = true;
+  function focusView(){
+    if(modal.open || document.getElementById('lbgate')) return;
+    const head = main.querySelector('h1, h2') || main;
+    head.setAttribute('tabindex','-1');
+    head.focus({preventScroll:true});
   }
   // ---------- back to top ----------
   (function(){
