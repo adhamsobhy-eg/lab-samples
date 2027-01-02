@@ -1,0 +1,33 @@
+{
+  "name": "بنك تحاليل",
+  "short_name": "بنك تحاليل",
+  "description": "دليلك الشامل في عالم التحاليل الطبية: العينة والأنبوب والجهاز والقيم الطبيعية، مع بحث عربي وإنجليزي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/lab-samples/",
+  "scope": "/lab-samples/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#EBEFF8",
+  "theme_color": "#001C43",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
