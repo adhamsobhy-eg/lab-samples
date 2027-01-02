@@ -622,6 +622,8 @@ body.lbg-locked{overflow:hidden}
 /* skip link + keyboard highlight in the search dropdown */
 .skip{position:absolute;inset-inline-start:-9999px;top:0;z-index:60;background:var(--blue);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;font-weight:800;font-size:13px}
 .skip:focus{inset-inline-start:0}
+.nojs{margin:80px auto;max-width:520px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;
+  background:var(--card);color:var(--ink);font-size:15px;line-height:1.9;text-align:center}
 /* حلقة تركيز واضحة لمستخدمي الكيبورد في كل العناصر التفاعلية */
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
   outline:2px solid var(--gold);outline-offset:2px;border-radius:6px;

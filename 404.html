@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفحة غير موجودة | بنك تحاليل</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#001C43">
+<link rel="icon" type="image/png" href="/lab-samples/assets/favicon.png">
+<style>
+  :root{
+    --bg:#EBEFF8; --card:#ffffff; --ink:#0B1A2E; --muted:#5B6B84; --line:#D8E0EE;
+    --navy:#001C43; --gold:#D4A23C; --blue:#1B5EA8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#061426; --card:#0C2140; --ink:#E8EEF8; --muted:#93A6C0; --line:#1B3355; --navy:#04122A; --gold:#E3B65A; --blue:#4E8FD8;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.9}
+  .box{max-width:520px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:28px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,28,67,.12)}
+  .mark{width:64px;height:64px;border-radius:18px;background:var(--navy);color:var(--gold);
+    display:grid;place-items:center;margin:0 auto 14px;font-size:26px;font-weight:800}
+  h1{margin:0 0 6px;font-size:22px}
+  p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+  .num{font-size:44px;font-weight:800;color:var(--gold);line-height:1;margin-bottom:6px}
+  a.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#001C43;
+    text-decoration:none;font-weight:800;font-size:15px;padding:10px 22px;border-radius:12px}
+  a.btn:hover{filter:brightness(1.06)}
+  .small{margin-top:14px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+  <main class="box">
+    <div class="mark" aria-hidden="true">٤٠٤</div>
+    <h1>الصفحة غير موجودة</h1>
+    <p>الرابط الذي فتحته غير صحيح أو أن الصفحة نُقلت. كل محتوى الموقع موجود في الصفحة الرئيسية والأقسام.</p>
+    <a class="btn" href="/lab-samples/">العودة إلى الصفحة الرئيسية</a>
+    <p class="small" id="note">سيتم تحويلك تلقائيًا خلال ثوانٍ…</p>
+  </main>
+  <script>
+    (function(){
+      var t = setTimeout(function(){ location.replace('/lab-samples/'); }, 5000);
+      var note = document.getElementById('note');
+      var left = 5;
+      var iv = setInterval(function(){
+        left--;
+        if(left > 0) note.textContent = 'سيتم تحويلك تلقائيًا خلال ' + String(left).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }) + ' ثوانٍ…';
+        else { clearInterval(iv); note.textContent = 'جارٍ التحويل…'; }
+      }, 1000);
+      window.addEventListener('pagehide', function(){ clearTimeout(t); clearInterval(iv); });
+    })();
+  </script>
+</body>
+</html>
